@@ -113,8 +113,8 @@ export async function smokeDeployment(baseUrl, { stage = false } = {}) {
       }),
     );
     requireCheck(
-      sources.get('script-src')?.includes(BEACON) &&
-        sources.get('connect-src')?.includes('https://cloudflareinsights.com'),
+      new Set(sources.get('script-src')).has(BEACON) &&
+        new Set(sources.get('connect-src')).has('https://cloudflareinsights.com'),
       `${route}: CSP does not allow the configured hosting analytics.`,
     );
     requireCheck(

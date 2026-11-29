@@ -3,7 +3,7 @@
   "private": true,
   "version": "2.0.0",
   "homepage": "https://sbc.haak3.de",
-  "description": "Eine rein clientseitige Web-App f\u00fcr Lernende zum Planen von Storyboards f\u00fcr Film, Foto, Audio und B\u00fchne.",
+  "description": "Eine rein clientseitige Web-App für Lernende zum Planen von Storyboards für Film, Foto, Audio und Bühne.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ChristianHaake/StoryboardDesigner.git"
@@ -72,6 +72,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/react": "^16.3.3",
     "@types/file-saver": "^2.0.7",
+    "@types/node": "^22.20.7",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.0.2",
