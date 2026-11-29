@@ -201,7 +201,11 @@ async function runVariant(browser, candidateUrl, recoveryUrl, medium, imageBytes
     if (medium === 'image') {
       await expect(page.locator(`article#scene-${sceneId} img`).first()).toBeVisible();
     }
-    await page.getByRole('button', { name: 'Kommentare', exact: true }).click();
+    await page.getByRole('button', { name: 'Rechtliches und Hilfe' }).click();
+    await page
+      .getByRole('navigation', { name: 'Rechtliches und Hilfe' })
+      .getByRole('button', { name: 'Kommentare', exact: true })
+      .click();
     await expect(page.getByText(fixture.scenes[0].comments[0].text, { exact: true })).toBeVisible();
     // Reload proves the recovery build can restore its own IndexedDB state too.
     await expect(page.locator('header').first().getByRole('status')).toContainText('Gespeichert');

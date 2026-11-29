@@ -41,10 +41,18 @@ test.describe('Export step', () => {
     await openExportWithScene(page, 'Auftritt der Hauptfigur');
     await expect(page.getByRole('button', { name: 'Feedback als PDF' })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Feedback drucken' })).toHaveCount(0);
-    await page.getByRole('button', { name: 'Kommentare', exact: true }).click();
+    await page.getByRole('button', { name: 'Rechtliches und Hilfe' }).click();
+    await page
+      .getByRole('navigation', { name: 'Rechtliches und Hilfe' })
+      .getByRole('button', { name: 'Kommentare' })
+      .click();
     await expect(page.getByRole('button', { name: 'Feedback als PDF' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Feedback drucken' })).toBeVisible();
-    await page.getByRole('button', { name: 'Kommentare', exact: true }).click();
+    await page.getByRole('button', { name: 'Rechtliches und Hilfe' }).click();
+    await page
+      .getByRole('navigation', { name: 'Rechtliches und Hilfe' })
+      .getByRole('button', { name: 'Kommentare' })
+      .click();
     await expect(page.getByRole('button', { name: 'Feedback als PDF' })).toHaveCount(0);
   });
 });
