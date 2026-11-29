@@ -101,6 +101,16 @@
   outline-offset: 2px;
 }
 
+@media (max-width: 900px) {
+  .project-action-bar__export-desktop {
+    display: none;
+  }
+
+  .project-action-bar__export-mobile {
+    display: block;
+  }
+}
+
 @media (max-width: 640px) {
   .project-action-bar {
     margin-block: 12px 20px;
@@ -121,14 +131,6 @@
 
   .project-action-bar__label {
     display: none;
-  }
-
-  .project-action-bar__export-desktop {
-    display: none;
-  }
-
-  .project-action-bar__export-mobile {
-    display: block;
   }
 
   .project-action-bar .file-menu-panel {
