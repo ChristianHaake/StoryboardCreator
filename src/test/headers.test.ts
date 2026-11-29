@@ -1,12 +1,17 @@
+/// <reference types="node" />
+// @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
+import { webcrypto } from 'node:crypto';
 import headers from '../../public/_headers?raw';
 import html from '../../index.html?raw';
 
 describe('production headers', () => {
   it('pins the actual inline theme script in the CSP', async () => {
-    const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+    const script = new DOMParser()
+      .parseFromString(html, 'text/html')
+      .querySelector('script:not([src])')?.textContent;
     expect(script).toBeDefined();
-    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(script));
+    const digest = await webcrypto.subtle.digest('SHA-256', new TextEncoder().encode(script));
     const hash = btoa(String.fromCharCode(...new Uint8Array(digest)));
     expect(headers).toContain(`script-src 'self' 'sha256-${hash}'`);
   });

@@ -75,7 +75,7 @@ jobs:
           path: dist-recovery/
       - run: npm run verify:recovery
         if: matrix.browser == 'chromium'
-      - run: npx playwright test --project=${{ matrix.browser }}
+      - run: npx playwright test --project=${{ matrix.browser }} --workers=2
       - name: Fail on flaky tests
         if: always()
         run: node scripts/check-playwright-report.mjs

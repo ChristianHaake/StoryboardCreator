@@ -73,6 +73,11 @@ test('HTTP smoke rejects routing, duplicate beacon and Stage indexing regression
     } else {
       const headers = { ...secureHeaders };
       if (regression === 'index') delete headers['X-Robots-Tag'];
+      if (regression === 'csp-host') {
+        headers['Content-Security-Policy'] = headers['Content-Security-Policy'].replace(
+          'https://cloudflareinsights.com', 'https://cloudflareinsights.com.attacker.invalid',
+        );
+      }
       response.writeHead(200, headers);
       response.end(
         html +
@@ -99,6 +104,8 @@ test('HTTP smoke rejects routing, duplicate beacon and Stage indexing regression
       smokeDeployment(url, { stage: true }),
       /exactly one Cloudflare analytics script/,
     );
+    regression = 'csp-host';
+    await assert.rejects(smokeDeployment(url, { stage: true }), /CSP does not allow/);
     regression = 'index';
     await assert.rejects(smokeDeployment(url, { stage: true }), /Stage must send X-Robots-Tag/);
   } finally {

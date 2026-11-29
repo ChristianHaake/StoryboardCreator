@@ -106,8 +106,15 @@ export async function smokeDeployment(baseUrl, { stage = false } = {}) {
     ]) {
       requireCheck(csp.includes(directive), `${route}: CSP missing ${directive}.`);
     }
+    const sources = new Map(
+      csp.split(';').map((directive) => {
+        const [name, ...values] = directive.trim().split(/\s+/);
+        return [name, values];
+      }),
+    );
     requireCheck(
-      csp.includes(BEACON) && csp.includes('https://cloudflareinsights.com'),
+      sources.get('script-src')?.includes(BEACON) &&
+        sources.get('connect-src')?.includes('https://cloudflareinsights.com'),
       `${route}: CSP does not allow the configured hosting analytics.`,
     );
     requireCheck(

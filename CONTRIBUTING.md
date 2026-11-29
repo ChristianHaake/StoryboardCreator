@@ -72,6 +72,5 @@ Dokumentierte Einzel-Maintainer-Ausnahme: keine fremde Pflichtfreigabe
 (`required_approving_review_count=0`), Admin-Bypass bleibt verfügbar. Er ist
 kein regulärer Releaseweg. Ein Bypass benötigt einen dokumentierten Grund und
 Prüfnachweis im PR. Die fachliche und rechtliche Produktionsfreigabe bleibt
-unabhängig von dieser GitHub-Einstellung erforderlich. Ein CodeQL-Check ist
-aktuell nicht eingerichtet und wird deshalb nicht als existierender Pflichtcheck
-behauptet.
+unabhängig von dieser GitHub-Einstellung erforderlich. GitHub CodeQL läuft über die automatische Repository-Konfiguration (ohne
+lokale Workflowdatei); der aggregierte Check `CodeQL` ist ebenfalls erforderlich.
