@@ -1,27 +1,17 @@
-# Terms
+# Terms of Use
 
-## Scope
+> AI-generated translation of the [German version](/agb?lang=de). The German version is authoritative. This text is a draft and remains subject to review by the operator before publication.
 
-Storyboard-Creator is a free, non-commercial educational app for planning media projects. Projects stay on the device in use or are saved by you as a `.storyboard` file.
+## Service
 
-## Use
+Storyboard-Creator is a free educational web app for planning media projects. No account is required. The app runs in your browser; project text and selected images are processed on your device.
 
-You may use the app for teaching, learning and your own media projects. You are responsible for the content, images and files you create.
+## Projects and files
 
-## Prohibited use
+The app automatically saves the current work in the browser. This local copy is tied to the browser and device. You can also save a project as a `.storyboard` file and load it later. Loading a file or resetting may replace the current work; the app asks for confirmation first.
 
-Do not use the app for unlawful, discriminatory, harmful or rights-infringing content. Respect copyright, personality rights and third-party rights.
+PDF files and printouts are created from the project in your browser. Separate feedback exports are available for comments. The app does not transfer project content to the operator.
 
-## Project files and exports
+## Further information
 
-Project files, PDF exports and printouts are created locally in your browser or on your device. You are responsible for backing up and sharing your files.
-
-## Availability and liability
-
-The app is provided without a guarantee of continuous availability. There is no entitlement to a specific function, compatibility or error-free operation. Statutory liability remains unaffected.
-
-## Contact
-
-Questions about this application: [apps@haak3.de](mailto:apps@haak3.de)
-
-_Last updated: November 19, 2026_
+Operator details are in the [imprint](/impressum). Information about local storage and website delivery is in the [privacy notice](/datenschutz). The source code and its license are available in the [public repository](https://github.com/ChristianHaake/StoryboardDesigner).

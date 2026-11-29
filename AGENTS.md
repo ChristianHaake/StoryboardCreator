@@ -1,7 +1,7 @@
 # Agent Instructions
 
 This app follows the shared haak3 web app standard:
-https://github.com/ChristianHaake/DEV-Memory/tree/main/standards/haak3-webapps
+https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standards/haak3-webapps
 
 ## Required skills
 
@@ -28,7 +28,7 @@ https://github.com/ChristianHaake/DEV-Memory/tree/main/standards/haak3-webapps
 ## App-specific rules
 
 - App name: `Storyboard-Creator`
-- Live URL: `https://sbc.haak3.de` (Stage: `https://stage-storyboard-creator.notionsworker.workers.dev/`)
+- Live URL: `https://sbc.haak3.de` (Stage: `https://stage-storyboardcreator.notionsworker.workers.dev/`)
 - Repository: `https://github.com/ChristianHaake/StoryboardDesigner`
 - Client-only React 19 + Vite app. Projects stored locally as `.storyboard`
   ZIP files (`data.json` + images). No backend, no accounts, no data transfer.

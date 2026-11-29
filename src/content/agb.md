@@ -1,27 +1,17 @@
-# Allgemeine Geschäftsbedingungen
+# Nutzungsbedingungen
 
-## Geltungsbereich
+_Entwurf: vor Veröffentlichung durch den Betreiber zu prüfen._
 
-Der Storyboard-Creator ist ein kostenloses, nicht-kommerzielles Bildungsangebot zum Planen von Medienprojekten. Projekte bleiben auf dem verwendeten Gerät oder werden von dir als `.storyboard`-Datei gespeichert.
+## Angebot
 
-## Nutzung
+Storyboard-Creator ist eine kostenfrei nutzbare Lern-Web-App zum Planen von Medienprojekten. Für die Nutzung ist kein Konto erforderlich. Die App läuft im Browser; Projekttexte und ausgewählte Bilder werden auf dem verwendeten Gerät verarbeitet.
 
-Du darfst die Anwendung für Unterricht, Lernen und eigene Medienprojekte nutzen. Du bist für deine eingegebenen Inhalte, Bilder und die von dir erzeugten Dateien verantwortlich.
+## Projekte und Dateien
 
-## Unzulässige Nutzung
+Die App speichert den aktuellen Arbeitsstand automatisch im Browser. Diese lokale Kopie ist an Browser und Gerät gebunden. Ein Projekt kann zusätzlich als `.storyboard`-Datei gespeichert und später wieder geladen werden. Beim Laden oder Zurücksetzen kann der aktuelle Arbeitsstand ersetzt werden; die App fragt vor dem Ersetzen nach.
 
-Die Anwendung darf nicht für rechtswidrige, diskriminierende, verletzende oder schädigende Inhalte verwendet werden. Urheberrechte, Persönlichkeitsrechte und Rechte Dritter sind zu beachten.
+PDF-Dateien und Ausdrucke werden aus dem Projekt im Browser erzeugt. Für Kommentare stehen eigene Feedback-Ausgaben bereit. Die App überträgt Projektinhalte nicht an den Betreiber.
 
-## Projektdateien und Exporte
+## Weitere Informationen
 
-Projektdateien, PDF-Exporte und Drucke werden lokal in deinem Browser oder auf deinem Gerät erstellt. Sorge selbst für Sicherung und Weitergabe deiner Dateien.
-
-## Verfügbarkeit und Haftung
-
-Die Anwendung wird ohne Anspruch auf dauerhafte Verfügbarkeit bereitgestellt. Es besteht kein Anspruch auf eine bestimmte Funktion, Kompatibilität oder Fehlerfreiheit. Die gesetzliche Haftung bleibt unberührt.
-
-## Kontakt
-
-Fragen zu dieser Anwendung: [apps@haak3.de](mailto:apps@haak3.de)
-
-_Stand: 19. November 2026_
+Angaben zum Betreiber stehen im [Impressum](/impressum). Informationen zur lokalen Speicherung und zur Bereitstellung der Website enthält die [Datenschutzerklärung](/datenschutz). Der Quellcode und seine Lizenz sind im [öffentlichen Repository](https://github.com/ChristianHaake/StoryboardDesigner) zu finden.
