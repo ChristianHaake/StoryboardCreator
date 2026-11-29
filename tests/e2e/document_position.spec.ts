@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../fixtures/persistent-webkit';
 
 for (const step of ['editor', 'review', 'export']) {
   for (const action of ['pdf', 'print']) {

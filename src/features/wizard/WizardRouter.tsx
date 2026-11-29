@@ -3,6 +3,7 @@ import { useStoryboardStore } from '../../shared/store/useStoryboardStore';
 import LoadingStatus from '../../shared/ui/LoadingStatus';
 import StartScreen from './StartScreen';
 import SetupScreen from './SetupScreen';
+import { focusWhenReady } from './focusWhenReady';
 
 const EditorView = lazy(() => import('../editor/EditorView'));
 const ReviewScreen = lazy(() => import('./ReviewScreen'));
@@ -32,14 +33,7 @@ export default function WizardRouter() {
       return true;
     };
 
-    if (focusHeading()) return;
-
-    const observer = new MutationObserver(() => {
-      if (focusHeading()) observer.disconnect();
-    });
-    if (mainRef.current) observer.observe(mainRef.current, { childList: true, subtree: true });
-
-    return () => observer.disconnect();
+    if (mainRef.current) return focusWhenReady(mainRef.current, focusHeading);
   }, [activeStep]);
 
   return (

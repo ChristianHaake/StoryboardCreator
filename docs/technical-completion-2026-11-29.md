@@ -43,10 +43,10 @@ Für **jeden** Eintrag erfassen: prüfende Person, Datum, unveränderliche Stage
 ## Aktueller Kandidat
 
 Integrations-PR: https://github.com/ChristianHaake/StoryboardDesigner/pull/91 (Draft).
-Stage-Deployment: `dd50d6a5-1b70-4a04-b186-ba2412ab225e`,
-unveränderlich https://dd50d6a5-storyboardcreator.notionsworker.workers.dev.
+Stage-Deployment: `2edfc132-582b-4f0e-8960-7a6fa460ef42`,
+unveränderlich https://2edfc132-storyboardcreator.notionsworker.workers.dev.
 HTTP-Smoke: 16 Direktaufrufe, Assets, Header, PWA und noindex bestanden.
-Lokale vollständige Prüfung: 214 Unit-/Komponententests, 30 Domain-Tests, Typen, Lint, Coverage, Lizenz, Auditgrenze und Build bestanden.
+Lokale vollständige Prüfung: 218 Unit-/Komponententests, 30 Domain-Tests, Typen, Lint, Coverage, Lizenz, Auditgrenze und Build bestanden.
 Zusätzlich 8 Release-/CI-Skript-Tests.
 
 #58/#59: 39 gerenderte Feldkombinationen und Profiler für 50 echte Szenenkarten geprüft. PDF-Fokusverlust behoben; 18 gezielte Browserfälle für Fokus/Scroll über drei Schritte und drei Browser bestanden. Dauerhafte Vorher-/Nachher-PDFs und Projektdateien unter `docs/evidence/document-comparison/`; Baseline ist der vorherige Audit-Stand, kein nachträglich behaupteter historischer Editorvergleich.
@@ -61,7 +61,7 @@ Tatsächlicher Hosting-/Service-Worker-Rückweg auf separater Cloudflare-Preview
 ## Zusätzliche Befunde aus der echten GitHub-CI
 
 - Der erste URL-Abgleich konnte nach einer langsamen IndexedDB-Abfrage bereits erfolgte Nutzereingaben zurück zum Einstieg navigieren. Der erste Abgleich respektiert nun den bestehenden `touched`-Schutz. Deterministischer Test vorher fehlgeschlagen, danach bestanden; zehn Firefox-Wiederholungen und 24 URL-Fälle in drei Browsern ohne Retries bestanden. Siehe `docs/evidence/wizard-initial-navigation-2026-11-29.md`.
-- Der PDF-Busytext konnte den Header höher machen. Die sichtbare Beschriftung bleibt nun stabil, der zugängliche Busyhinweis bleibt erhalten. Ein Positionsschutz korrigiert außerdem exportbedingte Fokus-/Scroll-Anchoring-Effekte, ohne zwischenzeitliche Nutzerinteraktionen zu überschreiben. Vier gezielte Regressionstests decken unmittelbare/verzögerte Positionsänderung und Nutzerinteraktion ab. Die genaue Linux-WebKit-Ursache des beobachteten 52-px-Sprungs ist ohne vollständige Analyse des Renderverlaufs nicht abschließend bewiesen.
+- Der PDF-Busytext konnte den Header höher machen. Die sichtbare Beschriftung bleibt nun stabil, der zugängliche Busyhinweis bleibt erhalten. Ein Positionsschutz korrigiert außerdem exportbedingte Fokus-/Scroll-Anchoring-Effekte, ohne zwischenzeitliche Nutzerinteraktionen zu überschreiben. Vier gezielte Regressionstests decken unmittelbare/verzögerte Positionsänderung und Nutzerinteraktion ab. Der folgende Trace-Abgleich isoliert zusätzlich die Verschiebung vor dem Klick; die Positionsprüfung misst nun atomar mit dem Klick.
 - Offline-Reloadtests warten jetzt auf den tatsächlich geschriebenen IndexedDB-Payload statt auf eine möglicherweise noch zum vorherigen Schreibvorgang gehörige Statusanzeige.
 - Linux-WebKit ersetzt bei vorgeschlagenen Downloadnamen Leerzeichen durch Unterstriche. Dateinamentests erwarten auf genau dieser Plattform den beobachteten Namen; Inhalt, Endung, PDF-Signatur und Exportzeitbudget bleiben unverändert geprüft.
 - CodeQL-Prüfroutinen korrigiert; Node-Testtypen explizit deklariert. Vollständige Prüfung nach `npm ci --ignore-scripts` bestanden. Abschließende CI- und Stage-Browsernachweise werden im PR #91 verlinkt; frühere fehlgeschlagene Läufe sind keine Abnahme.
@@ -71,4 +71,13 @@ Tatsächlicher Hosting-/Service-Worker-Rückweg auf separater Cloudflare-Preview
 
 Der letzte Linux-WebKit-Trace zeigte einen Autosave-Abbruch (`transaction.error === null`) zwischen Baseline-Messung und PDF-Klick. Die eingeblendete Fehler-/Backup-Aktion verschob die Seite vor Beginn des Exports. Baseline und Klick werden nun im selben Browser-Task erfasst; die strikte Positionsprüfung bleibt erhalten. Zusätzlich muss das Beispiel mit seinen drei Bild-Blobs tatsächlich in IndexedDB stehen, bevor die Exportpositionsmessung beginnt.
 
-Autosave wiederholt genau einmal ausschließlich `null`-/`AbortError`-Abbrüche innerhalb derselben Schreibwarteschlange. Neue Eingaben oder Reset verhindern veraltete Wiederholungen; dauerhafte Fehler bleiben sichtbar und ungespeichert. Quota-/Clone-/sonstige Fehler werden nicht wiederholt. Der Status zeigt bereits während des Debounce ausstehendes Speichern an. 15 Persistenztests prüfen diese Fälle einschließlich Reihenfolge; insgesamt 214 Unit-/Komponententests und30 Domain-Tests bestanden. Die zugrunde liegende Ursache des einzelnen Browserabbruchs ist nicht bewiesen; dies ist eine begrenzte Robustheitsmaßnahme, keine behauptete Reparatur der Browserengine. Native Safari-/Geräteprüfungen bleiben offen.
+Autosave wiederholt genau einmal ausschließlich `null`-/`AbortError`-Abbrüche innerhalb derselben Schreibwarteschlange. Neue Eingaben oder Reset verhindern veraltete Wiederholungen; dauerhafte Fehler bleiben sichtbar und ungespeichert. Quota-/Clone-/sonstige Fehler werden nicht wiederholt. Der Status zeigt bereits während des Debounce ausstehendes Speichern an. 15 Persistenztests prüfen diese Fälle einschließlich Reihenfolge; insgesamt 218 Unit-/Komponententests und 30 Domain-Tests bestanden. Die Wiederholung ist eine begrenzte Robustheitsmaßnahme; die zusätzlich isolierte Blob-Grenze des Testkontexts wird dadurch nicht repariert. Native Safari-/Geräteprüfungen bleiben offen.
+
+
+### Verzögerter Fokus und WebKit-Testprofil
+
+Eine während des Lazy-Loads beobachtete DOM-Änderung konnte dem inzwischen geöffneten Dateimenü den Fokus entziehen. Die verzögerte Überschriftenfokussierung wird jetzt durch neue Zeiger-, Tastatur- oder Fokusinteraktion beendet. Vier Regressionstests prüfen regulären Navigationsfokus, geöffnetes Menü, Escape-Rückweg und assistive Fokusbewegung.
+
+Die verpflichtende Prüfung gespeicherter Bilder isolierte eine Grenze des flüchtigen Playwright-WebKit-Kontexts: Selbst ein neu erzeugter Blob scheitert dort mit `UnknownError: Error preparing Blob/File data to be stored in object store`, Text und ArrayBuffer funktionieren. Ein frisches persistentes Profil derselben Engine speichert mit unveränderter App alle drei Bilder. Deshalb verwenden nur die sechs WebKit-Exportpositionsfälle jeweils ein eigenes temporäres persistentes Profil; alle Speicher-, Fokus-, Scroll- und Verlaufsprüfungen bleiben erhalten. Profile werden anschließend entfernt; ein kontrollierter Fehler bestätigte Trace und Screenshot. Lokale 18/18 Exportpositionsfälle bestanden ohne Retry. Belege und Grenzen: [WebKit-Blob-Kontext](evidence/webkit-blob-context-2026-11-29.json). Keine Änderung am App-Datei-/Speicherschema und keine daraus abgeleitete native Safari-Freigabe.
+
+Der vollständige Browserlauf und die Linux-CI für diesen Kandidaten werden nach Abschluss im PR #91 und in den zugehörigen Issues dokumentiert.
