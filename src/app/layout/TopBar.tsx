@@ -256,9 +256,7 @@ export default function TopBar({ contentOnly = false }: { contentOnly?: boolean 
                                 strokeWidth={1.8}
                                 aria-hidden="true"
                               />
-                              <span className="max-sm:hidden">
-                                {pdfBusy ? t('topbar.pdfBusy') : t('topbar.pdf')}
-                              </span>
+                              <span className="max-sm:hidden">{t('topbar.pdf')}</span>
                             </button>
                           </div>
                         )}

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 
 test('exports thirty illustrated scenes within the download budget without navigation', async ({
   page,
+  browserName,
 }) => {
   test.setTimeout(60_000);
   const scenes = Array.from({ length: 30 }, (_, index) => ({
@@ -53,7 +54,12 @@ test('exports thirty illustrated scenes within the download budget without navig
   await pdfButton.click();
   const download = await downloadPromise;
   expect(Date.now() - started).toBeLessThan(30_000);
-  expect(download.suggestedFilename()).toBe('Thirty illustrated scenes.pdf');
+  // Linux WebKit's download backend replaces spaces with underscores.
+  const expectedName =
+    browserName === 'webkit' && process.platform === 'linux'
+      ? 'Thirty_illustrated_scenes.pdf'
+      : 'Thirty illustrated scenes.pdf';
+  expect(download.suggestedFilename()).toBe(expectedName);
   const path = await download.path();
   const bytes = fs.readFileSync(path!);
   expect(bytes.subarray(0, 5).toString('ascii')).toBe('%PDF-');

@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { useTranslation } from 'react-i18next';
 import { selectProject, useStoryboardStore } from '../../shared/store/useStoryboardStore';
+import { captureExportPosition } from './exportPosition';
 import { exportElementToPdf } from '../../shared/utils/pdfExport';
 
 /**
@@ -75,7 +76,7 @@ export function useDocumentActions() {
 
   async function runPdf(includeComments: boolean) {
     if (pdfBusy) return;
-    const trigger = document.activeElement;
+    const restorePosition = captureExportPosition();
     setPdfBusy(true);
     try {
       await withDocument(async (element) => {
@@ -95,16 +96,7 @@ export function useDocumentActions() {
       console.warn('PDF-Export fehlgeschlagen:', err);
       useStoryboardStore.getState().setErrorMessage(t('topbar.pdfFailed'));
     } finally {
-      flushSync(() => setPdfBusy(false));
-      // Disabling the busy trigger blurs it in browsers. Restore only if the
-      // user has not moved focus elsewhere while the export was running.
-      if (
-        trigger instanceof HTMLElement &&
-        trigger.isConnected &&
-        document.activeElement === document.body
-      ) {
-        trigger.focus({ preventScroll: true });
-      }
+      await restorePosition(() => flushSync(() => setPdfBusy(false)));
     }
   }
 

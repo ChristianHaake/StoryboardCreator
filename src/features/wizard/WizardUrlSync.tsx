@@ -50,7 +50,11 @@ export default function WizardUrlSync() {
     if (!pathStep) return;
 
     const stepChanged = previous !== null && previous.step !== activeStep;
-    const urlDriven = previous === null || (pathChanged && !ownNavigation && !stepChanged);
+    // The initial IndexedDB read may finish after the user has already advanced
+    // through the wizard. As with autosave restore, existing input wins over the
+    // initial URL. An untouched restore still honors direct links and reloads.
+    const initialUrlWins = previous === null && !useStoryboardStore.getState().touched;
+    const urlDriven = initialUrlWins || (pathChanged && !ownNavigation && !stepChanged);
     if (urlDriven) {
       const { hasContent, metaData } = useStoryboardStore.getState();
       const target = clampStep(pathStep, { hasContent, ...metaData });

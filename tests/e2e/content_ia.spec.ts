@@ -1,4 +1,37 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+
+async function waitForSavedScene(page: Page, title: string) {
+  // The visible saved label may still describe the previous write. Wait for
+  // the actual debounced IndexedDB payload before testing reload persistence.
+  await expect
+    .poll(
+      () =>
+        page.evaluate(async () => {
+          const value = await new Promise<unknown>((resolve, reject) => {
+            const request = indexedDB.open('keyval-store', 1);
+            request.onerror = () => reject(request.error);
+            request.onsuccess = () => {
+              const db = request.result;
+              const read = db
+                .transaction('keyval', 'readonly')
+                .objectStore('keyval')
+                .get('storyboard-creator:v1:currentProject');
+              read.onsuccess = () => {
+                resolve(read.result);
+                db.close();
+              };
+              read.onerror = () => {
+                reject(read.error);
+                db.close();
+              };
+            };
+          });
+          return JSON.stringify(value);
+        }),
+      { timeout: 10000 },
+    )
+    .toContain(JSON.stringify(title));
+}
 
 test.describe('Content pages and navigation', () => {
   test('every route and wizard step has its own document title', async ({ page }) => {
@@ -148,6 +181,7 @@ test.describe('Content pages and navigation', () => {
     await page.getByRole('button', { name: 'Zum Editor', exact: true }).click();
     await page.getByRole('button', { name: /Szene hinzufügen/ }).click();
     await page.locator('article input').first().fill('Offline-Szene');
+    await waitForSavedScene(page, 'Offline-Szene');
     await expect(page.locator('header').first().getByRole('status')).toContainText('Gespeichert');
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => null));
     await page.reload();
@@ -159,10 +193,13 @@ test.describe('Content pages and navigation', () => {
     // persistence there; real Safari offline navigation remains a release check.
     if (browserName === 'webkit') {
       await page.locator('article input').first().fill('Offline in WebKit bearbeitet');
+      await waitForSavedScene(page, 'Offline in WebKit bearbeitet');
       await expect(page.locator('header').first().getByRole('status')).toContainText('Gespeichert');
       await context.setOffline(false);
       await page.reload();
-      await expect(page.locator('article input').first()).toHaveValue('Offline in WebKit bearbeitet');
+      await expect(page.locator('article input').first()).toHaveValue(
+        'Offline in WebKit bearbeitet',
+      );
       return;
     }
     await page.reload();
