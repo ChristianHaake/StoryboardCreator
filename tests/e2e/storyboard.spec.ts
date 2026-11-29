@@ -24,6 +24,7 @@ test.describe('Storyboard Creator E2E Browser Click Test Suite', () => {
     // D. Cycle Themes (light -> dark -> contrast -> light)
     // Initially, there should be no data-theme attribute (default light theme)
     await expect(page.locator('html')).not.toHaveAttribute('data-theme');
+    await page.getByRole('button', { name: 'Rechtliches und Hilfe' }).click();
 
     // Click cycle theme button (represented by sun/moon/contrast icon)
     await page.locator('button[title^="Darstellung:"]').click();
@@ -164,7 +165,7 @@ test.describe('Storyboard Creator E2E Browser Click Test Suite', () => {
     await expect(page.locator('input[placeholder="Szene 3"]')).not.toBeVisible(); // Gone
 
     // Click Undo in the toast/notification
-    await page.locator('button', { hasText: 'Rückgängig' }).click();
+    await page.getByRole('status').getByRole('button', { name: 'Rückgängig' }).click();
     await expect(page.locator('input[placeholder="Szene 3"]')).toBeVisible(); // Restored!
 
     // G. Feedback / Comments Mode

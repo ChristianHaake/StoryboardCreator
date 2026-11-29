@@ -65,12 +65,14 @@ test.describe('Wizard steps in the URL', () => {
 
   test('content pages return to the step they were opened from', async ({ page }) => {
     await reachEditor(page);
+    await page.getByRole('button', { name: 'Rechtliches und Hilfe' }).click();
     await page.getByRole('link', { name: 'Hilfe', exact: true }).click();
     await expect(page).toHaveURL(/\/hilfe$/);
     await page.getByRole('link', { name: /Zurück zur App/ }).click();
     await expect(page).toHaveURL(/\/editor$/);
     await expect(page.locator('h1', { hasText: 'URL Test' })).toBeVisible();
 
+    await page.getByRole('button', { name: 'Rechtliches und Hilfe' }).click();
     await page.getByRole('link', { name: 'Hilfe', exact: true }).click();
     await page.goBack();
     await expect(page).toHaveURL(/\/editor$/);

@@ -574,9 +574,10 @@ const es: Translations = {
     close: 'Cerrar',
   },
   footer: {
-    credit: 'Un proyecto de',
+    local: 'El contenido del proyecto permanece en tu navegador.',
     support: 'Apoyar',
-    nav: 'Aspectos legales y ayuda',
+    nav: 'Navegación del pie de página',
+    infoNav: 'Aviso legal y ayuda',
     help: 'Ayuda',
     examples: 'Ejemplos',
     about: 'Acerca de',

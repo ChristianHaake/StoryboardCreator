@@ -17,6 +17,7 @@ test('bundled examples and their images open after an offline restart', async ({
   await context.setOffline(true);
   try {
     await page.reload();
+    await page.getByRole('button', { name: 'Rechtliches und Hilfe' }).click();
     await page.getByRole('link', { name: 'Beispiele', exact: true }).click();
     await page.getByRole('button', { name: 'Beispiel laden: Kurzfilm', exact: true }).click();
     await expect(page.locator('article[id^="scene-"]')).toHaveCount(3);

@@ -562,9 +562,10 @@ const en: Translations = {
     close: 'Close',
   },
   footer: {
-    credit: 'A project by',
+    local: 'Project content stays in your browser.',
     support: 'Support',
-    nav: 'Legal and help',
+    nav: 'Footer navigation',
+    infoNav: 'Legal and help',
     help: 'Help',
     examples: 'Examples',
     about: 'About',

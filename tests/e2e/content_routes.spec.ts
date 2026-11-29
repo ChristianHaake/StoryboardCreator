@@ -1,5 +1,9 @@
 import { expect, test } from '@playwright/test';
 
+async function openInfoMenu(page: import('@playwright/test').Page) {
+  await page.getByRole('button', { name: 'Rechtliches und Hilfe' }).click();
+}
+
 test('examples replace existing work only after confirmation', async ({ page }) => {
   await page.goto('/');
   await page
@@ -11,7 +15,11 @@ test('examples replace existing work only after confirmation', async ({ page }) 
   await page.getByRole('button', { name: '+ Szene hinzufügen' }).click();
   await page.getByLabel('Szene 1', { exact: true }).fill('Eigene Szene');
 
-  await page.locator('footer').getByRole('link', { name: 'Beispiele' }).click();
+  await openInfoMenu(page);
+  await page
+    .getByRole('navigation', { name: 'Rechtliches und Hilfe' })
+    .getByRole('link', { name: 'Beispiele' })
+    .click();
   await expect(page).toHaveURL(/\/beispiele$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Mit Beispiel starten');
   const podcast = page.getByRole('button', { name: 'Beispiel laden: Podcast' });
@@ -23,7 +31,11 @@ test('examples replace existing work only after confirmation', async ({ page }) 
   await page.getByRole('link', { name: '← Zurück zur App' }).click();
   await expect(page.getByLabel('Szene 1', { exact: true })).toHaveValue('Eigene Szene');
 
-  await page.locator('footer').getByRole('link', { name: 'Beispiele' }).click();
+  await openInfoMenu(page);
+  await page
+    .getByRole('navigation', { name: 'Rechtliches und Hilfe' })
+    .getByRole('link', { name: 'Beispiele' })
+    .click();
   await page.getByRole('button', { name: 'Beispiel laden: Podcast' }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: 'Ersetzen' }).click();
   await expect(page).toHaveURL(/\/editor$/);
@@ -39,8 +51,17 @@ test('contact route has a plain email link and unknown routes show a localized 4
   await page.goto('/kontakt');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kontakt');
   await expect(page.locator('a[href="mailto:apps@haak3.de"]')).toHaveText('apps@haak3.de');
-  await expect(page.locator('footer').getByRole('link', { name: 'Beispiele' })).toBeVisible();
-  await expect(page.locator('footer').getByRole('link', { name: 'Kontakt' })).toBeVisible();
+  await openInfoMenu(page);
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Rechtliches und Hilfe' })
+      .getByRole('link', { name: 'Beispiele' }),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Rechtliches und Hilfe' })
+      .getByRole('link', { name: 'Kontakt' }),
+  ).toBeVisible();
 
   await page.getByRole('combobox', { name: 'Sprache' }).selectOption('nl');
   await page.goto('/bestaat-niet');
@@ -54,14 +75,18 @@ test('contact route has a plain email link and unknown routes show a localized 4
   expect(width[0]).toBeLessThanOrEqual(width[1] ?? 0);
 });
 
-test('terms route is directly reachable with a title and footer link', async ({ page }) => {
+test('terms route is directly reachable with a title and information menu link', async ({
+  page,
+}) => {
   await page.goto('/agb');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nutzungsbedingungen');
   await expect(page).toHaveTitle('AGB – Storyboard-Creator');
-  await expect(page.locator('footer').getByRole('link', { name: 'AGB' })).toHaveAttribute(
-    'href',
-    '/agb',
-  );
+  await openInfoMenu(page);
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Rechtliches und Hilfe' })
+      .getByRole('link', { name: 'AGB' }),
+  ).toHaveAttribute('href', '/agb');
 });
 
 test('more-apps link stays visible and safe in every language on narrow screens', async ({

@@ -35,6 +35,7 @@ import {
 } from '../domain/history';
 import type { ContentLanguage } from '../features/markdown/MarkdownView';
 import { SUPPORTED_LANGUAGES } from '../shared/i18n';
+import ActionBar from './layout/ActionBar';
 import hilfeDe from '../content/hilfe.md?raw';
 import hilfeEn from '../content/hilfe.en.md?raw';
 import hilfeEs from '../content/hilfe.es.md?raw';
@@ -314,7 +315,7 @@ function AppShell({
 
   return (
     <div
-      className="family-app flex min-h-screen flex-col bg-slate-100 text-slate-900 print:bg-white"
+      className={`family-app flex min-h-screen flex-col bg-slate-100 text-slate-900 print:bg-white ${pathStep ? 'family-app--with-project-action-bar' : ''}`}
       onClickCapture={(event) => {
         const link = (event.target as Element).closest<HTMLAnchorElement>('a[href]');
         if (
@@ -413,6 +414,7 @@ function AppShell({
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
+      {pathStep && <ActionBar />}
       {!hideFooter && <Footer />}
       <ConfirmDialog />
     </div>

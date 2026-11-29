@@ -571,9 +571,10 @@ const nl: Translations = {
     close: 'Sluiten',
   },
   footer: {
-    credit: 'Een project van',
+    local: 'Projectinhoud blijft in je browser.',
     support: 'Ondersteunen',
-    nav: 'Juridische informatie en hulp',
+    nav: 'Voetnavigatie',
+    infoNav: 'Juridisch en hulp',
     help: 'Hulp',
     examples: 'Voorbeelden',
     about: 'Over',

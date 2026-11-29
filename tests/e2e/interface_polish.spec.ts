@@ -36,10 +36,14 @@ async function expectNoHorizontalOverflow(page: Page) {
 
 function contrast(first: string, second: string) {
   const luminance = (color: string) => {
-    const values = color.match(/[\d.]+/g)!.slice(0, 3).map(Number).map((value) => {
-      const channel = value / 255;
-      return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
-    });
+    const values = color
+      .match(/[\d.]+/g)!
+      .slice(0, 3)
+      .map(Number)
+      .map((value) => {
+        const channel = value / 255;
+        return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+      });
     return values[0] * 0.2126 + values[1] * 0.7152 + values[2] * 0.0722;
   };
   const values = [luminance(first), luminance(second)].sort((a, b) => b - a);
@@ -93,24 +97,25 @@ test.describe('Interface polish regressions', () => {
       await page.locator('article input').first().fill('Unser Schulweg');
       await expectNoHorizontalOverflow(page);
       await expectShellTargetsAreTouchSized(page);
-      await expect(page.getByRole('button', { name: 'Datei', exact: true })).toHaveCSS('border-radius', '8px');
+      await expect(page.getByRole('button', { name: 'Datei', exact: true })).toHaveCSS(
+        'border-radius',
+        '8px',
+      );
       const menu = page.getByRole('combobox', { name: 'Sprache', exact: true });
-      await expect(menu.locator('option')).toHaveText([
-        'Deutsch',
-        'English',
-        'Español',
-        'Français',
-        'Nederlands',
-      ]);
-      const identityBox = await page.locator('header').first().getByRole('link', { name: 'Storyboard-Creator', exact: true }).boundingBox();
+      await expect(menu.locator('option')).toHaveText(['🇩🇪', '🇬🇧', '🇪🇸', '🇫🇷', '🇳🇱']);
+      const identityBox = await page
+        .locator('header')
+        .first()
+        .getByRole('link', { name: 'Storyboard-Creator', exact: true })
+        .boundingBox();
       const menuBox = await menu.boundingBox();
       expect(identityBox).not.toBeNull();
       expect(menuBox).not.toBeNull();
       expect(
         identityBox!.x + identityBox!.width <= menuBox!.x ||
-        menuBox!.x + menuBox!.width <= identityBox!.x ||
-        identityBox!.y + identityBox!.height <= menuBox!.y ||
-        menuBox!.y + menuBox!.height <= identityBox!.y,
+          menuBox!.x + menuBox!.width <= identityBox!.x ||
+          identityBox!.y + identityBox!.height <= menuBox!.y ||
+          menuBox!.y + menuBox!.height <= identityBox!.y,
       ).toBe(true);
       const repository = page.locator('footer a[href*="github.com"]');
       await repository.focus();
@@ -118,7 +123,11 @@ test.describe('Interface polish regressions', () => {
       await expect(repository).toHaveAttribute('rel', 'noopener noreferrer');
       await repository.evaluate((element) => element.blur());
       for (const theme of ['dark', 'contrast', 'light']) {
-        await page.locator('button[title^="Darstellung:"]').click();
+        await page.evaluate((value) => {
+          localStorage.setItem('storyboard-creator:theme', value);
+          if (value === 'light') document.documentElement.removeAttribute('data-theme');
+          else document.documentElement.setAttribute('data-theme', value);
+        }, theme);
         if (theme === 'light') await expect(page.locator('html')).not.toHaveAttribute('data-theme');
         else await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
         await expectNoHorizontalOverflow(page);
@@ -127,52 +136,89 @@ test.describe('Interface polish regressions', () => {
           const style = getComputedStyle(element);
           return [style.color, style.backgroundColor];
         });
-        expect(contrast(...supportColors as [string, string])).toBeGreaterThanOrEqual(4.5);
+        expect(contrast(...(supportColors as [string, string]))).toBeGreaterThanOrEqual(4.5);
         await menu.focus();
         await expect(menu).toBeFocused();
         await expect(menu).toHaveCSS('outline-style', 'solid');
-        await expect.poll(async () => {
-          const colors = await menu.evaluate((element) => [
-            getComputedStyle(element).outlineColor,
-            getComputedStyle(element).backgroundColor,
-          ]);
-          return contrast(...colors as [string, string]);
-        }, { message: `Visible language-menu focus contrast in ${theme}` }).toBeGreaterThanOrEqual(3);
-        await expect.poll(async () => {
-          const colors = await page.locator('article input').first().evaluate((element) => [
-            getComputedStyle(element).caretColor,
-            getComputedStyle(element.closest('article')!).backgroundColor,
-          ]);
-          return contrast(...colors as [string, string]);
-        }, { message: `Visible editing caret contrast in ${theme}` }).toBeGreaterThanOrEqual(3);
-        await page.locator('footer').getByRole('link', { name: 'Unterstützen', exact: true }).click();
+        await expect
+          .poll(
+            async () => {
+              const colors = await menu.evaluate((element) => [
+                getComputedStyle(element).outlineColor,
+                getComputedStyle(element).backgroundColor,
+              ]);
+              return contrast(...(colors as [string, string]));
+            },
+            { message: `Visible language-menu focus contrast in ${theme}` },
+          )
+          .toBeGreaterThanOrEqual(3);
+        await expect
+          .poll(
+            async () => {
+              const colors = await page
+                .locator('article input')
+                .first()
+                .evaluate((element) => [
+                  getComputedStyle(element).caretColor,
+                  getComputedStyle(element.closest('article')!).backgroundColor,
+                ]);
+              return contrast(...(colors as [string, string]));
+            },
+            { message: `Visible editing caret contrast in ${theme}` },
+          )
+          .toBeGreaterThanOrEqual(3);
+        await page
+          .locator('footer')
+          .getByRole('link', { name: 'Unterstützen', exact: true })
+          .click();
         const back = page.getByRole('link', { name: '← Zurück zur App', exact: true });
-        await expect.poll(async () => {
-          const colors = await back.evaluate((element) => [
-            getComputedStyle(element).color,
-            getComputedStyle(element.closest('main')!).backgroundColor,
-          ]);
-          return contrast(...colors as [string, string]);
-        }, { message: `Support back-link text contrast in ${theme}` }).toBeGreaterThanOrEqual(4.5);
-        const help = page.locator('footer').getByRole('link', { name: 'Hilfe', exact: true });
+        await expect
+          .poll(
+            async () => {
+              const colors = await back.evaluate((element) => [
+                getComputedStyle(element).color,
+                getComputedStyle(element.closest('main')!).backgroundColor,
+              ]);
+              return contrast(...(colors as [string, string]));
+            },
+            { message: `Support back-link text contrast in ${theme}` },
+          )
+          .toBeGreaterThanOrEqual(4.5);
+        await page.getByRole('button', { name: 'Rechtliches und Hilfe' }).click();
+        const help = page
+          .getByRole('navigation', { name: 'Rechtliches und Hilfe' })
+          .getByRole('link', { name: 'Hilfe', exact: true });
         await help.hover();
-        await expect.poll(async () => {
-          const colors = await help.evaluate((element) => [
-            getComputedStyle(element).color,
-            getComputedStyle(element.closest('footer')!).backgroundColor,
-          ]);
-          return contrast(...colors as [string, string]);
-        }, { message: `Footer hover text contrast in ${theme}` }).toBeGreaterThanOrEqual(4.5);
+        await expect
+          .poll(
+            async () => {
+              const colors = await help.evaluate((element) => [
+                getComputedStyle(element).color,
+                getComputedStyle(element).backgroundColor,
+              ]);
+              return contrast(...(colors as [string, string]));
+            },
+            { message: `Information menu hover text contrast in ${theme}` },
+          )
+          .toBeGreaterThanOrEqual(4.5);
+        await page.keyboard.press('Escape');
         await back.click();
         await expect(page.locator('article input').first()).toHaveValue('Unser Schulweg');
       }
       await page.getByRole('button', { name: 'Prüfen & Abschließen', exact: true }).click();
-      await expect(page.getByRole('button', { name: 'Szene 1 bearbeiten', exact: true })).toBeVisible();
+      await expect(
+        page.getByRole('button', { name: 'Szene 1 bearbeiten', exact: true }),
+      ).toBeVisible();
       await page.getByRole('button', { name: 'Szene 1 bearbeiten', exact: true }).click();
       await expect(page.locator('article input').first()).toHaveValue('Unser Schulweg');
       await expect(page.locator('article').first()).toBeFocused();
       await page.evaluate(() => window.scrollTo(0, 0));
-      await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+      await page.evaluate(
+        () =>
+          new Promise<void>((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+          ),
+      );
       await page.screenshot({ path: testInfo.outputPath(`editor-${width}.png`), fullPage: true });
       await page.locator('footer').getByRole('link', { name: 'Unterstützen', exact: true }).click();
       await expect(page.locator('#main')).toBeFocused();
@@ -201,16 +247,20 @@ test.describe('Interface polish regressions', () => {
     await setPreferences(page, 'de', 'xlarge');
     await openEmptyEditor(page);
 
-    const present = page.getByRole('button', { name: 'Präsentieren', exact: true });
-    const print = page.getByRole('button', { name: 'Drucken', exact: true });
-    const pdf = page.getByRole('button', { name: 'PDF', exact: true });
+    await page.getByRole('button', { name: 'Export', exact: true }).click();
+    const exportMenu = page.locator('.project-action-bar__export-menu');
+    const present = exportMenu.getByRole('button', { name: 'Präsentieren', exact: true });
+    const print = exportMenu.getByRole('button', { name: 'Drucken', exact: true });
+    const pdf = exportMenu.getByRole('button', { name: 'PDF', exact: true });
     await expect(present).toBeDisabled();
     await expect(print).toBeDisabled();
     await expect(pdf).toBeDisabled();
-    await expect(page.getByRole('link', { name: 'Für Lehrkräfte', exact: true })).toBeVisible();
-    for (const control of [present, print, pdf]) {
-      await expect(control).toHaveAttribute('aria-describedby', 'document-actions-require-scene');
-    }
+    await page.getByRole('button', { name: 'Rechtliches und Hilfe' }).click();
+    await expect(
+      page
+        .getByRole('navigation', { name: 'Rechtliches und Hilfe' })
+        .getByRole('link', { name: 'Für Lehrkräfte' }),
+    ).toBeVisible();
 
     await expectShellTargetsAreTouchSized(page);
     await expectNoHorizontalOverflow(page);

@@ -50,6 +50,18 @@ and shared cannot import features. The app layer remains the composition root.
 
 ## App-specific decisions
 
+- **Navigation for the 2.0 shell:** At the operator's explicit request, help,
+  examples, about, educator guidance, contact, terms, privacy and imprint move
+  into the header information menu as in Feedbackbogen-Generator. The footer
+  retains haak3 attribution, the local-processing note, visible support and
+  “Weitere Apps” links, and the public repository link. This deliberately
+  differs from the standard's rule to keep legal links visible in the footer.
+  Display settings remain accessible in the information menu.
+  The native language control displays flags while keeping full language names
+  available to assistive technology; this differs from the standard's
+  no-flags rule. Scope: Storyboard-Creator shell only; permanent operator
+  decision, review at the next family-shell redesign.
+
 - **Family UI migration:** semantic orange action/brand roles and warm light
   neutrals replace the blue chrome. Original logo pixels and IndexedDB key
   remain intact; the codec explicitly migrates old scene fields. Existing

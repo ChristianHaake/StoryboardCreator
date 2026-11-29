@@ -570,9 +570,10 @@ const de = {
     close: 'Schließen',
   },
   footer: {
-    credit: 'Ein Projekt von',
+    local: 'Projektinhalte bleiben im Browser.',
     support: 'Unterstützen',
-    nav: 'Rechtliches und Hilfe',
+    nav: 'Fußnavigation',
+    infoNav: 'Rechtliches und Hilfe',
     help: 'Hilfe',
     examples: 'Beispiele',
     about: 'Über',

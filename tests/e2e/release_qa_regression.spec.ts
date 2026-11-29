@@ -125,7 +125,7 @@ test.describe('Release QA regression smoke', () => {
     await page.getByLabel('Handlung / Bildbeschreibung').nth(2).fill('Drei');
 
     await page.locator('button[aria-label="Szene 1 löschen"]').click();
-    await page.locator('button', { hasText: 'Rückgängig' }).click();
+    await page.getByRole('status').getByRole('button', { name: 'Rückgängig' }).click();
     await expect.poll(async () => sceneActionValues(page)).toEqual(['Eins', 'Zwei', 'Drei']);
 
     await page.locator('button[aria-label="Szene 3 nach oben verschieben"]').click();

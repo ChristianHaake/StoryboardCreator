@@ -21,16 +21,14 @@ for (const [locale, copy] of Object.entries({ de, en, fr, es, nl })) {
     await page.getByRole('button', { name: 'Zum Editor', exact: true }).click();
     await page.getByRole('button', { name: /Szene hinzufügen/ }).click();
     await page.locator('article[id^="scene-"] input').first().fill('Preserved scene');
-    await page.locator('[data-creator-language] select').selectOption(locale);
+    await page.locator('.language-menu select').selectOption(locale);
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
     for (const width of [320, 360]) {
       await page.setViewportSize({ width, height: 900 });
       await expectCreatorFooter(page, creatorCopy[locale as keyof typeof creatorCopy].moreApps);
     }
-    await page
-      .locator('footer')
-      .getByRole('link', { name: copy.footer.examples, exact: true })
-      .click();
+    await page.getByRole('button', { name: copy.footer.infoNav }).click();
+    await page.getByRole('link', { name: copy.footer.examples, exact: true }).click();
     const trigger = page.getByRole('button', {
       name: `${copy.wizard.useTemplate}: ${copy.format.shortFilm}`,
       exact: true,
