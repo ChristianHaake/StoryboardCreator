@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { useStoryboardStore } from '../../app/store/useStoryboardStore';
-import type { WizardStep } from '../../app/store/types';
+import { useStoryboardStore } from '../../shared/store/useStoryboardStore';
+import type { WizardStep } from '../../domain/wizardStep';
 import { PATH_BY_STEP, STEP_BY_PATH, clampStep } from './wizardPaths';
 
 /**
@@ -53,7 +53,7 @@ export default function WizardUrlSync() {
     const urlDriven = previous === null || (pathChanged && !ownNavigation && !stepChanged);
     if (urlDriven) {
       const { hasContent, metaData } = useStoryboardStore.getState();
-      const target = clampStep(pathStep, { hasContent, projectName: metaData.projectName });
+      const target = clampStep(pathStep, { hasContent, ...metaData });
       if (target !== activeStep) setWizardStep(target, true);
       if (PATH_BY_STEP[target] !== pathname) go(PATH_BY_STEP[target], true);
       return;

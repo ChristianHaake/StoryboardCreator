@@ -13,12 +13,12 @@ test.describe('Storyboard Creator E2E Browser Click Test Suite', () => {
     await expect(page.locator('button', { hasText: 'Kurzfilm' })).toBeVisible();
 
     // B. Switch to English
-    await page.locator('button', { hasText: /^EN$/ }).click();
+    await page.getByRole('combobox', { name: 'Sprache' }).selectOption('en');
     // Verify translation occurred
     await expect(page.locator('button', { hasText: 'Short Film' })).toBeVisible();
 
     // C. Switch back to German
-    await page.locator('button', { hasText: /^DE$/ }).click();
+    await page.getByRole('combobox', { name: 'Language' }).selectOption('de');
     await expect(page.locator('button', { hasText: 'Kurzfilm' })).toBeVisible();
 
     // D. Cycle Themes (light -> dark -> contrast -> light)
@@ -130,7 +130,7 @@ test.describe('Storyboard Creator E2E Browser Click Test Suite', () => {
 
     // E. Custom Fields Dialog
     await page.locator('button', { hasText: 'Felder konfigurieren' }).click();
-    const configDialog = page.locator('dialog');
+    const configDialog = page.getByRole('dialog', { name: 'Felder konfigurieren' });
     await expect(configDialog).toBeVisible();
 
     // Add custom text field "Lichtstimmung"
@@ -212,12 +212,12 @@ test.describe('Storyboard Creator E2E Browser Click Test Suite', () => {
 
     // I. Move to Step 5: Export Screen
     await page.locator('button', { hasText: 'Weiter zum Export' }).click();
-    await expect(page.locator('h1')).toContainText('Dein Storyboard ist fertig!');
+    await expect(page.locator('h1')).toContainText('Dein Storyboard exportieren');
 
     // J. Presentation View Test
     await page.locator('a', { hasText: 'Präsentation starten' }).click();
     // We are on /play
-    await expect(page.url()).toContain('/play');
+    await expect(page).toHaveURL(/\/play$/);
     // Navigation check
     await expect(page.locator('div').filter({ hasText: '1 / 3' }).first()).toBeVisible();
 
@@ -227,8 +227,8 @@ test.describe('Storyboard Creator E2E Browser Click Test Suite', () => {
 
     // Exit Presentation
     await page.locator('button[aria-label="Präsentation beenden"]').click();
-    await expect(page.url()).not.toContain('/play');
+    await expect(page).not.toHaveURL(/\/play$/);
     // Ensure we are back on the export screen
-    await expect(page.locator('h1')).toContainText('Dein Storyboard ist fertig!');
+    await expect(page.locator('h1')).toContainText('Dein Storyboard exportieren');
   });
 });

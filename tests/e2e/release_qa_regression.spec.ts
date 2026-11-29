@@ -13,9 +13,8 @@ async function createBasicProject(page: Page, name = 'Release QA') {
 }
 
 async function sceneActionValues(page: Page) {
-  return page
-    .getByLabel('Handlung / Bildbeschreibung')
-    .evaluateAll((fields) => fields.map((field) => (field as HTMLTextAreaElement).value));
+  const fields = await page.getByLabel('Handlung / Bildbeschreibung').all();
+  return Promise.all(fields.map((field) => field.inputValue()));
 }
 
 test.describe('Release QA regression smoke', () => {
@@ -91,13 +90,13 @@ test.describe('Release QA regression smoke', () => {
       )
       .toBe(true);
     // Nach Druck/PDF kehrt die App automatisch zum Export-Schritt zurück.
-    await expect(page.locator('h1', { hasText: 'Dein Storyboard ist fertig!' })).toBeVisible();
+    await expect(page.locator('h1', { hasText: 'Dein Storyboard exportieren' })).toBeVisible();
 
     const exportScreenPdfDownloadPromise = page.waitForEvent('download', { timeout: 30_000 });
     await page.locator('button', { hasText: 'Als PDF herunterladen' }).click();
     const exportScreenPdfDownload = await exportScreenPdfDownloadPromise;
     expect(exportScreenPdfDownload.suggestedFilename()).toBe('Release QA Roundtrip.pdf');
-    await expect(page.locator('h1', { hasText: 'Dein Storyboard ist fertig!' })).toBeVisible();
+    await expect(page.locator('h1', { hasText: 'Dein Storyboard exportieren' })).toBeVisible();
 
     await page.getByRole('button', { name: 'Datei', exact: true }).click();
     await page.locator('button', { hasText: 'Zurücksetzen' }).click();
@@ -139,6 +138,8 @@ test.describe('Release QA regression smoke', () => {
       await expect(
         page.getByText(`Szene über Position ${sceneNumber} bewegt.`, { exact: true }),
       ).toBeAttached();
+      // The sensor installs keydown in a later task than its pickup announcement.
+      await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
       await handle.press('ArrowUp');
       await expect(
         page.getByText(`Szene über Position ${sceneNumber - 1} bewegt.`, { exact: true }),
@@ -191,7 +192,7 @@ test.describe('Release QA regression smoke', () => {
 
     const title = page.getByText(longTitle, { exact: true });
     await expect(title).toBeVisible();
-    await expect(page.getByText('Teilweise (OK)', { exact: true })).toBeVisible();
+    await expect(page.getByText('Teilweise ausgefüllt', { exact: true })).toBeVisible();
 
     const metrics = await page.evaluate(() => ({
       innerWidth: window.innerWidth,

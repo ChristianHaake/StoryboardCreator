@@ -35,8 +35,7 @@ function project(): StoryboardProject {
         title: '',
         action: '',
         text: '',
-        audio: { dialogue: '', soundEffects: '', music: '' },
-        camera: { shotSize: '', angle: '', movement: '' },
+        audio: { soundEffects: '' },
         location: '',
         materials: [],
       },
@@ -67,7 +66,7 @@ describe('loadAutosave', () => {
   it('validates legacy project payloads', async () => {
     getMock.mockResolvedValue(project());
     await expect(loadAutosave()).resolves.toMatchObject({
-      project: { version: '1.5' },
+      project: { version: '1.7' },
       images: {},
     });
   });

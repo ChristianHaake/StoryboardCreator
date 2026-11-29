@@ -1,5 +1,5 @@
 import { Suspense, lazy, useLayoutEffect, useRef } from 'react';
-import { useStoryboardStore } from '../../app/store/useStoryboardStore';
+import { useStoryboardStore } from '../../shared/store/useStoryboardStore';
 import LoadingStatus from '../../shared/ui/LoadingStatus';
 import StartScreen from './StartScreen';
 import SetupScreen from './SetupScreen';
@@ -47,7 +47,7 @@ export default function WizardRouter() {
       ref={mainRef}
       id="main"
       tabIndex={-1}
-      className="mx-auto w-full max-w-7xl flex-1 p-4 focus:outline-none sm:p-6 lg:p-8"
+      className={`mx-auto w-full flex-1 p-4 focus:outline-none sm:p-6 lg:p-8 ${activeStep === 'editor' ? 'max-w-[1800px]' : 'max-w-7xl'}`}
     >
       {activeStep === 'start' && <StartScreen />}
       {activeStep === 'setup' && <SetupScreen />}

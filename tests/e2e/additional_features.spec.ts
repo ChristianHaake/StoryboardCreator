@@ -81,7 +81,7 @@ test.describe('Storyboard Creator Additional Features E2E Suite', () => {
     // on "Gespeichert" from the earlier metadata save, so poll the stored
     // payload until the scene title has actually landed before reloading —
     // otherwise the reload races the debounced write (flaky on WebKit).
-    await expect(page.locator('span[role="status"]')).toContainText('Gespeichert');
+    await expect(page.locator('header').getByRole('status')).toContainText('Gespeichert');
     await expect
       .poll(() => readAutosaveRaw(page), { timeout: 10000 })
       .toContain('Gesicherte Szene');
@@ -90,7 +90,7 @@ test.describe('Storyboard Creator Additional Features E2E Suite', () => {
     await page.reload();
 
     // Go back to setup screen to check metadata
-    await page.locator('button', { hasText: 'Zurück zu Einstellungen' }).click();
+    await page.getByRole('button', { name: 'Zurück zu Einrichten' }).click();
 
     // Verify the project was loaded from autosave
     await expect(page.locator('#projectName')).toHaveValue('Autosave Test Projekt');
@@ -156,7 +156,7 @@ test.describe('Storyboard Creator Additional Features E2E Suite', () => {
 
     // Open configuration dialog
     await page.locator('button', { hasText: 'Felder konfigurieren' }).click();
-    const dialog = page.locator('dialog');
+    const dialog = page.getByRole('dialog', { name: 'Felder konfigurieren' });
     await expect(dialog).toBeVisible();
 
     // Add text field "Requisite"
@@ -195,7 +195,7 @@ test.describe('Storyboard Creator Additional Features E2E Suite', () => {
     // IndexedDB before reloading. The status indicator stays on "Gespeichert"
     // from earlier saves, so asserting on it can race the pending write and
     // reload before the last edit is persisted (flaky on WebKit).
-    await expect(page.locator('span[role="status"]')).toContainText('Gespeichert');
+    await expect(page.locator('header').getByRole('status')).toContainText('Gespeichert');
     await expect
       .poll(() => readAutosaveRaw(page), { timeout: 10000 })
       .toMatch(/Kaffeetasse[\s\S]*Vogel|Vogel[\s\S]*Kaffeetasse/);
@@ -324,7 +324,7 @@ test.describe('Storyboard Creator Additional Features E2E Suite', () => {
     // Escape remains global even while an interactive control is focused.
     await playButton.focus();
     await page.keyboard.press('Escape');
-    await expect(page.url()).not.toContain('/play');
+    await expect(page).not.toHaveURL(/\/play$/);
   });
 
   test('7. File Operations (Reset & Import)', async ({ page }) => {
@@ -392,7 +392,7 @@ test.describe('Storyboard Creator Additional Features E2E Suite', () => {
     });
 
     // Go back to setup screen to check metadata
-    await page.locator('button', { hasText: 'Zurück zu Einstellungen' }).click();
+    await page.getByRole('button', { name: 'Zurück zu Einrichten' }).click();
 
     // Verify metadata
     await expect(page.locator('#projectName')).toHaveValue('Geladenes Projekt');
