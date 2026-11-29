@@ -34,8 +34,25 @@ Für **jeden** Eintrag erfassen: prüfende Person, Datum, unveränderliche Stage
 
 ## Betrieb und verbleibende technische Nachweise
 
-- Main war bei der lesenden GitHub-Prüfung ungeschützt (HTTP 404 „Branch not protected“). Ziel: PR, grünes `static`, drei `e2e`-Checks und beide Node-LTS-Checks; keine stillen Admin-Umgehungen. Branch-Schutz und endgültige Merge-Regeln werden erst anhand der tatsächlich erzeugten Checknamen eingerichtet/verifiziert.
+- Main-Schutz eingerichtet und per API zurückgelesen: aktueller PR-Branch, `static`, drei `e2e`-Checks und `Node LTS (24)/(26)` erforderlich; Force-Push/Löschen gesperrt, Gespräche aufzulösen. Squash als einzige Merge-Strategie, Repository-Auto-Merge verfügbar (für diesen Draft nicht aktiviert). Einzel-Maintainer-Ausnahme: null fremde Pflichtfreigaben, Admin-Bypass verfügbar und nur mit dokumentiertem Grund/Prüfnachweis zu nutzen. Kein CodeQL-Workflow vorhanden; nicht als vorhandenen Check behauptet. Details: CONTRIBUTING.md.
 - Arbeitsmodell: Integration auf `codex/storyboard-2.0-integration`, PR nach main; Stage ist ein Cloudflare-Preview dieses Kandidaten. Kein Merge/Push auf main für einen Stage-Test. Squash-Merge ist der vorgesehene Integrationsweg; keine automatische Produktionsfreigabe durch grüne CI.
 - #63: Zehn vergleichbare echte CI-Läufe für den Laufzeitmedian sind ein Beobachtungsnachweis, kein lokaler Benchmark. Einzelne grüne Läufe oder wiederholte künstliche Läufe ersetzen keine belastbare Vergleichsreihe.
 - #64: Dependabot-Gruppierung ist konfiguriert. Historische einzelne Update-PRs belegen die neue Gruppierung nicht; erste tatsächlich erzeugte Gruppen-PR nach Merge der Konfiguration verlinken.
 - #77: Historische lesende Pilotworkflows für StoryboardDesigner und CA-15 existieren, enthalten aber keine abrufbaren Ausführungen mehr. Keine Testereignisse schreiben, um einen angeblich lesenden Nachweis herzustellen. Für Abschluss werden archivierte Ereignis-/Ausführungs-IDs und Paar-/Feldvergleich benötigt; separater Sync-Betrieb, kein Redesign-Blocker.
+
+## Aktueller Kandidat
+
+Integrations-PR: https://github.com/ChristianHaake/StoryboardDesigner/pull/91 (Draft).
+Stage-Deployment: `8ecd097a-c87d-4487-b90a-f35bf2284258`,
+unveränderlich https://8ecd097a-storyboardcreator.notionsworker.workers.dev.
+HTTP-Smoke: 16 Direktaufrufe, Assets, Header, PWA und noindex bestanden.
+Lokale vollständige Prüfung: 199 Unit-/Komponententests, 30 Domain-Tests, Typen, Lint, Coverage, Lizenz, Auditgrenze und Build bestanden.
+Zusätzlich 8 Release-/CI-Skript-Tests.
+
+#58/#59: 39 gerenderte Feldkombinationen und Profiler für 50 echte Szenenkarten geprüft. PDF-Fokusverlust behoben; 18 gezielte Browserfälle für Fokus/Scroll über drei Schritte und drei Browser bestanden. Dauerhafte Vorher-/Nachher-PDFs und Projektdateien unter `docs/evidence/document-comparison/`; Baseline ist der vorherige Audit-Stand, kein nachträglich behaupteter historischer Editorvergleich.
+
+#66: Chromium-CDP meldet keine Manifest-/Installierbarkeitsfehler. Fünf Iconreferenzen in allen drei Browserengines geladen/dekodiert; native Installationsoberflächen bleiben manuell. 27 berechnete Farbpaare erfüllen ihre jeweiligen Mindestwerte; übrige Zustände sind davon nicht pauschal abgedeckt (siehe `docs/evidence/contrast-2026-11-29.md`).
+
+Vollständiger Browserlauf auf Deployment `8ecd097a`: **307 bestanden, 29 begründet ausgelassen, 0 Fehler** (4,1 Minuten). Auslassungen sind redundante engineübergreifende Audit-/Screenshotfälle und die bekannte WebKit-Offline-Emulationsgrenze; keine bestandenen manuellen Prüfungen daraus ableiten.
+
+Tatsächlicher Hosting-/Service-Worker-Rückweg auf separater Cloudflare-Preview `recovery-audit` bestanden: Kandidat `75d16f69` → Recovery `690a55ae` → Kandidat `083e1345`. Beide Update-Hinweise bestätigt, Einzelansicht und Rückkehr zum Workspace geprüft, vollständiges Projekt-JSON und drei Bildprüfsummen erhalten. Ausführliche IDs/Hashes und anfängliche CDN-Propagation-Timeouts: `docs/evidence/hosting-recovery-2026-11-29.json`. Stable Stage und Produktion wurden dabei nicht verändert.

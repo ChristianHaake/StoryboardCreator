@@ -52,3 +52,26 @@ Kernprüfungen aus. Dokumentiere zusätzliche manuelle Prüfungen im Pull Reques
 
 Sicherheitslücken bitte nicht als öffentliches Issue melden. Der Meldeweg steht
 in [SECURITY.md](SECURITY.md).
+
+## Integration und Branch-Schutz
+
+`main` ist produktiv. Redesign-Kandidaten bleiben auf `codex/*` und werden als
+Cloudflare-Preview `stage` zum Test bereitgestellt; ein Stage-Test benötigt
+keinen Merge nach `main`. Der historische Git-Branch `stage` ist kein
+zusätzlicher Freigabeschritt und wird für diesen Kandidaten nicht automatisch
+weitergeschoben.
+
+GitHub verlangt einen aktuellen PR-Branch sowie `static`, `e2e (chromium)`,
+`e2e (webkit)`, `e2e (firefox)`, `Node LTS (24)` und `Node LTS (26)`.
+Force-Push und Löschen von `main` sind gesperrt; offene Review-Gespräche müssen
+aufgelöst werden. Es wird ausschließlich per Squash integriert. Auto-Merge ist
+als Repository-Funktion verfügbar, muss aber je PR nach Freigabe ausdrücklich
+aktiviert werden.
+
+Dokumentierte Einzel-Maintainer-Ausnahme: keine fremde Pflichtfreigabe
+(`required_approving_review_count=0`), Admin-Bypass bleibt verfügbar. Er ist
+kein regulärer Releaseweg. Ein Bypass benötigt einen dokumentierten Grund und
+Prüfnachweis im PR. Die fachliche und rechtliche Produktionsfreigabe bleibt
+unabhängig von dieser GitHub-Einstellung erforderlich. Ein CodeQL-Check ist
+aktuell nicht eingerichtet und wird deshalb nicht als existierender Pflichtcheck
+behauptet.

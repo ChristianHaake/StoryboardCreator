@@ -22,3 +22,10 @@ Dieser lokale Nachweis bestätigt noch keinen GitHub-Artefakt-Download. Dafür
 muss der Workflow auf dem geprüften Branch ausgeführt und das Artefakt
 `controlled-failure-evidence` aus dem tatsächlichen Run heruntergeladen werden.
 Run-URL und Download-Nachweis gehören in den zentralen Releasebericht.
+
+## Tatsächlicher GitHub-Nachweis
+
+- Commit: `6d4eff9cdce9b1978816437f117112e9ef38e9a6`.
+- Erfolgreicher Lauf: https://github.com/ChristianHaake/StoryboardDesigner/actions/runs/46271749284
+- Artefakt `controlled-failure-evidence`, ID `15314815039`, 891435 Bytes, nicht abgelaufen; mit `gh run download` tatsächlich heruntergeladen.
+- Download enthält HTML-Report, JSON, Fehler-Screenshots und Trace-ZIPs für absichtlichen Fehler sowie Flake. Validator bestätigt erwarteten Exitstatus und 1 Erfolg/1 Fehler/1 Flake. Report-Gate schreibt diese Zählung ins Job-Summary; der Diagnosejob ist erfolgreich, weil er das erwartete Fehlschlagen überprüft.
