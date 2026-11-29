@@ -43,10 +43,10 @@ Für **jeden** Eintrag erfassen: prüfende Person, Datum, unveränderliche Stage
 ## Aktueller Kandidat
 
 Integrations-PR: https://github.com/ChristianHaake/StoryboardDesigner/pull/91 (Draft).
-Stage-Deployment: `248a5065-182b-4198-b9c4-3552ed37f816`,
-unveränderlich https://248a5065-storyboardcreator.notionsworker.workers.dev.
+Stage-Deployment: `dd50d6a5-1b70-4a04-b186-ba2412ab225e`,
+unveränderlich https://dd50d6a5-storyboardcreator.notionsworker.workers.dev.
 HTTP-Smoke: 16 Direktaufrufe, Assets, Header, PWA und noindex bestanden.
-Lokale vollständige Prüfung: 205 Unit-/Komponententests, 30 Domain-Tests, Typen, Lint, Coverage, Lizenz, Auditgrenze und Build bestanden.
+Lokale vollständige Prüfung: 214 Unit-/Komponententests, 30 Domain-Tests, Typen, Lint, Coverage, Lizenz, Auditgrenze und Build bestanden.
 Zusätzlich 8 Release-/CI-Skript-Tests.
 
 #58/#59: 39 gerenderte Feldkombinationen und Profiler für 50 echte Szenenkarten geprüft. PDF-Fokusverlust behoben; 18 gezielte Browserfälle für Fokus/Scroll über drei Schritte und drei Browser bestanden. Dauerhafte Vorher-/Nachher-PDFs und Projektdateien unter `docs/evidence/document-comparison/`; Baseline ist der vorherige Audit-Stand, kein nachträglich behaupteter historischer Editorvergleich.
@@ -65,3 +65,10 @@ Tatsächlicher Hosting-/Service-Worker-Rückweg auf separater Cloudflare-Preview
 - Offline-Reloadtests warten jetzt auf den tatsächlich geschriebenen IndexedDB-Payload statt auf eine möglicherweise noch zum vorherigen Schreibvorgang gehörige Statusanzeige.
 - Linux-WebKit ersetzt bei vorgeschlagenen Downloadnamen Leerzeichen durch Unterstriche. Dateinamentests erwarten auf genau dieser Plattform den beobachteten Namen; Inhalt, Endung, PDF-Signatur und Exportzeitbudget bleiben unverändert geprüft.
 - CodeQL-Prüfroutinen korrigiert; Node-Testtypen explizit deklariert. Vollständige Prüfung nach `npm ci --ignore-scripts` bestanden. Abschließende CI- und Stage-Browsernachweise werden im PR #91 verlinkt; frühere fehlgeschlagene Läufe sind keine Abnahme.
+
+
+### Autosave-Abbruch und exakte Positionsmessung
+
+Der letzte Linux-WebKit-Trace zeigte einen Autosave-Abbruch (`transaction.error === null`) zwischen Baseline-Messung und PDF-Klick. Die eingeblendete Fehler-/Backup-Aktion verschob die Seite vor Beginn des Exports. Baseline und Klick werden nun im selben Browser-Task erfasst; die strikte Positionsprüfung bleibt erhalten. Zusätzlich muss das Beispiel mit seinen drei Bild-Blobs tatsächlich in IndexedDB stehen, bevor die Exportpositionsmessung beginnt.
+
+Autosave wiederholt genau einmal ausschließlich `null`-/`AbortError`-Abbrüche innerhalb derselben Schreibwarteschlange. Neue Eingaben oder Reset verhindern veraltete Wiederholungen; dauerhafte Fehler bleiben sichtbar und ungespeichert. Quota-/Clone-/sonstige Fehler werden nicht wiederholt. Der Status zeigt bereits während des Debounce ausstehendes Speichern an. 15 Persistenztests prüfen diese Fälle einschließlich Reihenfolge; insgesamt 214 Unit-/Komponententests und30 Domain-Tests bestanden. Die zugrunde liegende Ursache des einzelnen Browserabbruchs ist nicht bewiesen; dies ist eine begrenzte Robustheitsmaßnahme, keine behauptete Reparatur der Browserengine. Native Safari-/Geräteprüfungen bleiben offen.
