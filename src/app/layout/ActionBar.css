@@ -2,6 +2,10 @@
   padding-bottom: calc(4rem + env(safe-area-inset-bottom));
 }
 
+#root:has(.family-app--with-project-action-bar) .pwa-update-prompt {
+  bottom: calc(4.5rem + env(safe-area-inset-bottom));
+}
+
 .family-app--with-project-action-bar #main {
   padding-bottom: calc(8rem + env(safe-area-inset-bottom));
 }

@@ -401,6 +401,7 @@ html[data-theme='dark'] .prose a {
   font-size: 13px;
 }
 .family-footer .creator-more-apps {
+  min-height: 45px;
   font-size: 13px;
 }
 .family-footer a.family-footer__support,

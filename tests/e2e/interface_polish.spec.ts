@@ -266,6 +266,27 @@ test.describe('Interface polish regressions', () => {
     await expectNoHorizontalOverflow(page);
   });
 
+  test('PWA update notice leaves the mobile project actions reachable', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 740 });
+    await openEmptyEditor(page);
+    await page.evaluate(() => {
+      const notice = document.createElement('div');
+      notice.className =
+        'pwa-update-prompt fixed right-4 bottom-4 left-4 z-[60] mx-auto flex max-w-lg items-center justify-between gap-3 rounded-xl bg-slate-950 px-4 py-3 text-sm text-white';
+      notice.setAttribute('role', 'status');
+      notice.innerHTML =
+        '<span>Update verfügbar</span><button type="button" class="min-h-11">Später</button>';
+      document.querySelector('#root')?.append(notice);
+    });
+    const notice = await page.locator('.pwa-update-prompt').boundingBox();
+    const actionBar = await page.locator('.project-action-bar').boundingBox();
+    expect(notice).not.toBeNull();
+    expect(actionBar).not.toBeNull();
+    expect(notice!.y + notice!.height).toBeLessThanOrEqual(actionBar!.y);
+    await page.getByRole('button', { name: 'Export', exact: true }).click();
+    await expect(page.locator('.project-action-bar__export-menu')).toBeVisible();
+  });
+
   test('shell and scene-title targets remain 44px at the 640px reflow proxy', async ({ page }) => {
     await page.setViewportSize({ width: 640, height: 720 });
     await page.goto('/');

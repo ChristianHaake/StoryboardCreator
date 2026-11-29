@@ -40,7 +40,7 @@ export default function PwaUpdatePrompt() {
     <div
       role="status"
       aria-live="polite"
-      className="fixed right-4 bottom-4 left-4 z-[60] mx-auto flex max-w-lg flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-950 px-4 py-3 text-sm text-white shadow-xl print:hidden"
+      className="pwa-update-prompt fixed right-4 bottom-4 left-4 z-[60] mx-auto flex max-w-lg flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-950 px-4 py-3 text-sm text-white shadow-xl print:hidden"
     >
       <span>{t('pwa.updateAvailable')}</span>
       <div className="flex flex-wrap gap-2">
