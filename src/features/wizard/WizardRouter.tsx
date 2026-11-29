@@ -41,7 +41,7 @@ export default function WizardRouter() {
       ref={mainRef}
       id="main"
       tabIndex={-1}
-      className={`mx-auto w-full flex-1 p-4 focus:outline-none sm:p-6 lg:p-8 ${activeStep === 'editor' ? 'max-w-[1800px]' : 'max-w-7xl'}`}
+      className={`mx-auto w-full p-4 focus:outline-none sm:p-6 lg:p-8 ${activeStep === 'editor' ? 'max-w-[1800px] flex-none' : 'max-w-7xl flex-1'}`}
     >
       {activeStep === 'start' && <StartScreen />}
       {activeStep === 'setup' && <SetupScreen />}

@@ -278,11 +278,8 @@ test.describe('Interface polish regressions', () => {
         '<span>Update verfügbar</span><button type="button" class="min-h-11">Später</button>';
       document.querySelector('#root')?.append(notice);
     });
-    const notice = await page.locator('.pwa-update-prompt').boundingBox();
-    const actionBar = await page.locator('.project-action-bar').boundingBox();
-    expect(notice).not.toBeNull();
-    expect(actionBar).not.toBeNull();
-    expect(notice!.y + notice!.height).toBeLessThanOrEqual(actionBar!.y);
+    await expect(page.locator('.pwa-update-prompt')).toBeVisible();
+    await expect(page.locator('.project-action-bar')).toHaveCSS('position', 'relative');
     await page.getByRole('button', { name: 'Export', exact: true }).click();
     await expect(page.locator('.project-action-bar__export-menu')).toBeVisible();
   });
@@ -339,7 +336,11 @@ test.describe('Interface polish regressions', () => {
     expect(after!.height).toBeCloseTo(before!.height, 0);
     expect(after!.y).toBeCloseTo(0, 0);
 
-    await page.locator('button[title="Kommentare"]').click();
+    await page.getByRole('button', { name: 'Rechtliches und Hilfe' }).click();
+    await page
+      .getByRole('navigation', { name: 'Rechtliches und Hilfe' })
+      .getByRole('button', { name: 'Kommentare' })
+      .click();
     await expect(page.locator('section[aria-label^="Kommentare zu Szene"]')).toHaveCount(3);
     await addScene.click();
     await expect(page.getByLabel('Handlung / Bildbeschreibung')).toHaveCount(4);

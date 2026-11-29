@@ -1,31 +1,20 @@
-.family-app--with-project-action-bar {
-  padding-bottom: calc(4rem + env(safe-area-inset-bottom));
-}
-
-#root:has(.family-app--with-project-action-bar) .pwa-update-prompt {
-  bottom: calc(4.5rem + env(safe-area-inset-bottom));
-}
-
-.family-app--with-project-action-bar #main {
-  padding-bottom: calc(8rem + env(safe-area-inset-bottom));
-}
-
 .project-action-bar {
-  position: fixed;
-  z-index: 40;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  padding: 0.5rem max(1rem, env(safe-area-inset-left)) calc(0.5rem + env(safe-area-inset-bottom));
-  border-top: 1px solid var(--border);
-  background: color-mix(in srgb, var(--surface) 96%, transparent);
-  box-shadow: 0 -4px 16px rgb(36 33 30 / 8%);
-  backdrop-filter: blur(12px);
+  position: relative;
+  z-index: 20;
+  align-self: center;
+  width: max-content;
+  max-width: calc(100% - 16px);
+  margin: 12px auto 20px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(36 33 30 / 12%);
 }
 
 .project-action-bar__inner {
   display: flex;
-  width: min(100%, 1800px);
+  width: 100%;
   min-height: 44px;
   align-items: center;
   justify-content: space-between;
@@ -113,12 +102,8 @@
 }
 
 @media (max-width: 640px) {
-  .family-app--with-project-action-bar #main {
-    padding-bottom: calc(8.5rem + env(safe-area-inset-bottom));
-  }
-
   .project-action-bar {
-    padding-inline: max(0.5rem, env(safe-area-inset-left));
+    margin-block: 12px 20px;
   }
 
   .project-action-bar__inner {

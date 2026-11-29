@@ -61,6 +61,10 @@ and shared cannot import features. The app layer remains the composition root.
   available to assistive technology; this differs from the standard's
   no-flags rule. Scope: Storyboard-Creator shell only; permanent operator
   decision, review at the next family-shell redesign.
+  Keyboard shortcuts and comment mode are also available from the header
+  information menu. The project action bar follows the document flow below
+  the workspace, matching the Feedbackbogen-Generator presentation without
+  changing the start or editor workflow.
 
 - **Family UI migration:** semantic orange action/brand roles and warm light
   neutrals replace the blue chrome. Original logo pixels and IndexedDB key
@@ -71,7 +75,8 @@ and shared cannot import features. The app layer remains the composition root.
   nutzt der Editor eine zuschaltbare Dokumentvorschau; ab 1200 CSS-Pixeln ist
   eine geteilte Ansicht möglich. Druck und PDF verwenden denselben Renderer.
 - **Shell:** own-logo/name identity returns to the current project step;
-  language selection uses Deutsch/English/Español/Français/Nederlands. Internal support
+  language selection uses flags with accessible names for
+  Deutsch/English/Español/Français/Nederlands. Internal support
   and content navigation preserve the project store, with focus handling.
   Footer support is labeled at 320 px and links internally; the plain outbound
   donation link is confined to the support page. haak3 attribution and an

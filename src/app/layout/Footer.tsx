@@ -13,23 +13,24 @@ export default function Footer() {
       navigationLabel={t('footer.nav')}
       identity={
         <div className="family-footer__identity">
-          <a
-            className="family-footer__credit"
-            href="https://haak3.de/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <strong>haak3</strong>
-          </a>
-          <span className="family-footer__local-note">{t('footer.local')}</span>
+          <div className="family-footer__identity-copy">
+            <a
+              className="family-footer__credit"
+              href="https://haak3.de/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <strong>haak3</strong>
+            </a>
+            <span className="family-footer__local-note">{t('footer.local')}</span>
+          </div>
+          <Link className="family-footer__support" to="/unterstuetzung">
+            <Coffee size={18} strokeWidth={1.5} aria-hidden="true" />
+            {t('footer.support')}
+          </Link>
         </div>
       }
-      links={
-        <Link className="family-footer__support" to="/unterstuetzung">
-          <Coffee size={18} strokeWidth={1.5} aria-hidden="true" />
-          {t('footer.support')}
-        </Link>
-      }
+      links={null}
       actions={
         <a
           className="family-footer__repository"

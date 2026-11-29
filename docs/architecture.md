@@ -68,11 +68,11 @@ i18next-Singleton, Initialisierung synchron vor dem ersten React-Render (`src/ap
 
 ```text
 App ─ Autosave-Wiring (Effect), beforeunload, html-lang + document.title (i18n)
-├── TopBar            2-reihiger SMC-Header (sticky, print:hidden)
-│   ├── BrandLogo     Marken-Logo mit Tagline
-│   ├── StatusPill    „Inhalte bleiben lokal"-Pill
-│   ├── LanguageToggle natives Menü Deutsch/English/Español/Français/Nederlands
-│   └── Aktionsbuttons  Laden / Speichern / PDF
+├── TopBar            kompakter Creator-Header (sticky, print:hidden)
+│   ├── BrandLogo     Marken-Logo und Name
+│   ├── StatusPill    „Inhalte bleiben lokal"-Pill; SaveIndicator für Autosave
+│   ├── LanguageToggle kompakte Flaggenwahl mit zugänglichen Sprachnamen
+│   └── InfoMenu      Hilfe, Inhalte, Rechtliches, Tastaturkürzel, Kommentare, Anzeige
 ├── InfoBanner        Amber-Bildungshinweis (print:hidden)
 ├── HeroIntro         Kicker + Headline + Subline (print:hidden)
 ├── EditorView        A4-Arbeitsfläche; DndContext + SortableContext
@@ -83,7 +83,8 @@ App ─ Autosave-Wiring (Effect), beforeunload, html-lang + document.title (i18n
 │                     Kernfelder, Zusatzfelder, Hover-/Touch-Aktionen
 ├── StoryboardDocument  temporäre reine Dokumentansicht für PDF/Druck
 ├── Notifications     Importfehler und Rückgängig für Szenen-Löschung
-└── Footer            haak3 + Pflichtseiten + Unterstützen + Anzeige + GitHub (print:hidden)
+├── ActionBar         Projekt-, Verlaufs- und Exportaktionen unter dem Arbeitsbereich
+└── Footer            haak3 + lokale Verarbeitung + Unterstützen + Weitere Apps + GitHub (print:hidden)
 ```
 
 ## Schichten und gemeinsame UI

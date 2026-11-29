@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { useStoryboardStore } from '../../shared/store/useStoryboardStore';
 import { Loader2, AlertCircle, Check } from 'lucide-react';
 
-// Sichtbarer Autosave-Hinweis (#6a): „Speichern …" / „Gespeichert".
-// aria-live=polite, damit Screenreader den Statuswechsel mitbekommen.
+// „Gespeichert" bleibt als Status für Screenreader erhalten, ohne Platz im Header zu belegen.
+// Speichern und Fehler bleiben sichtbar; der Fehler bietet den Datei-Rückweg.
 export default function SaveIndicator({
   className = '',
   onSave,
@@ -25,7 +25,7 @@ export default function SaveIndicator({
     <CreatorStatus
       className={`inline-flex flex-wrap items-center gap-1.5 text-xs font-medium ${
         error ? 'text-red-700' : 'text-slate-500'
-      } ${className}`}
+      } ${status === 'saved' ? 'sr-only' : ''} ${className}`}
     >
       {saving ? (
         <Loader2

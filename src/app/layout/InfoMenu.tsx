@@ -1,14 +1,19 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { Menu } from 'lucide-react';
+import { CircleHelp, Coffee, Menu, MessageSquare } from 'lucide-react';
+import { useStoryboardStore } from '../../shared/store/useStoryboardStore';
 import DisplaySettings from './DisplaySettings';
+import ShortcutDialog from './ShortcutDialog';
 import './InfoMenu.css';
 
 /** Navigation disclosure shared by the workspace and content pages. */
 export default function InfoMenu() {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const feedbackMode = useStoryboardStore((s) => s.feedbackMode);
+  const toggleFeedbackMode = useStoryboardStore((s) => s.toggleFeedbackMode);
   const panelId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -44,36 +49,70 @@ export default function InfoMenu() {
   ] as const;
 
   return (
-    <div
-      ref={rootRef}
-      className="info-menu"
-      onBlur={(event) => {
-        if (!rootRef.current?.contains(event.relatedTarget)) setOpen(false);
-      }}
-    >
-      <button
-        ref={triggerRef}
-        type="button"
-        aria-label={t('footer.infoNav')}
-        aria-expanded={open}
-        aria-controls={open ? panelId : undefined}
-        className="info-menu__trigger"
-        onClick={() => setOpen((current) => !current)}
+    <>
+      <div
+        ref={rootRef}
+        className="info-menu"
+        onBlur={(event) => {
+          if (!rootRef.current?.contains(event.relatedTarget)) setOpen(false);
+        }}
       >
-        <Menu aria-hidden="true" size={20} />
-      </button>
-      {open && (
-        <nav id={panelId} className="info-menu__panel" aria-label={t('footer.infoNav')}>
-          {links.map(([path, label]) => (
-            <Link key={path} to={path} onClick={() => setOpen(false)}>
-              {label}
-            </Link>
-          ))}
-          <div className="info-menu__settings">
-            <DisplaySettings />
-          </div>
-        </nav>
-      )}
-    </div>
+        <button
+          ref={triggerRef}
+          type="button"
+          aria-label={t('footer.infoNav')}
+          aria-expanded={open}
+          aria-controls={open ? panelId : undefined}
+          className="info-menu__trigger"
+          onClick={() => setOpen((current) => !current)}
+        >
+          <Menu aria-hidden="true" size={20} />
+        </button>
+        {open && (
+          <nav id={panelId} className="info-menu__panel" aria-label={t('footer.infoNav')}>
+            {links.map(([path, label]) => (
+              <Link key={path} to={path} onClick={() => setOpen(false)}>
+                {path === '/unterstuetzung' && <Coffee aria-hidden="true" size={18} />}
+                {label}
+              </Link>
+            ))}
+            <div className="info-menu__settings">
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  setShortcutsOpen(true);
+                }}
+              >
+                <CircleHelp aria-hidden="true" size={18} />
+                {t('shortcuts.title')}
+              </button>
+              <button
+                type="button"
+                aria-pressed={feedbackMode}
+                onClick={() => {
+                  toggleFeedbackMode();
+                  setOpen(false);
+                  triggerRef.current?.focus();
+                }}
+              >
+                <MessageSquare aria-hidden="true" size={18} />
+                {t('feedback.toggle')}
+              </button>
+            </div>
+            <div className="info-menu__settings">
+              <DisplaySettings />
+            </div>
+          </nav>
+        )}
+      </div>
+      <ShortcutDialog
+        open={shortcutsOpen}
+        onClose={() => {
+          setShortcutsOpen(false);
+          triggerRef.current?.focus();
+        }}
+      />
+    </>
   );
 }

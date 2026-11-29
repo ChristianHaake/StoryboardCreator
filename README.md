@@ -11,7 +11,7 @@ Eine rein clientseitige Web-App für Lernende zum Planen von Storyboards für Fi
 - **Lehrkräfte-Ansicht:** Spezielle Informationsseite mit didaktischen Hinweisen und Einsatzszenarien für den Unterricht.
 - **Offline-First & Autosave:** IndexedDB-basiertes automatisches Speichern und vollständige Offline-Nutzbarkeit nach dem ersten Laden.
 - **Mehrsprachigkeit:** Unterstützt Deutsch, Englisch, Spanisch, Französisch und Niederländisch (automatische Browser-Erkennung mit Fallback auf Deutsch). Die Rechtstext-Übersetzungen sind ungeprüfte Entwürfe.
-- **Gemeinsame App-Shell:** Orange Aktionsfarben, eigenes Logo, ausgeschriebenes Sprachmenü und haak3 im Footer. „Unterstützen“ öffnet eine interne Seite; Projektinhalte bleiben beim Seiten- und Sprachwechsel erhalten.
+- **Gemeinsame App-Shell:** Orange Aktionsfarben, eigenes Logo, kompakte Sprachwahl mit Flaggen und zugänglichen Sprachnamen. Hilfe, Rechtliches, Tastaturkürzel und Kommentaransicht liegen im Kopfmenü. Der Footer zeigt haak3, lokale Verarbeitung, „Unterstützen“, „Weitere Apps“ und GitHub. Projektinhalte bleiben beim Seiten- und Sprachwechsel erhalten.
 - **Exportmöglichkeiten:** Lokaler PDF-Export, Export als ZIP (`.storyboard`) zum Teilen und ein nativer Druckpfad.
 - **Undo/Redo & Feedback-Modus:** Nachvollziehbare Änderungshistorie und ein dedizierter Modus für Kommentare an einzelnen Szenen.
 
