@@ -56,6 +56,7 @@ export default defineConfig({
       '**/dist-recovery/**',
       '**/.claude/worktrees/**',
       'tests/e2e/**',
+      'tests/ci-diagnostics/**',
       'tests/domain-isolation.test.ts',
       'scripts/**',
     ],
