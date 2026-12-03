@@ -19,6 +19,7 @@ const steps = [
   ['audit', '--audit-level=high'],
   ['run', 'license:check'],
   ['run', 'build'],
+  ['run', 'verify:seo'],
 ];
 for (const args of steps) {
   console.log(`\nVerification: npm ${args.join(' ')}`);

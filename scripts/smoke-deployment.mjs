@@ -93,10 +93,8 @@ export async function smokeDeployment(baseUrl, { stage = false } = {}) {
     );
     requireCheck(/<div\b[^>]*\bid=["']root["']/.test(html), `${route}: missing application root.`);
     if (appHtml === undefined) appHtml = html;
-    requireCheck(
-      html === appHtml,
-      `${route}: direct navigation does not serve the same application entry.`,
-    );
+    // Public routes now carry route-specific HTML, while editor routes retain
+    // the same client application. Every route still needs its own app entry.
     const csp = response.headers.get('content-security-policy') ?? '';
     for (const directive of [
       "default-src 'self'",

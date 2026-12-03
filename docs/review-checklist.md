@@ -5,6 +5,19 @@ https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standa
 
 Record release-specific results below.
 
+## SEO-Kandidat — 2026-12-03
+
+- [x] Neun indexierbare URLs liefern eindeutige Titel, Beschreibung, Canonical und sichtbaren Hauptinhalt im ausgelieferten HTML. `robots.txt` und `sitemap.xml` sind eigene Dateien.
+- [x] Editor, unpräfigierte Inhaltsrouten und ungeprüfte Übersetzungen tragen `noindex`. `hreflang` bleibt bis zur Sprachfreigabe aus.
+- [x] Vier eigenständige Formatleitfäden mit passenden Szenenbeispielen; bei 320 CSS-Pixeln ohne JavaScript auf Lesbarkeit und Überlauf geprüft.
+- [x] `npm run verify` bestanden: 221 Unit-Tests, 30 Domänentests, Coverage, Lint, Typen, Format, Lizenz, Build und Audit ohne hohe oder kritische Funde. Vier moderate Meldungen in `glob`/`minimatch` der PWA-Buildkette bleiben dokumentiert.
+- [x] 113 Chromium-Browsertests bestanden; Offline-Installation auch im lokalen Cloudflare-Worker geprüft.
+- [ ] Stage-HTTP-Antworten, `X-Robots-Tag`, Browserdarstellung und feste Kandidaten-URL prüfen.
+- [ ] Deutsche Seitentexte und Such-Snippets fachlich abnehmen; aktuelle private Agent-Memory-Fassung direkt abgleichen.
+- [ ] Nach Produktionsfreigabe Live-Indexierung und Search-Console-Baseline erfassen.
+
+Details: [SEO-Umsetzung](seo-implementation.md).
+
 ## Aktueller Stage-Audit — 2026-11-29
 
 Der aktuelle Abgleich mit Agent-Memory `731fccc` und allen 20 offenen Issues
