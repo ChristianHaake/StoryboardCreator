@@ -4,15 +4,45 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 import { VitePWA } from 'vite-plugin-pwa';
+import { generateSeo } from './scripts/generate-seo.mjs';
+
+let generateSeoPages = false;
 
 export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    {
+      name: 'generate-static-seo-pages',
+      apply: 'build',
+      configResolved(config) {
+        generateSeoPages = config.build.outDir === 'dist';
+      },
+      // Run before vite-plugin-pwa: the service worker must hash the final HTML.
+      async closeBundle() {
+        if (generateSeoPages) await generateSeo();
+      },
+    },
     VitePWA({
       registerType: 'prompt',
       // Bundled example illustrations must also be available offline.
-      workbox: { globPatterns: ['**/*.{js,css,html,png,svg,ico,webmanifest}'] },
+      // The public reading pages are online documents. Only the app entry must
+      // be precached for offline project work; precaching every HTML page can
+      // exceed installation limits in browsers and local Workers.
+      workbox: {
+        globPatterns: ['**/*.{js,css,png,svg,ico,webmanifest}', 'index.html'],
+        // Cloudflare serves /index.html through a redirect to /. Precache the
+        // actual URL so the service worker can install on Workers Assets.
+        manifestTransforms: [
+          async (entries) => ({
+            manifest: entries.map((entry) =>
+              entry.url === 'index.html' ? { ...entry, url: '/' } : entry,
+            ),
+            warnings: [],
+          }),
+        ],
+        navigateFallback: '/',
+      },
       includeAssets: [
         'pwa-192x192.png',
         'pwa-512x512.png',

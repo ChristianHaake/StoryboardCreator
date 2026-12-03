@@ -2,7 +2,9 @@ import { expect, test } from '@playwright/test';
 import fs from 'node:fs';
 
 test('PDF title remains readable on white paper in every editor appearance', async ({ page }) => {
-  test.setTimeout(60_000);
+  // Three rasterized PDFs can exceed a minute on shared WebKit CI runners.
+  // This checks output pixels, not export speed; that has a separate test.
+  test.setTimeout(120_000);
   await page.goto('/beispiele');
   await page.getByRole('button', { name: 'Beispiel laden: Kurzfilm', exact: true }).click();
   for (const theme of ['light', 'dark', 'contrast']) {

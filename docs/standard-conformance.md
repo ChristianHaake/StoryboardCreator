@@ -50,6 +50,16 @@ and shared cannot import features. The app layer remains the composition root.
 
 ## App-specific decisions
 
+- **SEO content delivery:** Öffentliche Informationsseiten und vier deutsche
+  Formatleitfäden werden beim Build als statisches HTML ausgeliefert. Diese
+  statischen Leseseiten verwenden eine reduzierte Navigation und denselben
+  warmen/orangefarbenen Markenstil; sie öffnen für Projektarbeit die bestehende
+  Client-App. Die alten App-Inhaltsrouten bleiben für Projektwechsel erhalten,
+  sind wegen der variablen Sprache jedoch `noindex`. Die Abweichung vom
+  vollständigen Creator-Header/-Footer gilt nur für die statischen Leseseiten;
+  dauerhaft, erneute Prüfung beim nächsten Shell-Redesign. EN/ES/FR/NL-Pfade
+  bleiben bis zur fachlichen Freigabe `noindex` und erhalten kein `hreflang`.
+
 - **Navigation for the 2.0 shell:** At the operator's explicit request, help,
   examples, about, educator guidance, contact, terms, privacy and imprint move
   into the header information menu as in Feedbackbogen-Generator. The footer

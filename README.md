@@ -85,6 +85,7 @@ _Hinweis: Vor Veröffentlichung müssen die Rechtstexte durch den Betreiber gepr
 - [docs/ui-overhaul.md](docs/ui-overhaul.md) — UI-Migration, Prüfumfang und offene Freigaben
 - [docs/standard-conformance.md](docs/standard-conformance.md) — haak3-Standard-Konformität und Ausnahmen
 - [docs/review-checklist.md](docs/review-checklist.md) — Release-Review-Checkliste
+- [docs/seo-implementation.md](docs/seo-implementation.md) — statische Suchseiten, Indexierung und Messung
 - [CHANGELOG.md](CHANGELOG.md) — Änderungshistorie und Release-Notes
 
 Historische Planungsdokumente (Sprints, UI-Konzepte) befinden sich zur Nachvollziehbarkeit im Ordner [`docs/planning/`](docs/planning/).

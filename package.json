@@ -41,6 +41,8 @@
     "verify": "node scripts/verify.mjs",
     "creator:check": "node scripts/verify-creator.mjs",
     "verify:live": "node scripts/smoke-deployment.mjs",
+    "verify:seo": "node scripts/verify-seo.mjs",
+    "verify:seo:live": "node scripts/verify-seo.mjs",
     "test:release-tools": "node --test scripts/release-tools.test.mjs scripts/check-playwright-report.test.mjs",
     "build:recovery": "tsc -b && vite build --mode recovery --outDir dist-recovery",
     "verify:recovery": "node scripts/check-recovery.mjs"

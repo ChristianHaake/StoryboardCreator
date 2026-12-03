@@ -1,1 +1,2 @@
-// Route rewrites in public/_redirects must be retained for direct Workers visits.
+// Clear the previous build. All named routes are emitted as HTML assets; unknown
+// app paths still use Wrangler's SPA fallback.

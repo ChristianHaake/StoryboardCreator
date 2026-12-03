@@ -5,6 +5,11 @@ Detailplanung: [Codingplan.md](planning/Codingplan.md) (Architektur-Soll), [UIX-
 
 ## Kontext und Ziele
 
+Statische öffentliche SEO-Seiten, Indexierungsregeln und Messpunkte sind in
+[seo-implementation.md](seo-implementation.md) beschrieben. Die Editor- und
+Projektlogik bleibt clientseitig; das Vite-Build erzeugt zusätzlich eigenständige
+HTML-Antworten für öffentliche Informationsseiten.
+
 Storyboard-Editor für Lernende an Schulen. Harte Anforderungen:
 
 - **Kein Backend für Projektinhalte** — keine Accounts oder Inhaltsübertragung, ausgeliefert über Cloudflare Workers Static Assets. Cloudflare Web Analytics verarbeitet technische Nutzungsdaten; der tatsächliche Beacon-Datenfluss ist auf Stage zu prüfen.
