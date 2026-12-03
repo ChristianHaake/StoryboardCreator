@@ -26,3 +26,16 @@ test('public SEO pages remain readable and linked without JavaScript', async ({ 
       .getByRole('link', { name: 'English' }),
   ).toHaveAttribute('href', '/en/hilfe');
 });
+
+test('skip link appears only when focused', async ({ page }) => {
+  await page.goto('/formate/hoerspiel');
+  const skipLink = page.getByRole('link', { name: 'Zum Inhalt springen' });
+  const hiddenPosition = await skipLink.boundingBox();
+  expect(hiddenPosition?.x).toBeLessThan(0);
+
+  await page.keyboard.press('Tab');
+  await expect(skipLink).toBeFocused();
+  const focusedPosition = await skipLink.boundingBox();
+  expect(focusedPosition?.x).toBeGreaterThanOrEqual(0);
+  expect(focusedPosition?.x).toBeLessThan(320);
+});
