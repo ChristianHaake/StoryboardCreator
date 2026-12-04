@@ -24,9 +24,9 @@ Die Live-Baseline muss in der Google Search Console nach Veröffentlichung aufge
 
 Cloudflare Web Analytics erfasst mit dem bereits eingebundenen Beacon LCP, INP und CLS. Die 75. Perzentile der Live-Seiten `/`, `/de/lehrkraefte` und der vier Formatleitfäden monatlich erfassen; Zielwerte: LCP ≤ 2,5 s, INP < 200 ms, CLS < 0,1. Ein Stage-Labortest ist keine Felddaten-Baseline. Niedrige Besucherzahlen und Browserunterstützung können Messwerte begrenzen. Keine zusätzlichen Tracking-Skripte oder Projektinhalts-Telemetrie einführen.
 
-| Zeitpunkt | Indexierte URLs | Impressionen | Klicks | CTR | LCP p75 | INP p75 | CLS p75 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Vor Live-Release | offen | offen | offen | offen | offen | offen | offen |
-| 30 Tage nach Release | offen | offen | offen | offen | offen | offen | offen |
+| Zeitpunkt            | Indexierte URLs | Impressionen | Klicks |   CTR | LCP p75 | INP p75 | CLS p75 |
+| -------------------- | --------------: | -----------: | -----: | ----: | ------: | ------: | ------: |
+| Vor Live-Release     |           offen |        offen |  offen | offen |   offen |   offen |   offen |
+| 30 Tage nach Release |           offen |        offen |  offen | offen |   offen |   offen |   offen |
 
-Der private Agent-Memory-Standard war in dieser Umgebung nicht direkt lesbar. Die lokale Standardrevision und dokumentierten Ausnahmen in `docs/standard-conformance.md` wurden berücksichtigt. Vor dem Produktions-Merge ist der direkte Abgleich mit der aktuellen privaten Fassung nachzuholen.
+Der lokale Agent-Memory-Checkout wurde am 04.12.2026 auf Revision `78557c38ca5150acdfec92a34dd62cfb2faa5fef` geprüft (`origin/main` identisch, Arbeitsbaum sauber). Im Standardverzeichnis `25_Development/standards/haak3-webapps` gibt es gegenüber der bereits auditierten Revision `731fccc3d771fb15258bdd604e40e308d22df03f` keinen Unterschied. Die SEO-Umsetzung berücksichtigt damit den lokal verfügbaren Standard samt dokumentierten Ausnahmen in `docs/standard-conformance.md`. Der Gitea-Server liefert derzeit HTTP 530; ob nach dem lokalen Stand neue Änderungen veröffentlicht wurden, lässt sich vor dem Produktions-Merge nicht bestätigen.

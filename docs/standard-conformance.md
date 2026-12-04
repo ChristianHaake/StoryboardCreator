@@ -5,10 +5,13 @@ https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standa
 
 Standard version: `1.1.0-draft`
 
-Last reviewed: `2026-11-29` (local redesign implementation; release gates remain open)
+Last reviewed: `2026-12-04` (SEO-Abgleich mit lokalem Agent-Memory-Checkout; Release-Gates bleiben offen)
 
 Aktueller Stage-Abgleich: [Audit gegen Agent-Memory und offene Issues](stage-redesign-audit.md),
 Agent-Memory-Revision `731fccc3d771fb15258bdd604e40e308d22df03f`.
+Der lokale Checkout liegt auf `78557c38ca5150acdfec92a34dd62cfb2faa5fef`;
+das Standardverzeichnis ist gegenüber der auditierten Revision unverändert.
+Die Aktualität des Remotes ist wegen HTTP 530 nicht verifizierbar.
 Die Bildschirmvorschau bietet eine lesbare Umbruchansicht und eine gesonderte
 A4-Seitenübersicht. Beide verwenden denselben Projektzustand und Dokumentrenderer;
 PDF und Druck behalten ihr eigenes A4-Layout.
