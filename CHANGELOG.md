@@ -1,6 +1,6 @@
 # Changelog
 
-## Version 2.0.0 (unveröffentlicht)
+## Version 2.0.0 (8. Dezember 2026)
 
 - Gemeinsamer Creator-Quellcode aus Agent-Memory mit Commit-/Prüfsummen-Lock;
   das lokale UI-Workspace-Paket ist abgelöst.
@@ -13,10 +13,11 @@
   Offline-Verfügbarkeit; Medienwechsel bilden eigene Undo-Schritte.
 - Creator-, CSP-, Offline-, Medien- und Wiederherstellungstests; gemeinsamer
   CI-Verifikationsbefehl, HTTP-Smokecheck und kompatibler Recovery-Build.
-- Help-/Datenschutzhinweise an tatsächliche Sprachen, Netzwerknutzung und neue
-  Browserpräferenz angepasst. Rechtstext- und Designfreigaben bleiben offen.
+- Hilfe-/Datenschutzhinweise an tatsächliche Sprachen, Netzwerknutzung und neue
+  Browserpräferenz angepasst. Rechtliche Betreiber- und physische Geräteabnahme
+  bleiben offen.
 
-Die unveröffentlichten 1.7-Arbeiten gehen in 2.0 auf. Aktuelle Nachweise und
+Die nicht separat veröffentlichten 1.7-Arbeiten gehen in 2.0 auf. Aktuelle Nachweise und
 Release-Grenzen stehen in [release-2.0.md](docs/release-2.0.md).
 
 ### Übernommene Arbeiten aus der bisherigen 1.7-Planung
@@ -28,7 +29,10 @@ Release-Grenzen stehen in [release-2.0.md](docs/release-2.0.md).
 - Fachliche Prüfung aller zehn Formate dokumentiert; Pflichtangaben in der generierten Matrix sichtbar und Text-Platzhalter an das Format angepasst. Die im 2.0-Plan entschiedenen Zuordnungen sind umgesetzt.
 - Lokalisierter Footer-Link „Weitere Apps“, übersetzte Rechtstext-Entwürfe mit Verweis auf das maßgebliche deutsche Original sowie Cloudflare Web Analytics mit gezielter CSP-Freigabe. Datenschutz- und Stage-Prüfung stehen vor Veröffentlichung aus.
 
-Die Veröffentlichung setzt die im [Review-Protokoll](docs/review-checklist.md) offenen Prüfungen voraus. Ein Release 1.6.0 wurde bislang nicht veröffentlicht; seine geplanten Änderungen gehen in 2.0.0 auf.
+Version 2.0.0 ist produktiv bereitgestellt. Offene manuelle Prüfungen stehen in
+der [Geräteabnahme](docs/manual-device-acceptance-2.0.md) und im
+[Review-Protokoll](docs/review-checklist.md). Ein Release 1.6.0 wurde nicht
+veröffentlicht; seine geplanten Änderungen gehen in 2.0.0 auf.
 
 | Datum      | Veränderung                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Kürzel |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ |

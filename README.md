@@ -1,21 +1,34 @@
 # Storyboard-Creator
 
-🌍 **Live-App:** [sbc.haak3.de](https://sbc.haak3.de)
+**Version 2.0.0 · Live-App:** [sbc.haak3.de](https://sbc.haak3.de)
 
-Eine rein clientseitige Web-App für Lernende zum Planen von Storyboards für Film, Foto, Audio und Bühne (Kurzfilm, Erklärvideo, Fotostory, Hörspiel, Podcast, Stop-Motion, Comic, Social-Media-Clip, Rollenspiel und eigene Idee). Projekte werden lokal als `.storyboard`-Datei (ZIP mit `data.json` und Bildern) gespeichert. Es gibt keine Accounts und kein Backend für Projektinhalte. Cloudflare erhält technische Verbindungs- und Web-Analytics-Daten; Projektinhalte sollen nicht übertragen werden. Die Einbindung und Datenschutzhinweise benötigen vor Produktion eine Stage- und Betreiberprüfung.
+Eine rein clientseitige Web-App für Lernende zum Planen von Storyboards für Film, Foto, Audio und Bühne (Kurzfilm, Erklärvideo, Fotostory, Hörspiel, Podcast, Stop-Motion, Comic, Social-Media-Clip, Rollenspiel und eigene Idee). Projekte werden lokal als `.storyboard`-Datei (ZIP mit `data.json` und Bildern) gespeichert. Es gibt keine Accounts und kein Backend für Projektinhalte. Cloudflare erhält technische Verbindungs- und Web-Analytics-Daten. Die Produktionsprüfung fand keine Projektinhalte in den beobachteten externen Anfragen. Die rechtliche Betreiberprüfung bleibt offen.
 
-## ✨ Features
+## Was Version 2.0 bietet
 
-- **Reduzierter Einstieg:** Formate sind nach Video, Bild, Audio und Bühne gruppiert. Neue Projekte starten mit „Einfach“; Standard und Profi liegen unter „Weitere Details“.
-- **Formatbezogene Felder:** Jede Produktart zeigt nur passende Szenenfelder. Technische Kamera- und Materialangaben erscheinen erst in den dafür vorgesehenen Detailstufen.
+- **Schneller Einstieg:** Zehn Formate in Video, Bild, Audio und Bühne; zehn lokale Beispielprojekte mit je drei Szenen. Neue Projekte starten mit „Einfach“. Standard und Profi ergänzen Details bei Bedarf.
+- **Passende Szenenfelder:** Felder, Pflichtangaben und Materialbezeichnungen richten sich nach Format und Medium. Auch „Eigene Idee“ unterstützt Video, Bild, Audio und Bühne. Beim Formatwechsel bleiben ausgeblendete Angaben und Bilder erhalten.
+- **Editor mit Vorschau:** Live-Dokumentvorschau, zuschaltbare geteilte Ansicht auf Desktop und klarer Ansichtswechsel auf kleinen Bildschirmen. Die Vorschau nutzt denselben Projektzustand wie PDF und Druck.
 - **Lehrkräfte-Ansicht:** Spezielle Informationsseite mit didaktischen Hinweisen und Einsatzszenarien für den Unterricht.
-- **Offline-First & Autosave:** IndexedDB-basiertes automatisches Speichern und vollständige Offline-Nutzbarkeit nach dem ersten Laden.
+- **Lokale Arbeit und Wiederherstellung:** Autosave in IndexedDB, Offline-Nutzung nach dem ersten Laden und portable Projektdateien für den Gerätewechsel. Ältere Projektdateien der Formate 1.0–1.6 werden migriert.
 - **Mehrsprachigkeit:** Unterstützt Deutsch, Englisch, Spanisch, Französisch und Niederländisch (automatische Browser-Erkennung mit Fallback auf Deutsch). Die Rechtstext-Übersetzungen sind ungeprüfte Entwürfe.
 - **Gemeinsame App-Shell:** Orange Aktionsfarben, eigenes Logo, kompakte Sprachwahl mit Flaggen und zugänglichen Sprachnamen. Hilfe, Rechtliches, Tastaturkürzel und Kommentaransicht liegen im Kopfmenü. Der Footer zeigt haak3, lokale Verarbeitung, „Unterstützen“, „Weitere Apps“ und GitHub. Projektinhalte bleiben beim Seiten- und Sprachwechsel erhalten.
-- **Exportmöglichkeiten:** Lokaler PDF-Export, Export als ZIP (`.storyboard`) zum Teilen und ein nativer Druckpfad.
-- **Undo/Redo & Feedback-Modus:** Nachvollziehbare Änderungshistorie und ein dedizierter Modus für Kommentare an einzelnen Szenen.
+- **Ausgabe und Austausch:** `.storyboard`-Export und -Import mit Bildern, lokaler PDF-Download, Druckansicht sowie gesonderte Feedback-Ausgabe. PDF-Dateien sind gerastert und nicht als barrierefreie getaggte PDFs ausgewiesen.
+- **Bearbeitung und Feedback:** Undo/Redo, Szenenreihenfolge und dateibasierte Kommentare pro Szene.
 
-## 🛠 Tech-Stack
+## Release-Stand und Geräteabnahme
+
+Version 2.0.0 ist auf Produktion bereitgestellt. Die
+[Versionshinweise](https://github.com/ChristianHaake/StoryboardDesigner/releases/tag/v2.0.0)
+beschreiben die Neuerungen. Der Main-CI-Lauf und die
+Produktions-Browsersuite waren grün (331 bestanden, 29 bekannte Auslassungen).
+Automatisierte Browser- und Layoutprüfungen sind **kein vollständiger
+Usability-Test mit echten Nutzenden**. Physische Smartphones, iPad Safari,
+installierte PWAs, native Druckdialoge, VoiceOver und Schul-iPads mit MDM
+benötigen weiterhin eine [manuelle Geräteabnahme](docs/manual-device-acceptance-2.0.md).
+Die Betreiberprüfung der Rechtstexte steht ebenfalls aus.
+
+## Tech-Stack
 
 - **Build & Framework:** Vite, React 19, TypeScript (strict)
 - **Styling:** Tailwind CSS v4
@@ -25,7 +38,7 @@ Eine rein clientseitige Web-App für Lernende zum Planen von Storyboards für Fi
 - **Speicherung:** idb-keyval (IndexedDB)
 - **I18n:** i18next, react-i18next
 
-## 🚀 Lokales Setup
+## Lokales Setup
 
 Voraussetzungen: Node.js ≥ 24 und npm ≥ 11. Die geprüfte Node-Version 24.23.0 ist in `.node-version` gepinnt.
 
@@ -71,7 +84,7 @@ Release-Nachweise und offene Freigaben: [2.0-Abnahme](docs/release-2.0.md).
 Aktueller Vorgaben-/Issue-Abgleich: [Stage-Audit](docs/stage-redesign-audit.md).
 Redesign testen: [Stage](https://stage-storyboardcreator.notionsworker.workers.dev).
 
-## ☁️ CI & Deployment
+## CI & Deployment
 
 Das Deployment erfolgt auf **Cloudflare** (Workers-Flow, statische Assets):
 
@@ -87,20 +100,22 @@ Stage-Adresse und die feste Deployment-URL denselben Build ausliefern.
 
 Aktueller Bereitstellungsnachweis: [Stage-Abnahme vom 8. Dezember 2026](docs/stage-deployment-2026-12-08.md).
 
-_Hinweis: Vor Veröffentlichung müssen die Rechtstexte durch den Betreiber geprüft und der Stage-Stand funktional abgenommen werden. Die Prüfung auf physischen Smartphones und verwalteten iPads wurde auf nach der Produktionsbereitstellung verschoben; ihr Ergebnis bleibt bis dahin offen._
+_Hinweis: Die Produktion ist live. Betreiberfreigabe der Rechtstexte und physische Geräteabnahme sind offen._
 
-## 📚 Dokumentation
+## Dokumentation
 
 - [docs/architecture.md](docs/architecture.md) — technischer Überblick (Datenfluss, Architektur-Entscheidungen)
 - [docs/ui-overhaul.md](docs/ui-overhaul.md) — UI-Migration, Prüfumfang und offene Freigaben
 - [docs/standard-conformance.md](docs/standard-conformance.md) — haak3-Standard-Konformität und Ausnahmen
 - [docs/review-checklist.md](docs/review-checklist.md) — Release-Review-Checkliste
+- [docs/manual-device-acceptance-2.0.md](docs/manual-device-acceptance-2.0.md) — konkrete Smartphone-/iPad-/Safari-/PWA-Abnahme
+- [docs/export-print-verification-2026-12-08.md](docs/export-print-verification-2026-12-08.md) — Produktionsprüfung für Datei, PDF und Druck
 - [docs/seo-implementation.md](docs/seo-implementation.md) — statische Suchseiten, Indexierung und Messung
 - [CHANGELOG.md](CHANGELOG.md) — Änderungshistorie und Release-Notes
 
 Historische Planungsdokumente (Sprints, UI-Konzepte) befinden sich zur Nachvollziehbarkeit im Ordner [`docs/planning/`](docs/planning/).
 
-## ⚖️ Lizenz
+## Lizenz
 
 GPL-3.0-only — siehe [LICENSE](LICENSE).
 Diese App folgt dem [haak3 Web App Standard](https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standards/haak3-webapps). Das private Repository erfordert Zugriffsberechtigung. Agenten-Vorgaben stehen in [AGENTS.md](AGENTS.md).
