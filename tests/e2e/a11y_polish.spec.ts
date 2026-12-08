@@ -1,11 +1,13 @@
-import { expect, test } from '@playwright/test';
-import type { Page } from '@playwright/test';
+import { expect, test } from '../fixtures/test';
+import type { Page } from '../fixtures/test';
 
 async function reachEditor(page: Page) {
   await page.goto('/');
   await page.locator('button', { hasText: 'Kurzfilm' }).first().click();
   await page.locator('#projectName').fill('A11y Test');
   await page.locator('button', { hasText: 'Zum Editor' }).click();
+  // The action bar also exists during Suspense and moves when the editor mounts.
+  await expect(page.locator('#logline')).toBeVisible();
 }
 
 test.describe('Accessibility polish', () => {
@@ -60,18 +62,10 @@ test.describe('Accessibility polish', () => {
     await expect(page.locator('h1', { hasText: 'A11y Test' })).toBeVisible();
   });
 
-  test('skip link is the first tab stop and moves focus to the main content', async ({
-    page,
-    browserName,
-  }) => {
+  test('skip link is the first tab stop and moves focus to the main content', async ({ page }) => {
     await page.goto('/');
     const skip = page.getByRole('link', { name: 'Zum Inhalt springen' });
-    if (browserName === 'webkit') {
-      // Safari fokussiert Links standardmäßig nicht per Tab (nur mit Option+Tab).
-      await skip.focus();
-    } else {
-      await page.keyboard.press('Tab');
-    }
+    await page.keyboard.press('Tab');
     await expect(skip).toBeFocused();
     await expect(skip).toBeVisible();
     await page.keyboard.press('Enter');

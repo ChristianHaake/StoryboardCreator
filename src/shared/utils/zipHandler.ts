@@ -283,7 +283,9 @@ export async function importProject(
     project = decodeProject(raw);
   } catch (error: unknown) {
     throw new ImportError(
-      error instanceof ProjectValidationError ? error.message : i18n.t('errors.invalidFormat'),
+      error instanceof ProjectValidationError
+        ? i18n.t(`errors.${error.code}`, error.params)
+        : i18n.t('errors.invalidFormat'),
     );
   }
 
@@ -297,7 +299,8 @@ export async function importProject(
       continue;
     }
     const mediaBytes = extracted[scene.imageFileName];
-    if (!mediaBytes) continue; // missing image tolerated
+    if (!mediaBytes)
+      throw new ImportError(i18n.t('errors.missingImageImport', { file: scene.imageFileName }));
     const info = validateImportedImage(mediaBytes, scene.imageFileName);
     const blob = new Blob([new Uint8Array(mediaBytes)], { type: info.type });
     loadedImages.set(scene.imageFileName, blob);

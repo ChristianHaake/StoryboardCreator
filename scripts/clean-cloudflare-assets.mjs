@@ -1,6 +1,2 @@
-import { rm } from 'node:fs/promises';
-
-// SPA routing is configured via assets.not_found_handling in wrangler.jsonc.
-await rm(new URL('../dist/_redirects', import.meta.url), {
-  force: true,
-});
+// Clear the previous build. All named routes are emitted as HTML assets; unknown
+// app paths still use Wrangler's SPA fallback.

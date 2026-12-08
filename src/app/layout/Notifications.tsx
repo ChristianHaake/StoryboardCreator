@@ -1,6 +1,7 @@
+import { CreatorStatus } from '../../creator/CreatorShell';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useStoryboardStore } from '../store/useStoryboardStore';
+import { useStoryboardStore } from '../../shared/store/useStoryboardStore';
 
 const UNDO_DISMISS_MS = 6000;
 const ERROR_DISMISS_MS = 8000;
@@ -43,51 +44,45 @@ export default function Notifications() {
   return (
     <div className="fixed right-4 bottom-20 left-4 z-50 flex flex-col items-center gap-2 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 print:hidden">
       {errorMessage && (
-        <div
-          role="alert"
-          className="flex w-full max-w-lg items-center justify-between gap-4 rounded-xl bg-red-700 px-4 py-3 text-sm text-white shadow-xl shadow-red-950/15"
+        <CreatorStatus
+          urgent
+          className="flex w-full max-w-lg items-center justify-between gap-4 rounded-xl app-status app-status--error px-4 py-3 text-sm shadow-xl shadow-red-950/15"
         >
           <span>{errorMessage}</span>
           <button
             type="button"
             onClick={clearErrorMessage}
             aria-label={t('notifications.dismiss')}
-            className="min-h-11 shrink-0 rounded-lg px-3 font-semibold hover:bg-white/10"
+            className="app-status__action min-h-11 shrink-0 rounded-lg px-3 font-semibold"
           >
             OK
           </button>
-        </div>
+        </CreatorStatus>
       )}
       {successMessage && (
-        <div
-          role="status"
-          className="flex w-full max-w-lg items-center justify-between gap-4 rounded-xl bg-emerald-600 px-4 py-3 text-sm text-white shadow-xl shadow-emerald-900/20"
-        >
+        <CreatorStatus className="flex w-full max-w-lg items-center justify-between gap-4 rounded-xl app-status app-status--success px-4 py-3 text-sm shadow-xl shadow-emerald-900/20">
           <span>{successMessage}</span>
           <button
             type="button"
             onClick={clearSuccessMessage}
             aria-label={t('notifications.dismiss')}
-            className="min-h-11 shrink-0 rounded-lg px-3 font-semibold hover:bg-white/10"
+            className="app-status__action min-h-11 shrink-0 rounded-lg px-3 font-semibold"
           >
             OK
           </button>
-        </div>
+        </CreatorStatus>
       )}
       {lastDeleted && (
-        <div
-          role="status"
-          className="flex w-full max-w-lg items-center justify-between gap-4 rounded-xl bg-slate-950 px-4 py-3 text-sm text-white shadow-xl shadow-slate-950/20"
-        >
+        <CreatorStatus className="flex w-full max-w-lg items-center justify-between gap-4 rounded-xl app-status px-4 py-3 text-sm shadow-xl shadow-slate-950/20">
           <span>{t('notifications.sceneDeleted', { n: lastDeleted.index + 1 })}</span>
           <button
             type="button"
             onClick={undoDelete}
-            className="min-h-11 shrink-0 rounded-lg px-3 font-semibold text-blue-300 hover:bg-white/10"
+            className="app-status__action min-h-11 shrink-0 rounded-lg px-3 font-semibold underline"
           >
             {t('notifications.undo')}
           </button>
-        </div>
+        </CreatorStatus>
       )}
     </div>
   );

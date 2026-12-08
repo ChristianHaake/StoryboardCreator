@@ -79,8 +79,7 @@ function sceneWithImage(id: string, imageFileName: string) {
     title: '',
     action: '',
     text: '',
-    audio: { dialogue: '', soundEffects: '', music: '' },
-    camera: { shotSize: '', angle: '', movement: '' },
+    audio: { soundEffects: '' },
     location: '',
     materials: [],
   };
@@ -96,8 +95,7 @@ describe('zipHandler', () => {
       title: '',
       action: '',
       text: '',
-      audio: { dialogue: '', soundEffects: '', music: '' },
-      camera: { shotSize: '', angle: '', movement: '' },
+      audio: { soundEffects: '' },
       location: '',
       materials: [],
     };
@@ -116,6 +114,15 @@ describe('zipHandler', () => {
     await expect(exportProject(data, {})).rejects.toThrow('Projektdaten sind zu groß');
   });
 
+  it('rejects a missing referenced image instead of reporting a complete import', async () => {
+    const data = project();
+    data.scenes = [sceneWithImage('scene-1', 'images/missing.png')];
+    const archive = zipSync({ 'data.json': strToU8(JSON.stringify(data)) });
+    await expect(importProject(new Blob([archive]))).rejects.toThrow(
+      'Bilddatei fehlt im Projekt: images/missing.png',
+    );
+  });
+
   it('loads a shared image path once and assigns the blob to both scenes', async () => {
     const data = project();
     data.scenes = ['scene-1', 'scene-2'].map((id, orderIndex) => ({
@@ -126,8 +133,7 @@ describe('zipHandler', () => {
       title: '',
       action: '',
       text: '',
-      audio: { dialogue: '', soundEffects: '', music: '' },
-      camera: { shotSize: '', angle: '', movement: '' },
+      audio: { soundEffects: '' },
       location: '',
       materials: [],
     }));
@@ -154,8 +160,7 @@ describe('zipHandler', () => {
         title: '',
         action: '',
         text: '',
-        audio: { dialogue: '', soundEffects: '', music: '' },
-        camera: { shotSize: '', angle: '', movement: '' },
+        audio: { soundEffects: '' },
         location: '',
         materials: [],
 
@@ -168,7 +173,7 @@ describe('zipHandler', () => {
     });
 
     const imported = await importProject(new Blob([archive]));
-    expect(imported.project.version).toBe('1.5');
+    expect(imported.project.version).toBe('1.7');
     expect(imported.project.fieldDefinitions).toEqual(data.fieldDefinitions);
     expect(imported.project.scenes[0]?.customFields).toEqual({ 'custom:light': 'Warm' });
   });
@@ -184,8 +189,7 @@ describe('zipHandler', () => {
         title: '',
         action: '',
         text: '',
-        audio: { dialogue: '', soundEffects: '', music: '' },
-        camera: { shotSize: '', angle: '', movement: '' },
+        audio: { soundEffects: '' },
         location: '',
         materials: [],
       },
@@ -215,8 +219,7 @@ describe('zipHandler', () => {
       title: '',
       action: '',
       text: '',
-      audio: { dialogue: '', soundEffects: '', music: '' },
-      camera: { shotSize: '', angle: '', movement: '' },
+      audio: { soundEffects: '' },
       location: '',
       materials: [],
     }));
@@ -277,8 +280,6 @@ describe('zipHandler', () => {
       'images/huge.png': hugePng,
     });
 
-    await expect(importProject(new Blob([archive]))).rejects.toThrow(
-      'Bild ist zu groß in Pixeln',
-    );
+    await expect(importProject(new Blob([archive]))).rejects.toThrow('Bild ist zu groß in Pixeln');
   });
 });

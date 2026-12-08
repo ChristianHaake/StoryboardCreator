@@ -3,8 +3,12 @@
   // Muss dem Worker-Namen des verbundenen Cloudflare-Build-Projekts entsprechen.
   "name": "storyboardcreator",
   "compatibility_date": "2025-01-01",
+  // Navigation must use the SPA fallback even with Wrangler's preview no-op Worker.
+  "compatibility_flags": ["assets_navigation_prefers_asset_serving"],
+  "previews": {},
   "assets": {
     "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
     // SPA-Fallback: unbekannte Routen liefern index.html (react-router, Sprint 5).
     "not_found_handling": "single-page-application"
   }
