@@ -6,6 +6,8 @@ async function reachEditor(page: Page) {
   await page.locator('button', { hasText: 'Kurzfilm' }).first().click();
   await page.locator('#projectName').fill('A11y Test');
   await page.locator('button', { hasText: 'Zum Editor' }).click();
+  // The action bar also exists during Suspense and moves when the editor mounts.
+  await expect(page.locator('#logline')).toBeVisible();
 }
 
 test.describe('Accessibility polish', () => {
