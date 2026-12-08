@@ -340,6 +340,9 @@ test.describe('Storyboard Creator Additional Features E2E Suite', () => {
     await page.locator('button', { hasText: 'Kurzfilm' }).click();
     await page.locator('#projectName').fill('Project to Reset');
     await page.locator('button', { hasText: 'Zum Editor' }).click();
+    // The action bar exists while the editor is still loading. Wait for the
+    // editor mount so its rerender cannot close the file menu after the click.
+    await expect(page.locator('#logline')).toBeVisible();
 
     // Reset project
     await page.getByRole('button', { name: 'Datei', exact: true }).click();
