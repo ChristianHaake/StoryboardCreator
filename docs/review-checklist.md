@@ -5,6 +5,17 @@ https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standa
 
 Record release-specific results below.
 
+## Stage-Bereitstellung — 2026-12-08
+
+Details und dokumentierte Live-Wiederholungen:
+[Stage-Abnahme](stage-deployment-2026-12-08.md).
+
+- [x] App-Quellcommit `a6a940f` auf `origin/stage` gepusht; native Preview `stage` aktualisiert.
+- [x] Stage-/Deployment-URL und alle 27 Bundles bytegleich mit dem Build; Produktion unverändert.
+- [x] Live-HTTP-/Security-/Cache-/PWA- und SEO-/noindex-Prüfung bestanden.
+- [x] Alle 331 ausführbaren Browserfälle über dokumentierte Live-Läufe abgedeckt; 29 bekannte Auslassungen. Der erste Gesamtlauf enthält Fehler und wird nicht als fehlerfreier Lauf ausgewiesen.
+- [x] Firefox-CI-Flake anhand des Traces korrigiert: vor Menüprüfung auf den montierten Editor warten.
+
 ## Toolchain-Sicherheitsupdate — 2026-12-08
 
 Details, begrenzte Overrides und neue Prüfnachweise:

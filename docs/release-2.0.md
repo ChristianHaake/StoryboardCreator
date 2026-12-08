@@ -3,7 +3,11 @@
 Stand: 29. November 2026. Diese Akte beschreibt den lokalen Integrationsstand,
 keine Produktionsfreigabe. App-Version: 2.0.0, Projektformat: 1.7.
 
-Aktueller Stage-Stand nach vollständigem Vorgaben-/Issue-Audit:
+Aktuelle Bereitstellung und erneute Live-Abnahme vom 8. Dezember 2026:
+[Stage-Bereitstellung](stage-deployment-2026-12-08.md).
+Die nachfolgenden Bereitstellungen vom November bleiben historische Nachweise.
+
+Stage-Stand vom 29. November nach vollständigem Vorgaben-/Issue-Audit:
 `20df7c52-99be-4399-89bc-f577543abc92`.
 [Unveränderliche Vorschau](https://20df7c52-storyboardcreator.notionsworker.workers.dev).
 Korrekturen, aktueller Agent-Memory-Stand, Prüfnachweise und verbleibende Grenzen:

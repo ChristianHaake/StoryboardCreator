@@ -79,6 +79,14 @@ Das Deployment erfolgt auf **Cloudflare** (Workers-Flow, statische Assets):
 2. **CI-Workflow:** GitHub Actions (`ci.yml`) prüft bei jedem Push und Pull Request Typen, Linting und Tests.
 3. **Deployment:** Ein Push/Merge in den `main`-Branch löst das Cloudflare-Deployment automatisch aus.
 
+Stage verwendet die native Cloudflare-Preview `stage`. Nach einem Build und
+Push des Quellcommits aktualisiert `npx wrangler preview --name stage` diese
+Preview. `wrangler versions upload --preview-alias stage` ersetzt eine bereits
+bestehende native Preview gleichen Namens nicht. Vor der Abnahme müssen die
+Stage-Adresse und die feste Deployment-URL denselben Build ausliefern.
+
+Aktueller Bereitstellungsnachweis: [Stage-Abnahme vom 8. Dezember 2026](docs/stage-deployment-2026-12-08.md).
+
 _Hinweis: Vor Veröffentlichung müssen die Rechtstexte durch den Betreiber geprüft und der Stage-Stand funktional abgenommen werden. Die Prüfung auf physischen Smartphones und verwalteten iPads wurde auf nach der Produktionsbereitstellung verschoben; ihr Ergebnis bleibt bis dahin offen._
 
 ## 📚 Dokumentation
