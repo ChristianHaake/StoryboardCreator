@@ -29,6 +29,12 @@ beforeEach(() => {
 });
 
 describe('useStoryboardStore', () => {
+  it('ignores images for a scene that no longer exists without changing state', () => {
+    const state = useStoryboardStore.getState();
+    state.setSceneImage('missing-scene', new Blob(['late upload']));
+    expect(useStoryboardStore.getState()).toBe(state);
+  });
+
   it('adds, moves, deletes and restores scenes with stable ordering', () => {
     const state = useStoryboardStore.getState();
     state.addScene();

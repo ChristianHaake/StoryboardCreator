@@ -29,6 +29,10 @@
   --link: #b84a00;
   --primary-soft: #fff0df;
   --focus: #943900;
+  --success: #176b3a;
+  --success-soft: #edfbf2;
+  --danger: #b42318;
+  --danger-soft: #fef3f2;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
@@ -121,6 +125,10 @@ html[data-theme='dark'] {
   --text-muted: #94a3b8;
   --border: #334155;
   --focus: #ffb36b;
+  --success: #6ee7b7;
+  --success-soft: #064e3b;
+  --danger: #fca5a5;
+  --danger-soft: #450a0a;
   --primary: #b84a00;
   --primary-hover: #943900;
   --link: #ffb36b;
@@ -162,6 +170,32 @@ html[data-theme='dark'] {
   --color-red-50: #450a0a;
   --color-red-300: #7f1d1d;
   --color-red-700: #fca5a5;
+}
+
+/* Status colors stay paired independently of the remapped utility palette. */
+.app-status {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--control-border);
+}
+.app-status--error {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+.app-status--success {
+  color: var(--success);
+  background: var(--success-soft);
+}
+.app-status button {
+  color: inherit;
+}
+.app-status__action {
+  border: 1px solid currentColor;
+  background: transparent;
+}
+.app-status button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
 }
 
 html[data-theme='dark'] .text-white {

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../fixtures/test';
 import fs from 'node:fs';
 
 test('PDF title remains readable on white paper in every editor appearance', async ({ page }) => {

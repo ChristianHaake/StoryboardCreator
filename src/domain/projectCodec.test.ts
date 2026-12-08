@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { decodeProject, MAX_SCENES, ProjectValidationError } from './projectCodec';
+import { MAX_CUSTOM_FIELDS, getFormatPreset, mergeFormatPreset } from './customFields';
 
 function project(overrides: Record<string, unknown> = {}) {
   return {
@@ -268,7 +269,7 @@ describe('decodeProject', () => {
     expect(() => decodeProject(project({ version: '1.8' }))).toThrow(ProjectValidationError);
   });
 
-  it('normalizes duplicate labels and excessive field definitions', () => {
+  it('bounds imported user fields without treating labels as identity', () => {
     const fieldDefinitions = Array.from({ length: 25 }, (_, index) => ({
       key: `field-${index}`,
       label: index === 1 ? 'FELD 0' : `Feld ${index}`,
@@ -278,7 +279,69 @@ describe('decodeProject', () => {
     expect(decoded.fieldDefinitions).toHaveLength(20);
     expect(
       decoded.fieldDefinitions?.filter((field) => field.label.toLowerCase() === 'feld 0'),
-    ).toHaveLength(1);
+    ).toHaveLength(2);
+  });
+
+  it('roundtrips reactivated presets alongside the full user-field limit', () => {
+    const translate = (key: string) => key;
+    const film = getFormatPreset('shortFilm', translate);
+    const podcast = mergeFormatPreset(film, 'podcast', translate).definitions;
+    const userFields = Array.from({ length: MAX_CUSTOM_FIELDS }, (_, index) => ({
+      key: `custom:${index}`,
+      label: `Feld ${index}`,
+    }));
+    const back = mergeFormatPreset([...podcast, ...userFields], 'shortFilm', translate).definitions;
+    const customFields = Object.fromEntries(back.map(({ key }) => [key, `Wert ${key}`]));
+    const decoded = decodeProject(
+      project({
+        version: '1.7',
+        metaData: { productType: 'shortFilm', complexity: 'advanced' },
+        fieldDefinitions: back,
+        scenes: [{ id: 'scene-1', customFields }],
+      }),
+    );
+
+    expect(decoded.fieldDefinitions).toEqual(back);
+    expect(decoded.scenes[0]?.customFields).toEqual(customFields);
+    expect(decodeProject(decoded)).toEqual(decoded);
+  });
+
+  it('roundtrips a user field sharing a reactivated preset label', () => {
+    const translate = (key: string) => key;
+    const film = getFormatPreset('shortFilm', translate);
+    const podcast = mergeFormatPreset(film, 'podcast', translate).definitions;
+    const collision = { key: 'custom:camera', label: film[0].label };
+    const back = mergeFormatPreset([...podcast, collision], 'shortFilm', translate).definitions;
+    const customFields = { [film[0].key]: 'Totale', [collision.key]: 'Eigene Angabe' };
+    const decoded = decodeProject(
+      project({
+        version: '1.7',
+        metaData: { productType: 'shortFilm', complexity: 'advanced' },
+        fieldDefinitions: back,
+        scenes: [{ id: 'scene-1', customFields }],
+      }),
+    );
+
+    expect(decoded.fieldDefinitions).toEqual(back);
+    expect(decoded.scenes[0]?.customFields).toEqual(customFields);
+    expect(decodeProject(decoded)).toEqual(decoded);
+  });
+
+  it('does not let unknown preset keys bypass the import field limit', () => {
+    const knownPreset = { key: 'preset:shortFilm:shot-size', label: 'Kamera' };
+    const unknownPresets = Array.from({ length: MAX_CUSTOM_FIELDS + 100 }, (_, index) => ({
+      key: `preset:shortFilm:unknown-${index}`,
+      label: `Unbekannt ${index}`,
+    }));
+    const decoded = decodeProject(
+      project({ fieldDefinitions: [...unknownPresets, knownPreset, knownPreset] }),
+    );
+
+    expect(decoded.fieldDefinitions).toHaveLength(MAX_CUSTOM_FIELDS + 1);
+    expect(decoded.fieldDefinitions?.filter(({ key }) => key === knownPreset.key)).toHaveLength(1);
+    expect(decoded.fieldDefinitions?.filter(({ key }) => key.includes('unknown-'))).toHaveLength(
+      MAX_CUSTOM_FIELDS,
+    );
   });
 
   it('rejects unsupported future major versions', () => {
@@ -345,7 +408,7 @@ describe('decodeProject', () => {
     );
   });
 
-  it('limits active fields but keeps hidden presets of other formats', () => {
+  it('limits user fields but keeps known presets of every format', () => {
     const userFields = Array.from({ length: 25 }, (_, index) => ({
       key: `custom:${index}`,
       label: `Feld ${index}`,

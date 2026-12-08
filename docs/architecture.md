@@ -20,6 +20,11 @@ Storyboard-Editor für Lernende an Schulen. Harte Anforderungen:
 
 Vite · React 19 · TypeScript (strict) · Tailwind CSS 4 · Zustand 5 · @dnd-kit · idb-keyval · fflate · file-saver · react-markdown · react-router-dom · i18next · react-i18next · i18next-browser-languagedetector · jspdf + html-to-image (lazy, PDF-Export) · Vitest
 
+Die Entwicklung und Builds verwenden Node >=24 und npm >=11; `.node-version`
+pinnt Node 24.23.0. Versionsbegrenzte Sicherheits-Overrides für moderne
+Glob-/Minimatch-/tar-Verbraucher und ihre API-Verträge sind im
+[Toolchain-Sicherheitsupdate](dependency-upgrade-2026-12-08.md) begründet.
+
 ## Datenfluss
 
 ```text
@@ -44,8 +49,9 @@ Vite · React 19 · TypeScript (strict) · Tailwind CSS 4 · Zustand 5 · @dnd-k
 - **`selectProject(state)`** serialisiert den Store als `StoryboardProject` — dieselbe Struktur landet im Autosave und als `data.json` im ZIP.
 - **`decodeProject(raw)`** ist der gemeinsame Validierungs- und Migrationspfad für ZIP und IndexedDB. Versionen 1.0–1.7 werden gelesen; künftige Minor- und Major-Versionen werden abgewiesen. Alte Kamera-, Dialog- und Musikfelder werden in sichtbare Szenenfelder überführt.
 - **Dokument:** `StoryboardDocument` rendert für PDF und Druck eine eigene, schreibgeschützte Ansicht. `useDocumentActions` mountet sie nur für die Aktion; Wizard-Schritt und URL bleiben unverändert. Bild-Decoding wird vor dem Export abgewartet.
-- **Format- und Detailmatrix:** `FORMAT_SPECS` in `formatConfig.ts` ist die einzige Quelle für die Feld-Zuordnung pro Produktart: Bildfeld, Beschriftung der Kernfelder, eingebaute Detailfelder mit Mindeststufe und Format-Presets. Editor, Präsentation, Prüfung und Vorlagen lesen nur dort. `customFields.ts` leitet daraus Preset-Lookups und Limits ab. Gegen `MAX_CUSTOM_FIELDS` und bei Label-Dubletten zählen nur aktive Felder (Nutzerfelder und Presets des aktuellen Formats); Presets anderer Formate und ausgemusterte Presets bleiben als Daten erhalten, sind ausgeblendet und belegen weder Platz noch Labelnamen.
+- **Format- und Detailmatrix:** `FORMAT_SPECS` in `formatConfig.ts` ist die einzige Quelle für die Feld-Zuordnung pro Produktart: Bildfeld, Beschriftung der Kernfelder, eingebaute Detailfelder mit Mindeststufe und Format-Presets. Editor, Präsentation, Prüfung und Vorlagen lesen nur dort. `customFields.ts` leitet daraus Preset-Lookups und Limits ab. Gegen `MAX_CUSTOM_FIELDS` und bei Label-Dubletten zählen nur aktive Felder (Nutzerfelder und Presets des aktuellen Formats); Presets anderer Formate und ausgemusterte Presets bleiben als Daten erhalten, sind ausgeblendet und belegen weder Platz noch Labelnamen. Beim Decodieren bleiben bis zu 20 Nutzerfelder zusätzlich zu bekannten Presets erhalten; durch einen Rückwechsel reaktivierte Presets und gleiche Labels dürfen bestehende Definitionen nicht abschneiden.
 - **Autosave** ([src/shared/utils/persistence.ts](../src/shared/utils/persistence.ts)): debounced, Sequenz-Guard verhindert, dass ein noch laufender älterer Save das `pending`-Flag löscht. `pending` speist die `beforeunload`-Warnung.
+- **Bildimporte:** `useSceneImageUpload` verwirft veraltete Auswahlen und Ergebnisse einer ersetzten Projektsitzung. `projectSession` wird nicht serialisiert und bei Reset, Import sowie History-Restore erhöht; der Store akzeptiert Bilder nur für vorhandene Szenen.
 - **Restore-Guard:** `touched` wird von jeder mutierenden Store-Aktion gesetzt. Der asynchrone Restore beim App-Start schreibt nur in einen unberührten Store.
 
 ## Wizard-URLs

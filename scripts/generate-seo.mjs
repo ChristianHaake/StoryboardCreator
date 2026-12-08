@@ -214,9 +214,9 @@ function staticHtml({ title, description, path, body, locale = 'de', noindex = f
     <title>${escapeHtml(title)}</title>
   </head>
   <body class="seo-page">
-    <a class="seo-skip" href="#main">${labels[4]}</a>
+    <a class="seo-skip" href="#main" tabindex="0">${labels[4]}</a>
     <header><nav aria-label="Hauptnavigation">${nav}</nav>${languageNav}</header>
-    <main id="main">${body}<p><a class="seo-cta" href="/">${labels[0]}</a></p></main>
+    <main id="main" tabindex="-1">${body}<p><a class="seo-cta" href="/">${labels[0]}</a></p></main>
     <footer><div><a href="/de/ueber">${labels[5]}</a><a href="/datenschutz">${labels[6]}</a><a href="/impressum">${labels[7]}</a></div></footer>
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f0fc4764ce34406cbbb88fdf9dc97a57"}'></script>
   </body>

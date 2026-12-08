@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../fixtures/test';
 
 test('group members and materials survive reload without leaving the field', async ({ page }) => {
   await page.goto('/');

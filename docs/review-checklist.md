@@ -5,6 +5,33 @@ https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standa
 
 Record release-specific results below.
 
+## Toolchain-Sicherheitsupdate — 2026-12-08
+
+Details, begrenzte Overrides und neue Prüfnachweise:
+[Toolchain-Sicherheitsupdate](dependency-upgrade-2026-12-08.md).
+
+- [x] Node 24.23.0/npm >=11 als neue Basis dokumentiert und in `.node-version`/Paketmetadaten festgelegt.
+- [x] Saubere Installation aus aktualisierter Lockfile bestanden; vollständiger npm-Audit ohne Schwachstellen.
+- [x] Glob-/Minimatch-/tar-API-Verträge bestanden; vorhandene PWA-Version beibehalten.
+- [x] Zusätzlicher Node-26-LTS-Lauf mit Typecheck, 232 Tests und Build bestanden.
+- [x] Vollständige Node-24-Gesamtprüfung und Recovery bestanden; Drei-Browser-Suite: 331 bestanden, 29 dokumentierte Auslassungen, keine Fehler/Flakes.
+
+## Auditkorrekturen — 2026-12-08
+
+Umsetzung, WebKit-Ursache und aktuelle Prüfergebnisse:
+[Auditkorrekturen](audit-fixes-2026-12-08.md).
+Die dortigen Nachweise ergänzen die historischen Läufe; offene Geräte- und
+Betreiberfreigaben werden dadurch nicht als erledigt markiert.
+
+- [x] Formatwechsel erhält Nutzerfelder und Werte bei Limit-/Labelkonflikten.
+- [x] Verspätete Bildimporte und fehlende ZIP-Bilder sind abgesichert.
+- [x] Menü, Dialog und Statusmeldungen erfüllen die geprüften Kontrastpaare.
+- [x] Mobile Fortschrittsanzeige und szenenbezogene Aktionen sind zugänglich benannt.
+- [x] Abschlussnavigation ist aus Vorschau und Editorende erreichbar.
+- [x] App- und statischer Skip-Link mit echtem Tab/Enter in drei Browsern geprüft.
+- [x] Statische Gesamtprüfung und Recovery-Dateiaustausch unter Node 22.23.3 bestanden.
+- [x] Vollständiger Browserlauf: 331 bestanden, 29 dokumentierte Auslassungen, keine Fehler/Flakes; Report-Prüfung bestanden.
+
 ## SEO-Kandidat — 2026-12-03
 
 - [x] Neun indexierbare URLs liefern eindeutige Titel, Beschreibung, Canonical und sichtbaren Hauptinhalt im ausgelieferten HTML. `robots.txt` und `sitemap.xml` sind eigene Dateien.

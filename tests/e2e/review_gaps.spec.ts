@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../fixtures/test';
 
 test('review names missing fields, filters incomplete scenes and keeps export wording honest', async ({
   page,

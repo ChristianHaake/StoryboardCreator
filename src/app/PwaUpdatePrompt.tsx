@@ -40,7 +40,7 @@ export default function PwaUpdatePrompt() {
     <div
       role="status"
       aria-live="polite"
-      className="pwa-update-prompt fixed right-4 bottom-4 left-4 z-[60] mx-auto flex max-w-lg flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-950 px-4 py-3 text-sm text-white shadow-xl print:hidden"
+      className="pwa-update-prompt fixed right-4 bottom-4 left-4 z-[60] mx-auto flex max-w-lg flex-wrap items-center justify-between gap-3 rounded-xl app-status px-4 py-3 text-sm shadow-xl print:hidden"
     >
       <span>{t('pwa.updateAvailable')}</span>
       <div className="flex flex-wrap gap-2">
@@ -48,7 +48,7 @@ export default function PwaUpdatePrompt() {
           type="button"
           onClick={() => void reload()}
           disabled={reloading}
-          className="min-h-11 rounded-lg bg-white px-3 font-semibold text-slate-950 disabled:opacity-60"
+          className="app-status__action min-h-11 rounded-lg px-3 font-semibold disabled:opacity-60"
         >
           {t('pwa.reload')}
         </button>
@@ -56,7 +56,7 @@ export default function PwaUpdatePrompt() {
           type="button"
           onClick={() => setNeedRefresh(false)}
           disabled={reloading}
-          className="min-h-11 rounded-lg px-3 font-semibold text-white hover:bg-white/10 disabled:opacity-60"
+          className="app-status__action min-h-11 rounded-lg px-3 font-semibold disabled:opacity-60"
         >
           {t('pwa.later')}
         </button>

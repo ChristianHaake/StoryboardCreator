@@ -139,7 +139,7 @@ function SceneDocument({
 
   return (
     <article className="break-inside-avoid rounded-xl border border-slate-300 bg-white p-4 print:rounded-none print:p-3">
-      <h3 className="mb-3 text-sm font-semibold text-slate-800">
+      <h3 className="mb-3 text-sm font-semibold text-slate-800 [overflow-wrap:anywhere]">
         {number}.{' '}
         {scene.title.trim() ||
           t(

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../fixtures/test';
 
 test('image upload exposes keyboard focus on its visible target', async ({ page }) => {
   await page.goto('/beispiele');

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, setOffline, type Page } from '../fixtures/test';
 
 async function waitForSavedScene(page: Page, title: string) {
   // The visible saved label may still describe the previous write. Wait for
@@ -186,7 +186,7 @@ test.describe('Content pages and navigation', () => {
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => null));
     await page.reload();
     await expect(page.locator('article input').first()).toHaveValue('Offline-Szene');
-    await context.setOffline(true);
+    await setOffline(context, true);
     await expect.poll(() => page.evaluate(() => navigator.onLine)).toBe(false);
     // Playwright WebKit currently rejects offline navigation, including SPA
     // route changes (microsoft/playwright#42775). Verify editing and local
@@ -195,7 +195,7 @@ test.describe('Content pages and navigation', () => {
       await page.locator('article input').first().fill('Offline in WebKit bearbeitet');
       await waitForSavedScene(page, 'Offline in WebKit bearbeitet');
       await expect(page.locator('header').first().getByRole('status')).toContainText('Gespeichert');
-      await context.setOffline(false);
+      await setOffline(context, false);
       await page.reload();
       await expect(page.locator('article input').first()).toHaveValue(
         'Offline in WebKit bearbeitet',
@@ -208,6 +208,6 @@ test.describe('Content pages and navigation', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Unterstützen');
     await page.getByRole('link', { name: '← Zurück zur App', exact: true }).click();
     await expect(page.locator('article input').first()).toHaveValue('Offline-Szene');
-    await context.setOffline(false);
+    await setOffline(context, false);
   });
 });

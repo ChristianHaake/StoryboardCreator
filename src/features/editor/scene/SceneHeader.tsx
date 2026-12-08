@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useStoryboardStore } from '../../../shared/store/useStoryboardStore';
 import type { ProductType, Scene } from '../../../domain/types';
@@ -35,8 +36,18 @@ export default function SceneHeader({
   const deleteScene = useStoryboardStore((state) => state.deleteScene);
   const moveScene = useStoryboardStore((state) => state.moveScene);
   const toggleSceneCollapse = useStoryboardStore((state) => state.toggleSceneCollapse);
+  const [announcement, setAnnouncement] = useState('');
+  function moveTo(target: string | null) {
+    if (!target) return;
+    moveScene(scene.id, target);
+    const position = useStoryboardStore.getState().scenes.findIndex((item) => item.id === scene.id);
+    setAnnouncement(t('dnd.dropped', { pos: position + 1 }));
+  }
   return (
     <div className="mb-3 flex min-h-11 flex-wrap items-center justify-between gap-3 print:min-h-0">
+      <span role="status" className="sr-only">
+        {announcement}
+      </span>
       <h3 className="flex min-w-0 flex-1 basis-40 items-center gap-2.5 text-sm font-semibold text-slate-700">
         <span
           aria-hidden="true"
@@ -67,7 +78,7 @@ export default function SceneHeader({
         <div className="flex items-center gap-1 opacity-60 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 max-sm:opacity-100 pointer-coarse:opacity-100">
           <button
             type="button"
-            onClick={() => previousSceneId && moveScene(scene.id, previousSceneId)}
+            onClick={() => moveTo(previousSceneId)}
             disabled={!previousSceneId}
             aria-label={t('scene.moveUp', { n })}
             title={t('scene.moveUp', { n })}
@@ -77,7 +88,7 @@ export default function SceneHeader({
           </button>
           <button
             type="button"
-            onClick={() => nextSceneId && moveScene(scene.id, nextSceneId)}
+            onClick={() => moveTo(nextSceneId)}
             disabled={!nextSceneId}
             aria-label={t('scene.moveDown', { n })}
             title={t('scene.moveDown', { n })}
@@ -109,15 +120,9 @@ export default function SceneHeader({
             onClick={() => toggleSceneCollapse(scene.id)}
             aria-expanded={!isCollapsed}
             aria-label={
-              isCollapsed
-                ? t('editor.expandAll', 'Ausklappen')
-                : t('editor.collapseAll', 'Einklappen')
+              isCollapsed ? t('scene.expandScene', { n }) : t('scene.collapseScene', { n })
             }
-            title={
-              isCollapsed
-                ? t('editor.expandAll', 'Ausklappen')
-                : t('editor.collapseAll', 'Einklappen')
-            }
+            title={isCollapsed ? t('scene.expandScene', { n }) : t('scene.collapseScene', { n })}
             className="inline-flex size-11 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800"
           >
             <ChevronDown

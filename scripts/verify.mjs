@@ -16,7 +16,7 @@ const steps = [
   ['test'],
   ['run', 'test:domain'],
   ['run', 'test:coverage'],
-  ['audit', '--audit-level=high'],
+  ['audit', '--audit-level=low'],
   ['run', 'license:check'],
   ['run', 'build'],
   ['run', 'verify:seo'],

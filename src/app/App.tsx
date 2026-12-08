@@ -339,6 +339,7 @@ function AppShell({
       {!hideFooter && (
         <a
           href="#main"
+          tabIndex={0}
           onClick={(event) => {
             event.preventDefault();
             document.getElementById('main')?.focus();

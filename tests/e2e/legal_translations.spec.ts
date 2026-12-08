@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../fixtures/test';
 
 const translations = [
   { language: 'en', terms: 'Terms of Use', privacy: 'Privacy Notice', imprint: 'Imprint' },

@@ -36,6 +36,7 @@ afterEach(() => {
 describe('PwaUpdatePrompt', () => {
   it('announces an update and allows postponing it', () => {
     render(<PwaUpdatePrompt />);
+    expect(screen.getByRole('status').classList.contains('app-status')).toBe(true);
     expect(screen.getByRole('status').textContent).toContain('Eine neue Version ist verfügbar.');
     fireEvent.click(screen.getByRole('button', { name: 'Später' }));
     expect(screen.queryByRole('status')).toBeNull();

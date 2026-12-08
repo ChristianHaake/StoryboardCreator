@@ -23,9 +23,11 @@ export default function WizardSteps() {
           return (
             <li
               key={key}
+              aria-current={active ? 'step' : undefined}
               className={`flex min-w-0 items-center gap-1 sm:gap-2.5 ${isLast ? '' : 'flex-1'}`}
             >
               <span
+                aria-hidden="true"
                 className={`inline-flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-bold tabular-nums transition-colors ${
                   active
                     ? 'bg-blue-600 text-white'
@@ -41,8 +43,7 @@ export default function WizardSteps() {
                 )}
               </span>
               <span
-                aria-current={active ? 'step' : undefined}
-                className={`truncate text-sm font-medium max-sm:hidden ${
+                className={`sr-only text-sm font-medium sm:not-sr-only sm:truncate ${
                   active ? 'text-slate-900' : done ? 'text-slate-600' : 'text-slate-400'
                 }`}
               >

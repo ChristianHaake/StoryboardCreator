@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../fixtures/test';
 
 test.describe('Storyboard Creator E2E Browser Click Test Suite', () => {
   test.beforeEach(async ({ page }) => {

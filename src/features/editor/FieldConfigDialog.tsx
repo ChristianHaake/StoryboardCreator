@@ -9,7 +9,7 @@ import {
   validateSelectOptions,
 } from '../../domain/customFields';
 import { COMPLEXITY_RANK, resolveFormatSpec } from '../../domain/formatConfig';
-import { buttonSecondary } from '../../shared/ui/fieldStyles';
+import { buttonPrimary, buttonSecondary } from '../../shared/ui/fieldStyles';
 import { confirmAction } from '../../shared/ui/confirm';
 import type { CustomFieldType } from '../../domain/types';
 import { X } from 'lucide-react';
@@ -286,11 +286,7 @@ export default function FieldConfigDialog({ open, onClose }: FieldConfigDialogPr
         </div>
 
         <footer className="flex justify-end border-t border-slate-200 px-5 py-4 sm:px-6">
-          <button
-            type="button"
-            onClick={closeDialog}
-            className="min-h-11 rounded-lg bg-slate-900 px-5 text-sm font-semibold text-white hover:bg-slate-800"
-          >
+          <button type="button" onClick={closeDialog} className={`${buttonPrimary} px-5`}>
             {t('fieldConfig.done')}
           </button>
         </footer>

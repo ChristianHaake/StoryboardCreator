@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../fixtures/test';
 
 const beaconUrl = 'https://static.cloudflareinsights.com/beacon.min.js';
 const reportUrl = 'https://cloudflareinsights.com/cdn-cgi/rum';

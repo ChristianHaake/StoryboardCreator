@@ -1,5 +1,5 @@
-import { expect, test } from '@playwright/test';
-import type { Page } from '@playwright/test';
+import { expect, test } from '../fixtures/test';
+import type { Page } from '../fixtures/test';
 
 async function setPreferences(page: Page, language: string, fontScale: 'normal' | 'xlarge') {
   await page.evaluate(
@@ -272,7 +272,7 @@ test.describe('Interface polish regressions', () => {
     await page.evaluate(() => {
       const notice = document.createElement('div');
       notice.className =
-        'pwa-update-prompt fixed right-4 bottom-4 left-4 z-[60] mx-auto flex max-w-lg items-center justify-between gap-3 rounded-xl bg-slate-950 px-4 py-3 text-sm text-white';
+        'pwa-update-prompt fixed right-4 bottom-4 left-4 z-[60] mx-auto flex max-w-lg items-center justify-between gap-3 rounded-xl app-status px-4 py-3 text-sm';
       notice.setAttribute('role', 'status');
       notice.innerHTML =
         '<span>Update verfügbar</span><button type="button" class="min-h-11">Später</button>';

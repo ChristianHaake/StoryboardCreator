@@ -98,13 +98,14 @@ function unusedKeys(keys: string[], references: Set<string>): string[] {
   );
 }
 
+// Repository-wide AST scanning under coverage is not an interaction speed budget.
 it('has no unreferenced translation keys (finite dynamic exceptions included)', () => {
   const references = dynamicReferences();
   for (const file of sourceFiles(resolve('src'))) {
     for (const key of literalReferences(readFileSync(file, 'utf8'))) references.add(key);
   }
   expect(unusedKeys(leaves(de), references)).toEqual([]);
-});
+}, 15_000);
 
 it('detects new orphan keys, ignores comments/types, and resolves i18next plural forms', () => {
   const references = literalReferences(

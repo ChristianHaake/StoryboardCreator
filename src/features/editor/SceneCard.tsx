@@ -1,12 +1,11 @@
 import { memo, useState, useRef, useEffect } from 'react';
-import type { ChangeEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import type { Scene } from '../../domain/types';
 import { useStoryboardStore } from '../../shared/store/useStoryboardStore';
 import { useShallow } from 'zustand/react/shallow';
-import { resizeImage } from '../../shared/utils/imageResizer';
+import { useSceneImageUpload } from './useSceneImageUpload';
 import AutoResizeTextarea from '../../shared/ui/AutoResizeTextarea';
 import CommentThread from './CommentThread';
 import {
@@ -84,12 +83,11 @@ function SceneCardContent({
   );
   const isCollapsed = useStoryboardStore((state) => state.collapsedScenes[sceneId] ?? false);
   const updateScene = useStoryboardStore((state) => state.updateScene);
-  const setSceneImage = useStoryboardStore((s) => s.setSceneImage);
   const sceneLimitReached = useStoryboardStore((s) => s.scenes.length >= MAX_SCENES);
   const feedbackMode = useStoryboardStore((s) => s.feedbackMode);
   const complexity = useStoryboardStore((s) => s.metaData.complexity);
 
-  const [imageError, setImageError] = useState(false);
+  const { imageError, handleFileChange } = useSceneImageUpload(sceneId);
   const [isTooTall, setIsTooTall] = useState(false);
   const cardRef = useRef<HTMLElement | null>(null);
 
@@ -117,20 +115,6 @@ function SceneCardContent({
     location: showLocation,
     materials: showMaterials,
   } = getSceneDetailVisibility(productType, complexity, customMedium);
-
-  async function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-    // Zurücksetzen, damit dieselbe Datei erneut wählbar ist.
-    event.target.value = '';
-    if (!file) return;
-    try {
-      setSceneImage(sceneId, await resizeImage(file));
-      setImageError(false);
-    } catch (error: unknown) {
-      console.warn('Bild konnte nicht verarbeitet werden:', error);
-      setImageError(true);
-    }
-  }
 
   return (
     <article

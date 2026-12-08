@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, setOffline } from '../fixtures/test';
 
 test('bundled examples and their images open after an offline restart', async ({
   page,
@@ -14,7 +14,7 @@ test('bundled examples and their images open after an offline restart', async ({
   // First installation controls the next navigation; prompt-mode SW does not claim this tab.
   await page.reload();
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
-  await context.setOffline(true);
+  await setOffline(context, true);
   try {
     await page.reload();
     await page.getByRole('button', { name: 'Rechtliches und Hilfe' }).click();
@@ -35,6 +35,6 @@ test('bundled examples and their images open after an offline restart', async ({
       )
       .toBe(true);
   } finally {
-    await context.setOffline(false);
+    await setOffline(context, false);
   }
 });

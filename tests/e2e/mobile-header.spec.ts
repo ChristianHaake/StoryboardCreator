@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../fixtures/test';
 
 for (const width of [320, 390]) {
   test(`compact mobile header and project menu remain accessible at ${width}px`, async ({

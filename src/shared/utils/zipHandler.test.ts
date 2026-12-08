@@ -114,6 +114,15 @@ describe('zipHandler', () => {
     await expect(exportProject(data, {})).rejects.toThrow('Projektdaten sind zu groß');
   });
 
+  it('rejects a missing referenced image instead of reporting a complete import', async () => {
+    const data = project();
+    data.scenes = [sceneWithImage('scene-1', 'images/missing.png')];
+    const archive = zipSync({ 'data.json': strToU8(JSON.stringify(data)) });
+    await expect(importProject(new Blob([archive]))).rejects.toThrow(
+      'Bilddatei fehlt im Projekt: images/missing.png',
+    );
+  });
+
   it('loads a shared image path once and assigns the blob to both scenes', async () => {
     const data = project();
     data.scenes = ['scene-1', 'scene-2'].map((id, orderIndex) => ({

@@ -8,6 +8,7 @@ import { translateDomain } from '../../i18n/translateDomain';
 import { resetHistory } from '../../../domain/history';
 
 export const createHistorySlice: StoryboardCreator<HistorySlice> = (set) => ({
+  projectSession: 0,
   touched: false,
   hasContent: false,
   lastDeleted: null,
@@ -40,6 +41,7 @@ export const createHistorySlice: StoryboardCreator<HistorySlice> = (set) => ({
       }
 
       return {
+        projectSession: state.projectSession + 1,
         touched: true,
         hasContent: true,
         metaData: snapshot.metaData,
@@ -88,6 +90,7 @@ export const createHistorySlice: StoryboardCreator<HistorySlice> = (set) => ({
     set((state) => {
       Object.values(state.imageUrls).forEach((url) => URL.revokeObjectURL(url));
       return {
+        projectSession: state.projectSession + 1,
         metaData: createInitialMetaData(),
         prePlanning: initialPrePlanning,
         fieldDefinitions: getFormatPreset('shortFilm', translateDomain),
@@ -115,6 +118,7 @@ export const createHistorySlice: StoryboardCreator<HistorySlice> = (set) => ({
     set((state) => {
       Object.values(state.imageUrls).forEach((url) => URL.revokeObjectURL(url));
       return {
+        projectSession: state.projectSession + 1,
         metaData: createInitialMetaData(),
         prePlanning: initialPrePlanning,
         fieldDefinitions: getFormatPreset('shortFilm', translateDomain),
@@ -143,6 +147,7 @@ export const createHistorySlice: StoryboardCreator<HistorySlice> = (set) => ({
         imageUrls[id] = URL.createObjectURL(blob);
       }
       return {
+        projectSession: state.projectSession + 1,
         metaData: project.metaData,
         prePlanning: project.prePlanning,
         fieldDefinitions: project.fieldDefinitions,

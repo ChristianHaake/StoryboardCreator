@@ -11,7 +11,7 @@ import {
   MAX_CUSTOM_FIELDS,
   MAX_CUSTOM_FIELD_DESCRIPTION_LENGTH,
   MAX_CUSTOM_FIELD_LABEL_LENGTH,
-  isActiveField,
+  presetProductType,
   normalizeSelectOptions,
 } from './customFields';
 import { generateId } from './idGenerator';
@@ -99,33 +99,23 @@ function validateVersion(value: unknown): string {
   return PROJECT_VERSION;
 }
 
-function validateFieldDefinitions(
-  value: unknown,
-  productType: MetaData['productType'],
-  customMedium?: CustomMedium,
-): CustomFieldDefinition[] | undefined {
+function validateFieldDefinitions(value: unknown): CustomFieldDefinition[] | undefined {
   if (!Array.isArray(value)) return undefined;
   const seenKeys = new Set<string>();
-  const seenLabels = new Set<string>();
   const definitions: CustomFieldDefinition[] = [];
-  let activeCount = 0;
+  let userFieldCount = 0;
   for (const item of value) {
     if (!isRecord(item)) continue;
     const key = str(item.key).trim();
-    // Nur aktive Felder zählen gegen das Limit; ausgeblendete Presets sind endlich und eindeutig.
-    const active = isActiveField(key, productType, customMedium);
-    if (active && activeCount >= MAX_CUSTOM_FIELDS) continue;
+    // Formatwechsel können Presets zusätzlich zu 20 Nutzerfeldern reaktivieren.
+    const userField = presetProductType(key) === undefined;
+    if (userField && userFieldCount >= MAX_CUSTOM_FIELDS) continue;
     const label = str(item.label).trim().slice(0, MAX_CUSTOM_FIELD_LABEL_LENGTH);
     const description = str(item.description).trim().slice(0, MAX_CUSTOM_FIELD_DESCRIPTION_LENGTH);
-    const normalizedLabel = label.toLocaleLowerCase('de');
-    // Labels nur unter aktiven Feldern eindeutig: Presets verschiedener Formate teilen Labels.
-    if (!key || !label || seenKeys.has(key) || (active && seenLabels.has(normalizedLabel)))
-      continue;
+    // Stabile Schlüssel erhalten Werte auch bei nachträglichen Labelkonflikten.
+    if (!key || !label || seenKeys.has(key)) continue;
     seenKeys.add(key);
-    if (active) {
-      seenLabels.add(normalizedLabel);
-      activeCount++;
-    }
+    if (userField) userFieldCount++;
     // type 'select' nur mit gültigen Optionen; sonst auf Freitext zurückfallen.
     const options = Array.isArray(item.options)
       ? normalizeSelectOptions(item.options.filter((o): o is string => typeof o === 'string'))
@@ -238,11 +228,7 @@ export function decodeProject(raw: unknown): StoryboardProject {
     };
   });
 
-  const fieldDefinitions = validateFieldDefinitions(
-    raw.fieldDefinitions,
-    productType,
-    customMedium,
-  );
+  const fieldDefinitions = validateFieldDefinitions(raw.fieldDefinitions);
   return {
     version,
     metaData: {

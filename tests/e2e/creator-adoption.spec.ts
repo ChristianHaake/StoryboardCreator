@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../fixtures/test';
 import { expectCreatorFooter } from '../creator/creator-footer-contract';
 import { expectCreatorDialogCancellation } from '../creator/creator-dialog-contract';
 import { creatorCopy } from '../../src/creator/creator-copy';

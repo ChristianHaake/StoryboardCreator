@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../fixtures/test';
 import fs from 'node:fs';
 
 test('PDF retains landscape scale and content after switching between mobile and desktop', async ({ page }, testInfo) => {

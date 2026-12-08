@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../fixtures/test';
 
 test('live preview preserves edits and paper layout across desktop and mobile', async ({
   page,

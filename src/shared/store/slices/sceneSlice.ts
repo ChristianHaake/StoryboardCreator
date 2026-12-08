@@ -109,6 +109,7 @@ export const createSceneSlice: StoryboardCreator<SceneSlice> = (set) => ({
 
   setSceneImage: (id, blob) =>
     set((state) => {
+      if (!state.scenes.some((scene) => scene.id === id)) return state;
       if (state.imageUrls[id]) URL.revokeObjectURL(state.imageUrls[id]);
       return {
         touched: true,

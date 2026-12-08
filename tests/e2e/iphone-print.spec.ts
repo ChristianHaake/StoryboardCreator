@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../fixtures/test';
 
 test('mobile print keeps planning fields together in a paginated flow', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });

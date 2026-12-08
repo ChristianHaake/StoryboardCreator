@@ -27,7 +27,7 @@ Eine rein clientseitige Web-App für Lernende zum Planen von Storyboards für Fi
 
 ## 🚀 Lokales Setup
 
-Voraussetzung: Node.js ≥ 22.12 (gepinnt in `.node-version`).
+Voraussetzungen: Node.js ≥ 24 und npm ≥ 11. Die geprüfte Node-Version 24.23.0 ist in `.node-version` gepinnt.
 
 ```bash
 npm ci --ignore-scripts
@@ -44,6 +44,8 @@ npm run typecheck
 npm run lint     # ESLint
 npm run format   # Prettier
 ```
+
+Aktuelle Toolchain und Sicherheitsprüfungen: [Sicherheitsupdate](docs/dependency-upgrade-2026-12-08.md).
 
 ## Creator-Referenz und Version 2.0
 

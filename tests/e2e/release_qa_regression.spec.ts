@@ -1,5 +1,5 @@
-import { test, expect } from '@playwright/test';
-import type { Page } from '@playwright/test';
+import { test, expect } from '../fixtures/test';
+import type { Page } from '../fixtures/test';
 import fs from 'fs';
 
 async function createBasicProject(page: Page, name = 'Release QA') {

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../fixtures/test';
 
 async function openInfoMenu(page: import('@playwright/test').Page) {
   await page.getByRole('button', { name: 'Rechtliches und Hilfe' }).click();

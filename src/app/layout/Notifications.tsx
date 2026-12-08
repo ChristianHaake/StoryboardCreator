@@ -46,39 +46,39 @@ export default function Notifications() {
       {errorMessage && (
         <CreatorStatus
           urgent
-          className="flex w-full max-w-lg items-center justify-between gap-4 rounded-xl bg-red-700 px-4 py-3 text-sm text-white shadow-xl shadow-red-950/15"
+          className="flex w-full max-w-lg items-center justify-between gap-4 rounded-xl app-status app-status--error px-4 py-3 text-sm shadow-xl shadow-red-950/15"
         >
           <span>{errorMessage}</span>
           <button
             type="button"
             onClick={clearErrorMessage}
             aria-label={t('notifications.dismiss')}
-            className="min-h-11 shrink-0 rounded-lg px-3 font-semibold hover:bg-white/10"
+            className="app-status__action min-h-11 shrink-0 rounded-lg px-3 font-semibold"
           >
             OK
           </button>
         </CreatorStatus>
       )}
       {successMessage && (
-        <CreatorStatus className="flex w-full max-w-lg items-center justify-between gap-4 rounded-xl bg-emerald-600 px-4 py-3 text-sm text-white shadow-xl shadow-emerald-900/20">
+        <CreatorStatus className="flex w-full max-w-lg items-center justify-between gap-4 rounded-xl app-status app-status--success px-4 py-3 text-sm shadow-xl shadow-emerald-900/20">
           <span>{successMessage}</span>
           <button
             type="button"
             onClick={clearSuccessMessage}
             aria-label={t('notifications.dismiss')}
-            className="min-h-11 shrink-0 rounded-lg px-3 font-semibold hover:bg-white/10"
+            className="app-status__action min-h-11 shrink-0 rounded-lg px-3 font-semibold"
           >
             OK
           </button>
         </CreatorStatus>
       )}
       {lastDeleted && (
-        <CreatorStatus className="flex w-full max-w-lg items-center justify-between gap-4 rounded-xl bg-slate-950 px-4 py-3 text-sm text-white shadow-xl shadow-slate-950/20">
+        <CreatorStatus className="flex w-full max-w-lg items-center justify-between gap-4 rounded-xl app-status px-4 py-3 text-sm shadow-xl shadow-slate-950/20">
           <span>{t('notifications.sceneDeleted', { n: lastDeleted.index + 1 })}</span>
           <button
             type="button"
             onClick={undoDelete}
-            className="min-h-11 shrink-0 rounded-lg px-3 font-semibold text-blue-300 hover:bg-white/10"
+            className="app-status__action min-h-11 shrink-0 rounded-lg px-3 font-semibold underline"
           >
             {t('notifications.undo')}
           </button>

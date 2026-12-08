@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../fixtures/test';
 
 test('format change from setup retains project and scenes', async ({ page }) => {
   await page.goto('/');

@@ -70,6 +70,8 @@ export interface UiSlice {
 }
 
 export interface HistorySlice {
+  // Changes when project contents are replaced; never serialized.
+  projectSession: number;
   touched: boolean;
   hasContent: boolean;
   lastDeleted: { scene: Scene; index: number; image: Blob | null } | null;
