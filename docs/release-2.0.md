@@ -1,7 +1,14 @@
 # Storyboard-Creator 2.0 — Integrations- und Release-Abnahme
 
-Stand: 29. November 2026. Diese Akte beschreibt den lokalen Integrationsstand,
-keine Produktionsfreigabe. App-Version: 2.0.0, Projektformat: 1.7.
+Die folgenden Abschnitte dokumentieren den lokalen Integrationsstand vom
+29. November 2026. App-Version: 2.0.0, Projektformat: 1.7.
+
+**Aktueller Stand (8. Dezember 2026):** Version 2.0.0 läuft auf Produktion.
+Main-CI und Produktions-Browsersuite waren grün (331 bestanden, 29 bekannte
+Auslassungen). Der erneute [Datei-, PDF- und Drucktest](export-print-verification-2026-12-08.md)
+bestand 24 gezielte Browserfälle. Physische Geräte, native Safari-/PWA-Abläufe,
+Screenreader und rechtliche Betreiberfreigabe bleiben offen; siehe
+[manuelle Geräteabnahme](manual-device-acceptance-2.0.md).
 
 Aktuelle Bereitstellung und erneute Live-Abnahme vom 8. Dezember 2026:
 [Stage-Bereitstellung](stage-deployment-2026-12-08.md).
