@@ -28,7 +28,7 @@ without switching tools.
    the idea before the first scene.
 3. Create **scenes** and describe the image, action and spoken text. Camera fields appear at **Advanced** level for suitable video formats.
 4. **Review**: the app names missing images, actions and text and filters incomplete scenes. Text is optional for stop motion; audio formats do not need an image.
-5. **Export** as a `.storyboard` file (editable later), PDF or printout;
+5. **Export** as a `.storyboard` file (editable later), PDF;
    **present** for a beamer or screen.
 
 You can change the format later in Set up; scenes and values are retained.
@@ -40,8 +40,7 @@ the reached step.
 
 The **Comments** toggle in the top bar reveals a comment field per scene. You or
 peers can give targeted feedback right on the storyboard. Comments are stored in
-the `.storyboard` file and can be marked as done. Ordinary PDF and print leave
-comments out; **Feedback PDF** and **Print feedback** are available in Comments
+the `.storyboard` file and can be marked as done. Ordinary PDFs leave comments out; **Feedback PDF** is available in Comments
 mode.
 
 ## Privacy
@@ -65,11 +64,9 @@ The footer offers three **appearances** (light, dark, high contrast) and three
 for screen readers. The presentation is controllable with arrow keys, space and
 escape.
 
-## Printing on iPads
+## PDF files on iPads
 
-Depending on the school device or MDM policy, the direct PDF download may be
-restricted. In that case use **Print** and save as PDF from the print dialog.
-Test the path on your devices beforehand.
+PDF files download directly. If device management restricts downloads, ask the administrator about file permissions. Open the downloaded file in a PDF reader.
 
 ## Licence and source code
 

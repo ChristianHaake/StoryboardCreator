@@ -9,7 +9,7 @@
 - [Comments](#section-5)
 - [Additional fields and format templates](#section-6)
 - [Saving and loading](#section-7)
-- [Exporting as PDF and printing](#section-8)
+- [Exporting as PDF](#section-8)
 - [Presenting](#section-9)
 - [Display and language](#section-10)
 - [Frequently asked questions](#section-11)
@@ -37,7 +37,7 @@ The progress bar at the top shows where you are:
    - **Roles:** Who takes on which task (camera, editing, speaker …)?
    - **Resources:** What do you need? Locations, equipment, props.
 4. **Review** — the app lists every scene as Empty, Partially filled or Complete and names missing images, actions and text. Text is optional for stop motion; audio formats do not need an image. **Incomplete scenes only** filters the list. **Edit** jumps straight to a scene.
-5. **Export** — save your project, create a PDF, print or start the presentation.
+5. **Export** — save your project, create a PDF or start the presentation.
 
 The **Back** button of your browser takes you one step back. If you reload the page you stay on the same step.
 
@@ -65,8 +65,7 @@ Ctrl/Cmd + Shift + Z also work as long as you are not typing in a text field
 
 The **Comments** switch at the top shows a comment field on every scene. Teachers
 or classmates can use it to give feedback. Comments are saved in the
-`.storyboard` file and can be marked as done. Ordinary printouts and PDFs do not
-include comments. In Comments mode, use **Feedback PDF** or **Print feedback**
+`.storyboard` file and can be marked as done. Ordinary PDFs do not include comments. In Comments mode, use **Feedback PDF**
 to include them.
 
 ## Additional fields and format templates
@@ -93,14 +92,11 @@ That is not enough if you switch devices or share the device with others!
 
 **Tip:** Save a file at the end of every work session. The file is your backup.
 
-## Exporting as PDF and printing
+## Exporting as PDF
 
-- **Download PDF:** Click “PDF” at the top or in the Export step. The app creates a `.pdf` file directly in the browser and downloads it.
-- **Print:** Click “Print” at the top or in the Export step. This opens your device’s print dialog.
+The app creates the PDF directly on your device. Open **Export → PDF** or choose **Download as PDF** in the Export step. In Comments mode, **Feedback PDF** includes the comments. You stay on the current step.
 
-PDF and print use a separate document view. You stay on the current step.
-
-On iPad, browser downloads can vary depending on school device or MDM settings. If the direct PDF download is blocked, use “Print” and save as PDF from the print dialog.
+The app does not open a print dialog. If school-device or MDM settings block downloads, ask the device administrator about file permissions. Open the downloaded file in a PDF reader.
 
 ## Presenting
 

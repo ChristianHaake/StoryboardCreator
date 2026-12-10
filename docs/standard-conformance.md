@@ -198,3 +198,17 @@ und `/formate/` verwenden nun den gemeinsamen sichtbaren Header und Footer.
 Die frühere Ausnahme für reduzierte Lese-Navigation ist damit aufgehoben.
 Canonical-Ziele, Indexierungsstatus und die bestehende Analytics-Einbindung
 bleiben erhalten; das lokale Leseseiten-Skript speichert nur die Sprachpräferenz.
+
+## Nutzerabnahme und Exportentscheidung vom 10. Dezember 2026
+
+Christian Haake hat im Codex-Chat die realen Smartphone-/MDM-iPad-Pfade,
+VoiceOver, echten 200-/400-%-Zoom und Safari-PWA/Offline mit „funktioniert“
+bestätigt und Sprach- sowie Rechtsfreigaben erteilt. Die bestehende
+PDF-Vergleichsbasis ist als akzeptiert bestätigt. Dies ist eine Nutzerabnahme;
+Geräte-/Browserversionen wurden nicht genannt und der Agent hat diese manuellen
+Prüfungen nicht selbst ausgeführt. Die bisherigen offenen Abnahmevermerke sind
+insoweit historisch.
+
+Die native Druckfunktion wird auf ausdrücklichen Nutzerwunsch entfernt. PDF-
+und Feedback-PDF-Dateien werden weiterhin direkt heruntergeladen, ohne
+Druckdialog. Der separate CI-Laufzeitnachweis in #63 bleibt davon unabhängig.

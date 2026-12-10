@@ -31,14 +31,14 @@ test.describe('Export step', () => {
     await openExportWithScene(page, 'Auftritt der Hauptfigur');
     await expect(page.getByRole('button', { name: 'Exportieren', exact: true })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'PDF', exact: true })).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Drucken', exact: true })).toHaveCount(1);
+    await expect(page.getByRole('button', { name: 'Drucken', exact: true })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Als PDF herunterladen' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Präsentation starten' })).toBeVisible();
     // Undo/Redo und Datei-Menü bleiben erreichbar.
     await expect(page.getByRole('button', { name: 'Rückgängig' }).first()).toBeVisible();
   });
 
-  test('offers separate feedback PDF and print actions only in feedback mode', async ({ page }) => {
+  test('offers feedback PDF only in feedback mode and never native print', async ({ page }) => {
     await openExportWithScene(page, 'Auftritt der Hauptfigur');
     await expect(page.getByRole('button', { name: 'Feedback als PDF' })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Feedback drucken' })).toHaveCount(0);
@@ -48,7 +48,7 @@ test.describe('Export step', () => {
       .getByRole('button', { name: 'Kommentare' })
       .click();
     await expect(page.getByRole('button', { name: 'Feedback als PDF' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Feedback drucken' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Feedback drucken' })).toHaveCount(0);
     await page.getByRole('button', { name: 'Rechtliches und Hilfe' }).click();
     await page
       .getByRole('navigation', { name: 'Rechtliches und Hilfe' })

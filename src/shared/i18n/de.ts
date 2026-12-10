@@ -215,7 +215,6 @@ const de = {
     save: 'Speichern',
     saveSuccess: 'Projekt gespeichert.',
     loadSuccess: 'Projekt erfolgreich geladen.',
-    print: 'Drucken',
     export: 'Exportieren',
     pdf: 'PDF',
     pdfBusy: 'Erstelle …',
@@ -312,8 +311,6 @@ const de = {
     exportPdfDesc: 'Erstellt eine kompakte PDF-Datei, ideal zum Drucken oder digitalen Teilen.',
     exportPdfBusy: 'Erstelle PDF …',
     exportPdfFile: 'Als PDF herunterladen',
-    directPrint: 'Direkt drucken',
-    directPrintDesc: 'Öffnet den Druckdialog des Browsers für die Storyboard-Seiten.',
     startPresentation: 'Präsentation starten',
     presentationDesc: 'Starte den Präsentationsmodus für Beamer oder Bildschirm.',
   },
@@ -336,7 +333,7 @@ const de = {
     splitView: 'Nebeneinander',
     previewReadable: 'Lesen',
     previewLayout: 'Seitenlayout',
-    previewReadableHint: 'Lesbare Vorschau. PDF und Druck behalten das A4-Seitenlayout.',
+    previewReadableHint: 'Lesbare Vorschau. PDF behält das A4-Seitenlayout.',
     previewHint:
       'Verkleinerte Dokumentvorschau. Die Papiergröße bleibt beim PDF-Export unverändert.',
     date: 'Datum',
@@ -531,7 +528,6 @@ const de = {
   feedback: {
     toggle: 'Kommentare',
     exportPdf: 'Feedback als PDF',
-    print: 'Feedback drucken',
     heading: 'Kommentare',
     sceneHeading: 'Kommentare zu Szene {{n}}',
     openCount_one: '{{count}} offen',

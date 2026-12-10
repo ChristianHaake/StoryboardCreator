@@ -8,7 +8,7 @@ import { exportElementToPdf } from '../../shared/utils/pdfExport';
 
 /**
  * Gemeinsame Export-Aktionen für Top-Bar und Export-Schritt: `.storyboard`-Datei,
- * PDF und Druck. Die reine Dokumentansicht wird unabhängig vom Wizard-Schritt
+ * PDF. Die reine Dokumentansicht wird unabhängig vom Wizard-Schritt
  * vorübergehend gemountet; URL, Fokus und Editor-Zustand bleiben erhalten.
  */
 export function useDocumentActions() {
@@ -106,29 +106,11 @@ export function useDocumentActions() {
     }
   }
 
-  async function runPrint(includeComments: boolean) {
-    try {
-      await withDocument(() => {
-        document.body.classList.add('printing-storyboard');
-        try {
-          window.print();
-        } finally {
-          document.body.classList.remove('printing-storyboard');
-        }
-      }, includeComments);
-    } catch (err: unknown) {
-      console.warn('Druck fehlgeschlagen:', err);
-      useStoryboardStore.getState().setErrorMessage(t('topbar.documentMissing'));
-    }
-  }
-
   return {
     saveBusy,
     pdfBusy,
     saveProject,
     exportPdf: () => runPdf(false),
     exportFeedbackPdf: () => runPdf(true),
-    print: () => runPrint(false),
-    printFeedback: () => runPrint(true),
   };
 }

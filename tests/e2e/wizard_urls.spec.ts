@@ -127,7 +127,7 @@ test.describe('Wizard steps in the URL', () => {
     }
   });
 
-  test('print from the export step returns to /export without extra history', async ({ page }) => {
+  test('PDF from the export step preserves /export and history', async ({ page }) => {
     await page.addInitScript(() => {
       window.print = () => {};
     });
@@ -140,8 +140,10 @@ test.describe('Wizard steps in the URL', () => {
     const historyLength = await page.evaluate(() => history.length);
 
     // Mehrfach, weil der Router Navigationen verzögert übernimmt (Rennen mit dem Rückwechsel).
-    for (let i = 0; i < 4; i++) {
-      await page.getByRole('button', { name: 'Drucken', exact: true }).click();
+    for (let i = 0; i < 2; i++) {
+      const download = page.waitForEvent('download');
+      await page.getByRole('button', { name: 'Als PDF herunterladen', exact: true }).click();
+      await download;
       await expect(page.locator('h1', { hasText: 'Dein Storyboard' })).toBeVisible();
       await expect(page).toHaveURL(/\/export$/);
     }

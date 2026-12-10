@@ -9,7 +9,7 @@
 - [Kommentare](#section-5)
 - [Zusatzfelder und Formatvorlagen](#section-6)
 - [Speichern und Laden](#section-7)
-- [Als PDF exportieren und drucken](#section-8)
+- [Als PDF exportieren](#section-8)
 - [Präsentieren](#section-9)
 - [Darstellung und Sprache](#section-10)
 - [Häufige Fragen](#section-11)
@@ -37,7 +37,7 @@ Oben im Fortschrittsbalken siehst du, wo du gerade bist:
    - **Rollen:** Wer übernimmt welche Aufgabe (Kamera, Schnitt, Sprecher:in …)?
    - **Ressourcen:** Was brauchst du? Orte, Geräte, Requisiten.
 4. **Prüfen** — die App zeigt den Stand jeder Szene (Leer, Teilweise ausgefüllt, Vollständig) und nennt fehlende Bilder, Handlungen und Texte. Bei Stop-Motion ist Text optional; Audioformate brauchen kein Bild. **Nur unvollständige Szenen** filtert die Liste. Mit **Bearbeiten** springst du direkt zur Szene.
-5. **Export** — speichere dein Projekt, erzeuge ein PDF, drucke oder starte die Präsentation.
+5. **Export** — speichere dein Projekt, erzeuge ein PDF oder starte die Präsentation.
 
 Mit dem **Zurück**-Button deines Browsers kommst du einen Schritt zurück. Wenn du die Seite neu lädst, bleibst du im selben Schritt.
 
@@ -66,9 +66,7 @@ nicht gerade in einem Textfeld schreibst (dort gilt das normale Rückgängig).
 Mit dem Schalter **Kommentare** oben blendest du bei jeder Szene ein Kommentarfeld
 ein. Darüber können Lehrkräfte oder Mitschüler:innen Rückmeldungen geben. Die
 Kommentare werden in der `.storyboard`-Datei mitgespeichert und können
-abgehakt werden. Das normale PDF und der normale Ausdruck enthalten keine
-Kommentare. Im Kommentar-Modus kannst du **Feedback als PDF** oder
-**Feedback drucken** wählen, um sie mitzunehmen.
+abgehakt werden. Das normale PDF enthält keine Kommentare. Im Kommentar-Modus kannst du **Feedback als PDF** wählen, um sie mitzunehmen.
 
 ## Zusatzfelder und Formatvorlagen
 
@@ -94,14 +92,11 @@ Das reicht aber nicht, wenn du das Gerät wechselst oder es mit anderen geteilt 
 
 **Tipp:** Speichere am Ende jeder Arbeitsphase eine Datei. Die Datei ist dein Backup.
 
-## Als PDF exportieren und drucken
+## Als PDF exportieren
 
-- **PDF herunterladen:** Klicke oben oder im Export-Schritt auf „PDF". Die App erstellt direkt im Browser eine `.pdf`-Datei und lädt sie herunter.
-- **Drucken:** Klicke oben oder im Export-Schritt auf „Drucken". Dann öffnet sich das Druckfenster deines Geräts.
+Die App erstellt die PDF-Datei direkt auf deinem Gerät. Öffne **Exportieren → PDF** oder wähle im Export-Schritt **Als PDF herunterladen**. Mit **Feedback als PDF** nimmst du im Kommentar-Modus auch die Kommentare mit. Der aktuelle Arbeitsschritt bleibt erhalten.
 
-PDF und Druck nutzen eine eigene Dokumentansicht. Du bleibst dabei im aktuellen Schritt.
-
-Auf dem iPad kann der Browser-Download je nach Schulgerät oder MDM-Einstellung anders aussehen. Falls der direkte PDF-Download blockiert ist, nutze „Drucken" und sichere im Druckdialog als PDF.
+Es gibt keinen Druckdialog in der App. Falls Schulgerät oder MDM den Download blockieren, kläre die Dateifreigabe mit der Geräteverwaltung. Eine heruntergeladene PDF-Datei kannst du anschließend in einem PDF-Programm öffnen.
 
 ## Präsentieren
 

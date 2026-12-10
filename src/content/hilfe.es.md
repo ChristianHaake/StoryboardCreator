@@ -9,7 +9,7 @@
 - [Comentarios](#section-5)
 - [Campos adicionales y plantillas de formato](#section-6)
 - [Guardar y cargar](#section-7)
-- [Exportar como PDF e imprimir](#section-8)
+- [Exportar como PDF](#section-8)
 - [Presentar](#section-9)
 - [Visualización e idioma](#section-10)
 - [Preguntas frecuentes](#section-11)
@@ -31,7 +31,7 @@ La barra de progreso muestra dónde estás: **Formato → Configurar → Storybo
    - **Roles:** ¿quién se ocupa de la cámara, el montaje, la narración y otras tareas?
    - **Recursos:** lugares, dispositivos y atrezzo necesarios.
 4. **Revisar:** consulta el estado de cada escena (Vacía, Parcialmente completa, Completa) y lo que falta: imagen, acción o texto. El texto es opcional en stop motion; los formatos de audio no necesitan imagen. **Solo escenas incompletas** filtra la lista. **Editar** te lleva directamente a la escena.
-5. **Exportar:** guarda el proyecto, crea un PDF, imprime o inicia la presentación.
+5. **Exportar:** guarda el proyecto, crea un PDF o inicia la presentación.
 
 El botón Atrás del navegador te lleva al paso anterior. Al recargar la página permaneces en el mismo paso.
 
@@ -51,7 +51,7 @@ Los botones **Deshacer** y **Rehacer** de arriba funcionan para textos, escenas,
 
 ## Comentarios
 
-El interruptor **Comentarios** de arriba muestra un espacio para comentar cada escena. Docentes y compañeros pueden dar su opinión. Los comentarios se guardan en el archivo `.storyboard` y se pueden marcar como resueltos. La impresión y el PDF normales no los incluyen; en el modo Comentarios, **PDF con comentarios** e **Imprimir comentarios** sí los incluyen.
+El interruptor **Comentarios** de arriba muestra un espacio para comentar cada escena. Docentes y compañeros pueden dar su opinión. Los comentarios se guardan en el archivo `.storyboard` y se pueden marcar como resueltos. El PDF normal no los incluye; en el modo Comentarios, **PDF con comentarios** sí los incluye.
 
 ## Campos adicionales y plantillas de formato
 
@@ -71,14 +71,11 @@ El navegador guarda tu trabajo automáticamente **en este dispositivo**. Si camb
 
 **Consejo:** descarga un archivo al acabar cada sesión de trabajo. Es tu copia de seguridad.
 
-## Exportar como PDF e imprimir
+## Exportar como PDF
 
-- **Descargar PDF:** pulsa **PDF** arriba o en el paso Exportar. La app crea el archivo en el navegador y lo descarga.
-- **Imprimir:** pulsa **Imprimir** arriba o en el paso Exportar para abrir el diálogo de impresión del dispositivo.
+La aplicación crea el PDF en tu dispositivo. Abre **Exportar → PDF** o descarga el PDF en el paso Exportar. En el modo Comentarios, **PDF con comentarios** incluye los comentarios. Permaneces en el paso actual.
 
-El PDF y la impresión usan una vista propia del documento. Permaneces en el paso actual.
-
-En algunos iPad escolares, la configuración del dispositivo puede bloquear la descarga directa. En ese caso, usa **Imprimir** y guarda como PDF desde el diálogo de impresión.
+La aplicación no abre un diálogo de impresión. Si el dispositivo escolar o MDM bloquea la descarga, consulta los permisos con la administración del dispositivo. Abre el archivo descargado en un lector de PDF.
 
 ## Presentar
 

@@ -183,3 +183,12 @@ Die Bildschirmvorschau rendert dieselbe schreibgeschützte Dokumentkomponente
 wie PDF/Druck. Die Desktop-Split-Präferenz ist eine Browserpräferenz, kein
 Projektinhalt. Inaktive Ansichten sind nicht per Tastatur erreichbar. Der
 Export erhält eine getrennte Instanz und eindeutige IDs.
+
+## Exportentscheidung vom 10. Dezember 2026
+
+Auf Nutzerwunsch entfällt die native Druckfunktion der App vollständig, auch für
+Feedback. Aktionsleiste und Export-Schritt bieten den direkten PDF-Download;
+Projektdateien und Präsentation bleiben erhalten. `useDocumentActions` ruft
+`window.print()` nicht mehr auf. Die temporäre Dokumentansicht und ihre
+bestehenden Layoutklassen dienen weiterhin dem PDF-Renderer. Historische
+Drucknachweise oben beschreiben frühere Versionen.

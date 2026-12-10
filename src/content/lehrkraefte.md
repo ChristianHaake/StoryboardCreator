@@ -31,7 +31,7 @@ Lerngruppe an, ohne das Werkzeug zu wechseln.
    Idee vor der ersten Szene.
 3. **Szenen** anlegen und Bild, Handlung und Sprechtext beschreiben. Kameraangaben sind bei passenden Videoformaten auf **Profi** verfügbar.
 4. **Prüfen**: Die App nennt fehlende Bilder, Handlungen und Texte und bietet einen Filter für unvollständige Szenen. Stop-Motion-Text ist optional; Audioformate brauchen kein Bild.
-5. **Exportieren** als `.storyboard`-Datei (weiterbearbeitbar), PDF oder Ausdruck;
+5. **Exportieren** als `.storyboard`-Datei (weiterbearbeitbar), PDF;
    **Präsentieren** für Beamer oder Bildschirm.
 
 Das Format lässt sich im Einrichten-Schritt später ändern; Szenen und Werte
@@ -44,9 +44,7 @@ direkte Schritt-URLs und Neuladen erhalten den erreichten Schritt.
 Über den Schalter **Kommentare** in der oberen Leiste blenden Sie pro Szene ein
 Kommentarfeld ein. So geben Sie oder Mitschülerinnen und Mitschüler gezielte
 Rückmeldung direkt am Storyboard. Die Kommentare werden in der
-`.storyboard`-Datei gespeichert und können abgehakt werden. Das normale PDF
-und der normale Ausdruck enthalten keine Kommentare; **Feedback als PDF**
-und **Feedback drucken** stehen im Kommentar-Modus bereit.
+`.storyboard`-Datei gespeichert und können abgehakt werden. Das normale PDF enthält keine Kommentare; **Feedback als PDF** steht im Kommentar-Modus bereit.
 
 ## Datenschutz
 
@@ -70,11 +68,9 @@ drei **Schriftgrößen** bereit. Drag-and-Drop ist per Tastatur bedienbar, die
 Oberfläche ist für Screenreader ausgezeichnet. Die Präsentation lässt sich mit
 Pfeiltasten, Leertaste und Escape steuern.
 
-## Drucken auf iPads
+## PDF-Dateien auf iPads
 
-Je nach Schulgerät oder MDM-Einstellung kann der direkte PDF-Download
-eingeschränkt sein. In diesem Fall nutzen Sie **Drucken** und sichern im
-Druckdialog als PDF. Testen Sie den Weg vorab auf den eingesetzten Geräten.
+Die PDF-Datei wird direkt heruntergeladen. Falls die Geräteverwaltung den Download einschränkt, klären Sie die Dateifreigabe mit der zuständigen Administration. Eine heruntergeladene PDF-Datei kann in einem PDF-Programm geöffnet werden.
 
 ## Lizenz und Quellcode
 

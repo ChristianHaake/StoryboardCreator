@@ -18,13 +18,13 @@ Les champs varient aussi selon le format. Un podcast nécessite d’autres infor
 2. Remplir la **Planification** : logline, objectif, rôles et ressources.
 3. Créer les **scènes** et décrire l’image, l’action et le texte parlé. Les champs de caméra apparaissent en mode **Avancé** pour les formats vidéo concernés.
 4. **Vérifier** : l’application indique les images, actions ou textes manquants et permet de filtrer les scènes incomplètes. Le texte est facultatif pour l’animation image par image ; les formats audio n’exigent pas d’image.
-5. **Exporter** un fichier `.storyboard` modifiable, un PDF ou un document imprimé ; utiliser **Présenter** pour un vidéoprojecteur.
+5. **Exporter** un fichier `.storyboard` modifiable, un PDF ; utiliser **Présenter** pour un vidéoprojecteur.
 
 Le format peut être modifié plus tard à l’étape Configurer ; les scènes et leurs valeurs sont conservées. Les exemples locaux se trouvent sous **Exemples** dans le pied de page. L’application demande confirmation avant de remplacer un projet. Le bouton Précédent du navigateur, les liens directs et le rechargement conservent l’étape atteinte.
 
 ## Commentaires
 
-Le bouton **Commentaires** dans la barre supérieure affiche une zone par scène. Les enseignants et les autres élèves peuvent y laisser un retour précis. Les commentaires sont enregistrés dans le fichier `.storyboard` et peuvent être marqués comme traités. Le PDF et l’impression ordinaires les excluent ; le mode Commentaires propose **PDF avec commentaires** et **Imprimer les commentaires**.
+Le bouton **Commentaires** dans la barre supérieure affiche une zone par scène. Les enseignants et les autres élèves peuvent y laisser un retour précis. Les commentaires sont enregistrés dans le fichier `.storyboard` et peuvent être marqués comme traités. Le PDF ordinaire les exclut ; le mode Commentaires propose **PDF avec commentaires**.
 
 ## Confidentialité
 
@@ -40,9 +40,9 @@ Vous trouverez des détails sous **Confidentialité** dans le pied de page.
 
 Le pied de page propose trois modes d’affichage (Clair, Sombre, Contraste élevé) et trois tailles de texte. Le réordonnancement des scènes est possible au clavier. L’interface comporte des libellés pour les lecteurs d’écran ; la présentation se contrôle avec les flèches, la barre d’espace et Échap.
 
-## Impression sur iPad
+## Fichiers PDF sur iPad
 
-Sur certains appareils scolaires ou gérés par MDM, le téléchargement direct de PDF peut être limité. Utilisez alors **Imprimer** et enregistrez en PDF dans la fenêtre d’impression. Testez cette procédure sur les appareils de votre établissement avant de l’utiliser en classe.
+Le PDF est téléchargé directement. Si la gestion de l’appareil bloque le téléchargement, contacte l’administration pour les autorisations. Ouvre le fichier téléchargé dans un lecteur PDF.
 
 ## Licence et code source
 
