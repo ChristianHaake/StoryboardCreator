@@ -1,4 +1,4 @@
-import { Coffee, ExternalLink } from 'lucide-react';
+import { ArrowLeft, Coffee, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useStoryboardStore } from '../../shared/store/useStoryboardStore';
@@ -12,7 +12,8 @@ export default function SupportPage() {
   return (
     <main id="main" tabIndex={-1} className="family-content support-page">
       <Link className="family-content__back" to={backPath}>
-        {t('markdown.backToEditor')}
+        <ArrowLeft aria-hidden="true" size={18} />
+        {t('markdown.backToEditor').replace(/^←\s*/, '')}
       </Link>
       <article className="support-page__article">
         <div className="support-page__hero">

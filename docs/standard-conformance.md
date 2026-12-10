@@ -5,7 +5,7 @@ https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standa
 
 Standard version: `1.2.0-draft`
 
-Last reviewed: `2026-12-09` (ActionBar-Standardisierung und Shell-Abgleich)
+Last reviewed: `2026-12-10` (Header, Footer, Informationsmenü und Kontakt-/Supportseiten)
 
 Aktueller Stage-Abgleich: [Audit gegen Agent-Memory und offene Issues](stage-redesign-audit.md),
 Agent-Memory-Revision `731fccc3d771fb15258bdd604e40e308d22df03f`.
@@ -54,13 +54,16 @@ and shared cannot import features. The app layer remains the composition root.
 ## App-specific decisions
 
 - **SEO content delivery:** Öffentliche Informationsseiten und vier deutsche
-  Formatleitfäden werden beim Build als statisches HTML ausgeliefert. Diese
-  statischen Leseseiten verwenden eine reduzierte Navigation und denselben
-  warmen/orangefarbenen Markenstil; sie öffnen für Projektarbeit die bestehende
-  Client-App. Die alten App-Inhaltsrouten bleiben für Projektwechsel erhalten,
-  sind wegen der variablen Sprache jedoch `noindex`. Die Abweichung vom
-  vollständigen Creator-Header/-Footer gilt nur für die statischen Leseseiten;
-  dauerhaft, erneute Prüfung beim nächsten Shell-Redesign. EN/ES/FR/NL-Pfade
+  Formatleitfäden werden beim Build als statisches HTML ausgeliefert. Sie nutzen
+  denselben sichtbaren Creator-Header mit Original-Logo, Sprachwahl und geordnetem
+  Informationsmenü sowie den App-Footer. Der Leseseiten-Adapter rendert diese
+  Bausteine beim Build; im Browser wird kein Editor oder Projektstore gestartet.
+  Ein natives Details-Menü bleibt ohne JavaScript bedienbar; ein kleines lokales
+  Skript ergänzt Escape, Fokusrückkehr und Sprachwechsel. Ohne JavaScript bleiben
+  die Sprachlinks im Dokument erhalten. Die Sprachwahl ist auf deutschen
+  Beispielen und Formatleitfäden deaktiviert, da dort keine übersetzten
+  Leseseiten vorhanden sind. Die alten App-Inhaltsrouten bleiben für Projektwechsel
+  erhalten und sind wegen der variablen Sprache `noindex`. EN/ES/FR/NL-Leseseiten
   bleiben bis zur fachlichen Freigabe `noindex` und erhalten kein `hreflang`.
 
 - **Navigation for the 2.0 shell:** Help, examples, about, educator guidance,
@@ -172,3 +175,26 @@ Siehe `release-2.0.md` für aktuelle Nachweise. Historische Tests in diesem
 Dokument ersetzen keine Prüfung des integrierten Release-Kandidaten.
 
 Aktualisierung der technischen Restarbeiten und konkreten manuellen Freigaben: [Technischer Abschluss 29.11.2026](technical-completion-2026-11-29.md).
+
+## Shell-Abgleich vom 10. Dezember 2026
+
+Die App-Adapter halten Logo sowie Sprachwahl und Informationsmenü auch mobil
+in einer kompakten Zeile. Der lokale Verarbeitungshinweis entfällt unter
+900 CSS-Pixeln; Speichermeldungen bleiben unabhängig davon erhalten. Das Menü
+ordnet Hilfe, Beispiele, Über, Lehrkräfte, Kontakt und Unterstützen vor der
+abgetrennten Rechtsgruppe an; Werkzeuge und Anzeige folgen zuletzt.
+
+Der Footer gruppiert Unterstützen und Weitere Apps in derselben Navigation,
+gefolgt vom Repository-Icon. Kontakt und Unterstützung verwenden die
+Leseseiten-Geometrie der SocialMediaCreator-Referenz, mit Rücklink außerhalb
+des Inhaltsartikels. Die Support-Hierarchie, Abstände und Kaffee-Aktion sowie
+die Kontakt-Profillinks folgen derselben Referenz; vorhandene Übersetzungen,
+Feedbackziele und lokale Projektdaten bleiben erhalten. Direkte Aufrufe von
+`/kontakt` und `/unterstuetzung` laden dieselben App-Komponenten wie interne
+Navigation. Die bytegetreuen Dateien unter `src/creator/` sind unverändert.
+
+Auch die statischen Leseseiten unter `/de/`, `/en/`, `/es/`, `/fr/`, `/nl/`
+und `/formate/` verwenden nun den gemeinsamen sichtbaren Header und Footer.
+Die frühere Ausnahme für reduzierte Lese-Navigation ist damit aufgehoben.
+Canonical-Ziele, Indexierungsstatus und die bestehende Analytics-Einbindung
+bleiben erhalten; das lokale Leseseiten-Skript speichert nur die Sprachpräferenz.

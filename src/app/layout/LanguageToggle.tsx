@@ -9,7 +9,13 @@ const languageOptions: Record<Language, { flag: string; name: string }> = {
   nl: { flag: '🇳🇱', name: 'Nederlands' },
 };
 
-export default function LanguageToggle({ className = '' }: { className?: string }) {
+export default function LanguageToggle({
+  className = '',
+  disabled = false,
+}: {
+  className?: string;
+  disabled?: boolean;
+}) {
   const { t, i18n } = useTranslation();
   const language = (i18n.resolvedLanguage ?? 'de').split('-')[0] as Language;
 
@@ -18,6 +24,7 @@ export default function LanguageToggle({ className = '' }: { className?: string 
     <label className={`language-menu ${className}`.trim()}>
       <span>{t('language.label')}</span>
       <select
+        disabled={disabled}
         aria-label={t('language.label')}
         value={SUPPORTED_LANGUAGES.includes(language) ? language : 'de'}
         onChange={(event) => void i18n.changeLanguage(event.currentTarget.value)}

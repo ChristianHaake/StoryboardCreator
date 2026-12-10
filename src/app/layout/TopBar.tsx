@@ -17,7 +17,7 @@ export default function TopBar({ contentOnly = false }: { contentOnly?: boolean 
 
   return (
     <CreatorHeader
-      className={`storyboard-header relative z-10 border-b border-slate-200 bg-white/95 px-4 py-2.5 shadow-sm sm:sticky sm:top-0 print:hidden ${!contentOnly && (activeStep === 'start' || activeStep === 'setup') ? 'compact-actions' : ''}`}
+      className={`storyboard-header relative z-10 border-b border-slate-200 bg-white sm:sticky sm:top-0 print:hidden ${contentOnly ? 'storyboard-header--content' : ''}`}
       identity={
         <div className="storyboard-header__identity">
           <Link
@@ -27,15 +27,12 @@ export default function TopBar({ contentOnly = false }: { contentOnly?: boolean 
           >
             <BrandLogo />
           </Link>
-          <StatusPill
-            label={t('brand.localPill')}
-            className="storyboard-header__local max-md:hidden"
-          />
           <SaveIndicator onSave={() => void saveProject()} />
         </div>
       }
       controls={
         <>
+          <StatusPill label={t('brand.localPill')} className="storyboard-header__local" />
           <LanguageToggle />
           <InfoMenu />
         </>

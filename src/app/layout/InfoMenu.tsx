@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { CircleHelp, Coffee, Menu, MessageSquare } from 'lucide-react';
+import { CircleHelp, Coffee, Menu, MessageSquare, X } from 'lucide-react';
 import { useStoryboardStore } from '../../shared/store/useStoryboardStore';
 import DisplaySettings from './DisplaySettings';
 import ShortcutDialog from './ShortcutDialog';
@@ -43,6 +43,8 @@ export default function InfoMenu() {
     ['/lehrkraefte', t('brand.forEducators')],
     ['/kontakt', t('footer.contact')],
     ['/unterstuetzung', t('footer.support')],
+  ] as const;
+  const legalLinks = [
     ['/agb', t('footer.terms')],
     ['/datenschutz', t('footer.privacy')],
     ['/impressum', t('footer.imprint')],
@@ -66,7 +68,7 @@ export default function InfoMenu() {
           className="info-menu__trigger"
           onClick={() => setOpen((current) => !current)}
         >
-          <Menu aria-hidden="true" size={20} />
+          {open ? <X aria-hidden="true" size={22} /> : <Menu aria-hidden="true" size={22} />}
         </button>
         {open && (
           <nav id={panelId} className="info-menu__panel" aria-label={t('footer.infoNav')}>
@@ -76,6 +78,13 @@ export default function InfoMenu() {
                 {label}
               </Link>
             ))}
+            <div className="info-menu__legal">
+              {legalLinks.map(([path, label]) => (
+                <Link key={path} to={path} onClick={() => setOpen(false)}>
+                  {label}
+                </Link>
+              ))}
+            </div>
             <div className="info-menu__settings">
               <button
                 type="button"

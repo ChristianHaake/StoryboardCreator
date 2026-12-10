@@ -1,8 +1,12 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import ReactMarkdown from 'react-markdown';
+import { createServer } from 'vite';
+import { createInstance } from 'i18next';
+import { I18nextProvider } from 'react-i18next';
+import { MemoryRouter } from 'react-router-dom';
 
 const root = resolve(import.meta.dirname, '..');
 const dist = resolve(root, 'dist');
@@ -169,19 +173,10 @@ function appHtml(base, { title, description, canonical, body, noindex = false })
   return html;
 }
 
-function staticHtml({ title, description, path, body, locale = 'de', noindex = false }) {
+function staticHtml({ title, description, path, body, locale = 'de', noindex = false }, shell) {
   const url = `${origin}${path}`;
   const labels = navigation[locale];
   const contentSlug = contentPages.find((slug) => path.endsWith(`/${slug}`));
-  const alternate = contentPages.some((slug) => path.endsWith(`/${slug}`)) ? `/${locale}/` : '/de/';
-  const nav = [
-    ['/', labels[0]],
-    [`${alternate}hilfe`, labels[1]],
-    [`${alternate}lehrkraefte`, labels[2]],
-    ['/de/beispiele', labels[3]],
-  ]
-    .map(([href, label]) => `<a href="${href}">${label}</a>`)
-    .join('');
   const languageNav = contentSlug
     ? `<nav class="seo-languages" aria-label="Language / Sprache">${[
         ['de', 'Deutsch'],
@@ -210,14 +205,16 @@ function staticHtml({ title, description, path, body, locale = 'de', noindex = f
     <meta property="og:image" content="${origin}/og-preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.ico" />
+    ${shell.stylesheets}
     <link rel="stylesheet" href="/seo.css" />
+    <script src="/reading-shell.js" defer></script>
     <title>${escapeHtml(title)}</title>
   </head>
-  <body class="seo-page">
+  <body class="family-app seo-reading">
     <a class="seo-skip" href="#main" tabindex="0">${labels[4]}</a>
-    <header><nav aria-label="Hauptnavigation">${nav}</nav>${languageNav}</header>
-    <main id="main" tabindex="-1">${body}<p><a class="seo-cta" href="/">${labels[0]}</a></p></main>
-    <footer><div><a href="/de/ueber">${labels[5]}</a><a href="/datenschutz">${labels[6]}</a><a href="/impressum">${labels[7]}</a></div></footer>
+    ${shell.header(locale, contentSlug)}
+    <main id="main" tabindex="-1" class="reading-content"><a class="reading-back" href="/">${labels[0]}</a><noscript>${languageNav}</noscript><article class="contact-page__article reading-article">${body}<p><a class="seo-cta" href="/">${labels[0]}</a></p></article></main>
+    ${shell.footer(locale)}
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f0fc4764ce34406cbbb88fdf9dc97a57"}'></script>
   </body>
 </html>`;
@@ -225,105 +222,176 @@ function staticHtml({ title, description, path, body, locale = 'de', noindex = f
 
 export async function generateSeo() {
   const base = await readFile(join(dist, 'index.html'), 'utf8');
-  const markdown = async (path) => readFile(join(root, 'src/content', path), 'utf8');
-  const start = renderMarkdown(await markdown('seo/start.md'));
-  await writeAsset(
-    'index.html',
-    appHtml(base, {
-      title: titles.start,
-      description: descriptions.start,
-      canonical: '/',
-      body: start,
-    }),
-  );
-
-  for (const slug of [...contentPages, 'beispiele']) {
-    const source =
-      slug === 'beispiele' ? await markdown('seo/beispiele.md') : await markdown(`${slug}.md`);
-    const body = renderMarkdown(source);
-    await writeAsset(
-      `${slug}.html`,
-      appHtml(base, {
-        title: titles[slug],
-        description: descriptions[slug],
-        body,
-        noindex: true,
+  const server = await createServer({
+    logLevel: 'silent',
+    server: { middlewareMode: true },
+    appType: 'custom',
+  });
+  try {
+    const { default: ReadingHeader } = await server.ssrLoadModule(
+      '/src/app/layout/ReadingHeader.tsx',
+    );
+    const { default: Footer } = await server.ssrLoadModule('/src/app/layout/Footer.tsx');
+    const assets = await readdir(join(dist, 'assets'));
+    const logos = Object.fromEntries(
+      ['default', 'inverted'].map((variant) => {
+        const asset = assets.find(
+          (name) => name.startsWith(`logo-square-${variant}-`) && name.endsWith('.png'),
+        );
+        if (!asset) throw new Error(`Missing built ${variant} logo`);
+        return [variant, `/assets/${asset}`];
       }),
     );
-    await writeAsset(
-      `de/${slug}.html`,
-      staticHtml({
-        title: titles[slug],
-        description: descriptions[slug],
-        path: `/de/${slug}`,
-        body,
-      }),
-    );
-  }
-  for (const locale of locales.filter((value) => value !== 'de')) {
-    for (const slug of contentPages) {
-      const source = await markdown(`${slug}.${locale}.md`);
-      await writeAsset(
-        `${locale}/${slug}.html`,
-        staticHtml({
-          title: `${markdownTitle(source)} – Storyboard-Creator`,
-          description: markdownSummary(source),
-          path: `/${locale}/${slug}`,
-          body: renderMarkdown(source, locale),
+    const instances = {};
+    for (const locale of locales) {
+      const { default: resource } = await server.ssrLoadModule(`/src/shared/i18n/${locale}.ts`);
+      const i18n = createInstance();
+      await i18n.init({
+        lng: locale,
+        resources: { [locale]: { translation: resource } },
+        interpolation: { escapeValue: false },
+      });
+      instances[locale] = i18n;
+    }
+    function renderShell(element, locale) {
+      return renderToStaticMarkup(
+        createElement(
+          I18nextProvider,
+          { i18n: instances[locale] },
+          createElement(MemoryRouter, null, element),
+        ),
+      ).replace(
+        /\/src\/assets\/logo-square-(default|inverted)\.png/g,
+        (_, variant) => logos[variant],
+      );
+    }
+    const shell = {
+      stylesheets: [...base.matchAll(/<link[^>]+rel="stylesheet"[^>]*>/g)]
+        .map((match) => match[0])
+        .join('\n    '),
+      header: (locale, contentSlug) =>
+        renderShell(
+          createElement(ReadingHeader, {
+            locale,
+            languagePaths: contentSlug
+              ? Object.fromEntries(locales.map((code) => [code, `/${code}/${contentSlug}`]))
+              : {},
+          }),
           locale,
-          noindex: true, // Translation review is still open; do not emit hreflang yet.
+        ),
+      footer: (locale) => renderShell(createElement(Footer), locale),
+    };
+    const markdown = async (path) => readFile(join(root, 'src/content', path), 'utf8');
+    const start = renderMarkdown(await markdown('seo/start.md'));
+    await writeAsset(
+      'index.html',
+      appHtml(base, {
+        title: titles.start,
+        description: descriptions.start,
+        canonical: '/',
+        body: start,
+      }),
+    );
+
+    for (const slug of [...contentPages, 'beispiele']) {
+      const source =
+        slug === 'beispiele' ? await markdown('seo/beispiele.md') : await markdown(`${slug}.md`);
+      const body = renderMarkdown(source);
+      await writeAsset(
+        `${slug}.html`,
+        appHtml(base, {
+          title: titles[slug],
+          description: descriptions[slug],
+          body,
+          noindex: true,
+        }),
+      );
+      await writeAsset(
+        `de/${slug}.html`,
+        staticHtml(
+          {
+            title: titles[slug],
+            description: descriptions[slug],
+            path: `/de/${slug}`,
+            body,
+          },
+          shell,
+        ),
+      );
+    }
+    for (const locale of locales.filter((value) => value !== 'de')) {
+      for (const slug of contentPages) {
+        const source = await markdown(`${slug}.${locale}.md`);
+        await writeAsset(
+          `${locale}/${slug}.html`,
+          staticHtml(
+            {
+              title: `${markdownTitle(source)} – Storyboard-Creator`,
+              description: markdownSummary(source),
+              path: `/${locale}/${slug}`,
+              body: renderMarkdown(source, locale),
+              locale,
+              noindex: true, // Translation review is still open; do not emit hreflang yet.
+            },
+            shell,
+          ),
+        );
+      }
+    }
+    for (const slug of guidePages) {
+      await writeAsset(
+        `formate/${slug}.html`,
+        staticHtml(
+          {
+            title: titles[slug],
+            description: descriptions[slug],
+            path: `/formate/${slug}`,
+            body: renderMarkdown(await markdown(`seo/${slug}.md`)),
+          },
+          shell,
+        ),
+      );
+    }
+    for (const route of [
+      'setup',
+      'editor',
+      'review',
+      'export',
+      'play',
+      'kontakt',
+      'unterstuetzung',
+      'unterstuetzen',
+      'agb',
+      'datenschutz',
+      'impressum',
+    ]) {
+      const legalSource = ['agb', 'datenschutz', 'impressum'].includes(route)
+        ? await markdown(`${route}.md`)
+        : null;
+      await writeAsset(
+        `${route}.html`,
+        appHtml(base, {
+          title: `${route === 'editor' ? 'Storyboard bearbeiten' : route === 'play' ? 'Storyboard präsentieren' : route[0].toUpperCase() + route.slice(1)} – Storyboard-Creator`,
+          description: descriptions.start,
+          body: legalSource
+            ? renderMarkdown(legalSource)
+            : '<h1>Storyboard-Creator</h1><p>Diese Ansicht benötigt JavaScript. Öffne den Creator im Browser.</p>',
+          noindex: true,
         }),
       );
     }
-  }
-  for (const slug of guidePages) {
+    const indexed = [
+      '/',
+      ...['hilfe', 'lehrkraefte', 'ueber', 'beispiele'].map((slug) => `/de/${slug}`),
+      ...guidePages.map((slug) => `/formate/${slug}`),
+    ];
     await writeAsset(
-      `formate/${slug}.html`,
-      staticHtml({
-        title: titles[slug],
-        description: descriptions[slug],
-        path: `/formate/${slug}`,
-        body: renderMarkdown(await markdown(`seo/${slug}.md`)),
-      }),
+      'sitemap.xml',
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexed.map((path) => `  <url><loc>${origin}${path}</loc></url>`).join('\n')}\n</urlset>\n`,
     );
+  } finally {
+    await server.close();
   }
-  for (const route of [
-    'setup',
-    'editor',
-    'review',
-    'export',
-    'play',
-    'kontakt',
-    'unterstuetzung',
-    'unterstuetzen',
-    'agb',
-    'datenschutz',
-    'impressum',
-  ]) {
-    const legalSource = ['agb', 'datenschutz', 'impressum'].includes(route)
-      ? await markdown(`${route}.md`)
-      : null;
-    await writeAsset(
-      `${route}.html`,
-      appHtml(base, {
-        title: `${route === 'editor' ? 'Storyboard bearbeiten' : route === 'play' ? 'Storyboard präsentieren' : route[0].toUpperCase() + route.slice(1)} – Storyboard-Creator`,
-        description: descriptions.start,
-        body: legalSource
-          ? renderMarkdown(legalSource)
-          : '<h1>Storyboard-Creator</h1><p>Diese Ansicht benötigt JavaScript. Öffne den Creator im Browser.</p>',
-        noindex: true,
-      }),
-    );
-  }
-  const indexed = [
-    '/',
-    ...['hilfe', 'lehrkraefte', 'ueber', 'beispiele'].map((slug) => `/de/${slug}`),
-    ...guidePages.map((slug) => `/formate/${slug}`),
-  ];
-  await writeAsset(
-    'sitemap.xml',
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexed.map((path) => `  <url><loc>${origin}${path}</loc></url>`).join('\n')}\n</urlset>\n`,
-  );
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename)) {
