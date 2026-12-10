@@ -11,7 +11,57 @@ const PDF_VIEWPORT_WIDTH = 1122; // A4 landscape at 96 CSS pixels per inch
 // bleiben, damit sichere Seitenkanten und die tatsächliche Rastergröße nicht
 // durch eine zweite, versteckte Skalierung auseinanderlaufen.
 const MAX_CANVAS_HEIGHT_PX = 16000;
+// WebKit bleibt gelegentlich in einem Schritt des Exports stehen: die geklonten
+// Stylesheets laden nicht, `fonts.ready` oder `img.decode()` werden nicht
+// erfüllt. Ohne Obergrenze bleibt der Export dann unbegrenzt offen: keine
+// Datei, keine Fehlermeldung, der Export-Knopf bleibt gesperrt. Jede Phase
+// bekommt deshalb eine eigene Grenze und einen eigenen Fehlercode.
+const PHASE_TIMEOUT_MS = {
+  styles: 15_000,
+  fonts: 10_000,
+  image: 10_000,
+  render: 120_000,
+} as const;
+// Fehler, die im WebKit sporadisch auftreten und im zweiten Anlauf verschwinden.
+const TRANSIENT_EXPORT_CODES = new Set([
+  'pdf-stylesheet-load',
+  'pdf-stylesheet-timeout',
+  'pdf-fonts-timeout',
+  'pdf-image-timeout',
+  'pdf-image-decode',
+  'pdf-render-timeout',
+]);
 let activeExport: Promise<void> | null = null;
+
+/** Fehler, die einen erneuten Exportversuch rechtfertigen. */
+export function isTransientExportError(error: unknown): boolean {
+  return error instanceof Error && TRANSIENT_EXPORT_CODES.has(error.message);
+}
+
+/** Wartet auf `promise` und bricht nach `ms` mit einem benannten Fehlercode ab. */
+async function withPhaseTimeout<T>(promise: Promise<T>, ms: number, code: string): Promise<T> {
+  let timer: number | undefined;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise<never>((_, reject) => {
+        timer = window.setTimeout(() => reject(new Error(code)), ms);
+      }),
+    ]);
+  } finally {
+    if (timer !== undefined) window.clearTimeout(timer);
+  }
+}
+
+/** Dekodiert ein Bild mit Obergrenze; Fehler erhalten einen eigenen Code. */
+async function decodeImage(image: HTMLImageElement): Promise<void> {
+  try {
+    await withPhaseTimeout(image.decode(), PHASE_TIMEOUT_MS.image, 'pdf-image-timeout');
+  } catch (error) {
+    if (error instanceof Error && TRANSIENT_EXPORT_CODES.has(error.message)) throw error;
+    throw new Error('pdf-image-decode', { cause: error });
+  }
+}
 
 export function calculatePdfPixelRatio(rawHeight: number): number {
   return Math.min(RENDER_SCALE, MAX_CANVAS_HEIGHT_PX / Math.max(1, rawHeight));
@@ -60,11 +110,30 @@ export function exportElementToPdf(
 ): Promise<void> {
   if (activeExport) return activeExport;
 
-  const task = performExport(element, filename, safeBreakSelector);
+  const task = exportWithRetry(element, filename, safeBreakSelector);
   activeExport = task;
   return task.finally(() => {
     if (activeExport === task) activeExport = null;
   });
+}
+
+/**
+ * Ein sporadischer Fehler im Export (WebKit hängt gelegentlich beim Laden der
+ * Stylesheets oder beim Dekodieren der Bilder) darf den Export nicht
+ * abbrechen. Der zweite Versuch arbeitet mit einem frischen iframe.
+ */
+async function exportWithRetry(
+  element: HTMLElement,
+  filename: string,
+  safeBreakSelector?: string,
+): Promise<void> {
+  try {
+    await performExport(element, filename, safeBreakSelector);
+  } catch (error) {
+    if (!isTransientExportError(error)) throw error;
+    console.warn('PDF-Export wird einmal wiederholt:', error);
+    await performExport(element, filename, safeBreakSelector);
+  }
 }
 
 async function performExport(
@@ -139,11 +208,11 @@ async function performExport(
     });
     wrapper.appendChild(clone);
     frameDocument.body.appendChild(wrapper);
-    await Promise.all(loaded);
-    await frameDocument.fonts.ready;
+    await withPhaseTimeout(Promise.all(loaded), PHASE_TIMEOUT_MS.styles, 'pdf-stylesheet-timeout');
+    await withPhaseTimeout(frameDocument.fonts.ready, PHASE_TIMEOUT_MS.fonts, 'pdf-fonts-timeout');
     await Promise.all(
       Array.from(clone.querySelectorAll('img')).map(async (img) => {
-        await img.decode();
+        await decodeImage(img);
         if (!img.src.startsWith('blob:')) return;
         const canvas = frameDocument.createElement('canvas');
         canvas.width = img.naturalWidth;
@@ -153,10 +222,14 @@ async function performExport(
         context.drawImage(img, 0, 0);
         img.src = canvas.toDataURL('image/png');
         canvas.width = canvas.height = 1;
-        await img.decode();
+        await decodeImage(img);
       }),
     );
-    await renderPdf(clone, filename, safeBreakSelector);
+    await withPhaseTimeout(
+      renderPdf(clone, filename, safeBreakSelector),
+      PHASE_TIMEOUT_MS.render,
+      'pdf-render-timeout',
+    );
   } finally {
     iframe.remove();
   }

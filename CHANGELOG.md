@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- PDF-Export gegen hängende WebKit-Schritte abgesichert: Stylesheet-Laden,
+  Schriften, Bild-Dekodierung und Rasterisierung laufen mit festen Obergrenzen
+  und eigenem Fehlercode. Ein vorübergehender Fehler startet den Export einmal
+  automatisch neu, statt den Export-Knopf unbegrenzt gesperrt zu lassen.
+- Der Browser-Test zum PDF-Erscheinungsbild meldet einen fehlgeschlagenen
+  Export sofort mit der Fehlermeldung der App, statt das Testzeitlimit
+  auszureizen und den eigentlichen Grund zu verschlucken.
+
 ## Version 2.0.0 (8. Dezember 2026)
 
 - Gemeinsamer Creator-Quellcode aus Agent-Memory mit Commit-/Prüfsummen-Lock;

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 test('PDF title remains readable on white paper in every editor appearance', async ({ page }) => {
   // Three rasterized PDFs can exceed a minute on shared WebKit CI runners.
   // This checks output pixels, not export speed; that has a separate test.
-  test.setTimeout(120_000);
+  test.setTimeout(180_000);
   await page.goto('/beispiele');
   await page.getByRole('button', { name: 'Beispiel laden: Kurzfilm', exact: true }).click();
   for (const theme of ['light', 'dark', 'contrast']) {
@@ -12,9 +12,22 @@ test('PDF title remains readable on white paper in every editor appearance', asy
       (value) => document.documentElement.setAttribute('data-theme', value),
       theme,
     );
-    const downloadPromise = page.waitForEvent('download');
+    const downloadPromise = page.waitForEvent('download', { timeout: 45_000 });
     await page.getByRole('button', { name: 'PDF', exact: true }).click();
-    const download = await downloadPromise;
+    // Ein fehlgeschlagener Export meldet sich als Fehler-Toast. Ohne diese
+    // Alternative wartet der Test den vollen Timeout, obwohl der Export
+    // längst abgebrochen ist und keine Datei mehr liefern wird.
+    const errorToast = page.locator('.app-status--error span').first();
+    const outcome = await Promise.race([
+      downloadPromise.then((download) => ({ download })),
+      errorToast
+        .waitFor({ state: 'visible', timeout: 45_000 })
+        .then(async () => ({ error: await errorToast.innerText() })),
+    ]);
+    if ('error' in outcome) {
+      throw new Error(`PDF-Export fehlgeschlagen: ${outcome.error}`);
+    }
+    const download = outcome.download;
     const bytes = fs.readFileSync((await download.path())!);
     const text = bytes.toString('latin1');
     const match = /\/Subtype \/Image[\s\S]*?\/Length (\d+)[^>]*>>\s*stream\r?\n/.exec(text)!;

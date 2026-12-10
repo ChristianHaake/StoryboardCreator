@@ -44,11 +44,17 @@ export function useDocumentActions() {
         store.setErrorMessage(t('topbar.documentMissing'));
         return;
       }
+      // Bilder können auf langsamen Geräten spät dekodieren. Der Export
+      // prüft die Bilder selbst mit einer Obergrenze; ein hier verpasster
+      // Decode darf den Export nicht abbrechen, sonst endet der Export ohne
+      // Datei und ohne klare Fehlermeldung.
       await Promise.race([
-        Promise.all(Array.from(element.querySelectorAll('img')).map((image) => image.decode())),
-        new Promise<never>((_, reject) =>
-          window.setTimeout(() => reject(new Error('document-images-timeout')), 5000),
-        ),
+        Promise.all(
+          Array.from(element.querySelectorAll('img')).map((image) => image.decode()),
+        ).catch((error: unknown) => {
+          console.warn('Dokumentbilder nicht vollständig dekodiert:', error);
+        }),
+        new Promise<void>((resolve) => window.setTimeout(resolve, 5000)),
       ]);
       await run(element);
     } finally {
