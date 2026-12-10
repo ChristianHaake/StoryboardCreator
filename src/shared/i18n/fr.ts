@@ -595,26 +595,30 @@ const fr: Translations = {
   },
   support: {
     title: 'Soutenir',
-    voluntary:
-      'Les contributions sont facultatives. Toutes les fonctions restent accessibles sans paiement.',
-    purposeTitle: 'À quoi sert le soutien',
-    purpose:
-      'Le soutien contribue au développement, aux tests et à la maintenance de Storyboard-Creator.',
-    otherTitle: 'Aider sans dépenser d’argent',
-    other:
-      'Utilisez les formulaires pour signaler des erreurs reproductibles ou proposer des fonctionnalités, testez le parcours sur votre appareil ou recommandez cet outil.',
+    heading: 'Si l’application vous aide, offrez-moi un café',
+    description:
+      'Storyboard-Creator reste gratuit, avec ou sans contribution. J’entretiens l’application, corrige les bugs et la teste sur différents appareils. Un café soutient librement ce travail.',
+    otherTitle: 'Aider sans payer',
+    other: 'Un signalement de bug ou une idée m’aide aussi à améliorer Storyboard-Creator.',
     reportError: 'Signaler une erreur',
     suggestFeature: 'Proposer une fonctionnalité',
+    contact: 'Pour toute autre question :',
     privacy:
-      'Le service de dons est contacté uniquement lorsque vous ouvrez le lien externe. Sa politique de confidentialité s’applique alors. Cette page ne charge aucun widget de don ni pixel de suivi.',
+      'Ce lien ouvre Buy Me a Coffee dans un nouvel onglet. Le fournisseur n’est contacté qu’à ce moment-là ; cette page ne charge aucun widget de don.',
   },
   contact: {
     title: 'Contact',
+    intro:
+      'Storyboard-Creator est un projet gratuit de haak3. Vous pouvez nous joindre ici pour toute question, signalement d’erreur ou idée d’évolution.',
+    emailHeading: 'Demandes générales',
     description:
       'Pour les questions générales et les demandes relatives à la confidentialité, contactez-nous par e-mail.',
-    socialHeading: 'Profils de Christian Haake',
     privacy:
-      'L’application n’envoie aucun contenu de projet. Ton logiciel de messagerie ne s’ouvre que si tu choisis d’envoyer un message.',
+      'Merci de ne pas envoyer de contenu privé de projet. Storyboard-Creator traite tout localement dans votre navigateur.',
+    feedbackHeading: 'Retours',
+    feedbackDescription:
+      'Utilisez les formulaires pour signaler une erreur avec votre navigateur et les étapes de reproduction, ou pour proposer une idée d’évolution.',
+    socialHeading: 'Profils de Christian Haake',
   },
   notFound: {
     title: 'Page introuvable',

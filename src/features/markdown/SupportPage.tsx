@@ -3,54 +3,45 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useStoryboardStore } from '../../shared/store/useStoryboardStore';
 import { PATH_BY_STEP } from '../wizard/wizardPaths';
+import { FeedbackLinks } from './FeedbackLinks';
 
 export default function SupportPage() {
   const { t } = useTranslation();
   const backPath = useStoryboardStore((state) => PATH_BY_STEP[state.activeStep]);
+
   return (
-    <main id="main" tabIndex={-1} className="family-content">
+    <main id="main" tabIndex={-1} className="family-content support-page">
       <Link className="family-content__back" to={backPath}>
         {t('markdown.backToEditor')}
       </Link>
-      <h1>{t('support.title')}</h1>
-      <p>{t('support.voluntary')}</p>
-      <h2>{t('support.purposeTitle')}</h2>
-      <p>{t('support.purpose')}</p>
-      <a
-        className="family-coffee"
-        href="https://www.buymeacoffee.com/Haake"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <Coffee size={18} strokeWidth={1.5} aria-hidden="true" />
-        {t('footer.coffee')}
-        <ExternalLink size={16} aria-hidden="true" />
-      </a>
-      <p className="family-content__note">{t('support.privacy')}</p>
-      <h2>{t('support.otherTitle')}</h2>
-      <p>{t('support.other')}</p>
-      <ul className="flex flex-wrap gap-3">
-        {[
-          ['support.reportError', '69a50efc-0474-445e-8f01-66eb6b747cc1'],
-          ['support.suggestFeature', '50d4fc51-bff4-4e21-b46e-8fd987b90d24'],
-        ].map(([label, formId]) => (
-          <li key={formId}>
-            <a
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 font-semibold text-blue-700 underline"
-              href={`https://haak3.atlassian.net/jira/software/form/${formId}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t(label as 'support.reportError' | 'support.suggestFeature')}
-              <ExternalLink size={16} aria-hidden="true" />
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p>
-        {t('contact.description')}{' '}
-        <a href="mailto:apps@haak3.de?subject=Storyboard-Creator">apps@haak3.de</a>
-      </p>
+      <article className="support-page__article">
+        <div className="support-page__hero">
+          <Coffee className="support-page__icon" size={28} aria-hidden="true" />
+          <h1>{t('support.title')}</h1>
+          <h2>{t('support.heading')}</h2>
+          <a
+            className="support-page__action"
+            href="https://www.buymeacoffee.com/Haake"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Coffee size={20} strokeWidth={1.75} aria-hidden="true" />
+            {t('footer.coffee')}
+            <ExternalLink size={16} aria-hidden="true" />
+          </a>
+          <p className="support-page__external">{t('support.privacy')}</p>
+          <p>{t('support.description')}</p>
+        </div>
+        <section className="support-page__other" aria-labelledby="support-other-title">
+          <h2 id="support-other-title">{t('support.otherTitle')}</h2>
+          <p>{t('support.other')}</p>
+          <FeedbackLinks />
+          <p className="support-page__contact">
+            {t('support.contact')}{' '}
+            <a href="mailto:apps@haak3.de?subject=Storyboard-Creator">apps@haak3.de</a>
+          </p>
+        </section>
+      </article>
     </main>
   );
 }

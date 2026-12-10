@@ -591,24 +591,29 @@ const nl: Translations = {
   },
   support: {
     title: 'Ondersteunen',
-    voluntary: 'Bijdragen zijn vrijwillig. Je kunt alle functies zonder betaling gebruiken.',
-    purposeTitle: 'Wat ondersteuning mogelijk maakt',
-    purpose:
-      'Ondersteuning helpt bij de ontwikkeling, het testen en het onderhoud van Storyboard-Creator.',
-    otherTitle: 'Helpen zonder geld uit te geven',
-    other:
-      'Gebruik de formulieren om reproduceerbare fouten te melden of functies voor te stellen, test de werkwijze op je apparaat of beveel het hulpmiddel aan.',
+    heading: 'Als de app je helpt, trakteer me op een koffie',
+    description:
+      'Storyboard-Creator blijft gratis, met of zonder bijdrage. Ik onderhoud de app, los fouten op en test hem op verschillende apparaten. Met een koffie steun je dit werk vrijwillig.',
+    otherTitle: 'Helpen zonder te betalen',
+    other: 'Een bugmelding of idee helpt me ook om Storyboard-Creator te verbeteren.',
     reportError: 'Een fout melden',
     suggestFeature: 'Een functie voorstellen',
+    contact: 'Voor andere vragen:',
     privacy:
-      'De donatieaanbieder wordt pas benaderd als je de externe link opent. Vanaf dat moment gelden zijn privacyvoorwaarden. Deze pagina laadt geen donatiewidget of trackingpixel.',
+      'Deze link opent Buy Me a Coffee in een nieuw tabblad. De aanbieder wordt pas dan benaderd; deze pagina laadt geen donatiewidget.',
   },
   contact: {
     title: 'Contact',
+    intro:
+      'Storyboard-Creator is een gratis project van haak3. Hier bereik je ons voor vragen, foutmeldingen en ideeën voor verdere ontwikkeling.',
+    emailHeading: 'Algemene vragen',
     description: 'Neem voor algemene vragen en privacyvragen contact op per e-mail.',
-    socialHeading: 'Profielen van Christian Haake',
     privacy:
-      'De app verstuurt geen projectinhoud. Je e-mailprogramma wordt alleen gebruikt als je zelf een bericht verzendt.',
+      'Stuur geen privé-inhoud van je project mee. Storyboard-Creator verwerkt alles lokaal in je browser.',
+    feedbackHeading: 'Feedback',
+    feedbackDescription:
+      'Gebruik de formulieren om een fout te melden met browser en reproductiestappen, of om een idee voor verdere ontwikkeling in te dienen.',
+    socialHeading: 'Profielen van Christian Haake',
   },
   notFound: {
     title: 'Pagina niet gevonden',
