@@ -9,7 +9,7 @@
 - [Opmerkingen](#section-5)
 - [Extra velden en formaatsjablonen](#section-6)
 - [Opslaan en laden](#section-7)
-- [Als pdf exporteren en afdrukken](#section-8)
+- [Als pdf exporteren](#section-8)
 - [Presenteren](#section-9)
 - [Weergave en taal](#section-10)
 - [Veelgestelde vragen](#section-11)
@@ -31,7 +31,7 @@ De voortgangsbalk toont waar je bent: **Formaat → Instellen → Storyboard →
    - **Rollen:** wie doet de camera, montage, vertelling en andere taken?
    - **Benodigdheden:** welke locaties, apparaten en rekwisieten heb je nodig?
 4. **Controleren:** bekijk de status van elke scène (Leeg, Gedeeltelijk ingevuld, Volledig) en welke afbeelding, actie of tekst ontbreekt. Tekst is optioneel bij stop-motion; audioformaten hebben geen afbeelding nodig. **Alleen onvolledige scènes** filtert de lijst. Met **Bewerken** ga je direct naar de scène.
-5. **Exporteren:** sla je project op, maak een pdf, druk af of start de presentatie.
+5. **Exporteren:** sla je project op, maak een pdf of start de presentatie.
 
 Met de Terug-knop van je browser ga je een stap terug. Na het opnieuw laden blijf je bij dezelfde stap.
 
@@ -51,7 +51,7 @@ De knoppen **Ongedaan maken** en **Opnieuw uitvoeren** bovenaan werken voor teks
 
 ## Opmerkingen
 
-Met **Opmerkingen** bovenaan toon je bij iedere scène een opmerkingenveld. Docenten en medeleerlingen kunnen zo feedback geven. De opmerkingen worden in het `.storyboard`-bestand opgeslagen en kunnen als afgehandeld worden gemarkeerd. Een gewone afdruk of pdf bevat geen opmerkingen. In de opmerkingenmodus kun je **Pdf met opmerkingen** of **Opmerkingen afdrukken** kiezen om ze mee te nemen.
+Met **Opmerkingen** bovenaan toon je bij iedere scène een opmerkingenveld. Docenten en medeleerlingen kunnen zo feedback geven. De opmerkingen worden in het `.storyboard`-bestand opgeslagen en kunnen als afgehandeld worden gemarkeerd. Een gewone pdf bevat geen opmerkingen. In de opmerkingenmodus kun je **Pdf met opmerkingen** kiezen om ze mee te nemen.
 
 ## Extra velden en formaatsjablonen
 
@@ -71,14 +71,11 @@ Je browser bewaart je werk automatisch **op dit apparaat**. Als je een ander of 
 
 **Tip:** download aan het einde van iedere werksessie een bestand. Dat is je back-up.
 
-## Als pdf exporteren en afdrukken
+## Als pdf exporteren
 
-- **Pdf downloaden:** klik bovenaan of in de exportstap op **Pdf**. De app maakt het bestand in de browser en downloadt het.
-- **Afdrukken:** klik bovenaan of in de exportstap op **Afdrukken** om het afdrukvenster van het apparaat te openen.
+De app maakt de pdf op je apparaat. Open **Exporteren → Pdf** of download de pdf bij de exportstap. In de opmerkingenmodus bevat **Pdf met opmerkingen** ook de opmerkingen. Je blijft bij de huidige stap.
 
-Pdf en afdrukken gebruiken een afzonderlijke documentweergave. Je blijft bij de huidige stap.
-
-Op sommige school-iPads kan de apparaatconfiguratie het downloaden blokkeren. Gebruik dan **Afdrukken** en sla vanuit het afdrukvenster een pdf op.
+De app opent geen afdrukvenster. Blokkeren schoolinstellingen of MDM de download, vraag dan de apparaatbeheerder naar de bestandsrechten. Open het gedownloade bestand in een pdf-lezer.
 
 ## Presenteren
 

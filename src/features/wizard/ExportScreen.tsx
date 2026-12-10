@@ -1,15 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { useStoryboardStore } from '../../shared/store/useStoryboardStore';
-import {
-  AlertCircle,
-  ArrowLeft,
-  CheckCircle2,
-  Download,
-  FileText,
-  Play,
-  Printer,
-} from 'lucide-react';
+import { AlertCircle, ArrowLeft, CheckCircle2, Download, FileText, Play } from 'lucide-react';
 import { useDocumentActions } from '../document/useDocumentActions';
 import { areAllScenesComplete } from '../../domain/sceneStatus';
 import { buttonPrimary, buttonSecondary } from '../../shared/ui/fieldStyles';
@@ -18,8 +10,7 @@ import WizardSteps from './WizardSteps';
 export default function ExportScreen() {
   const { t } = useTranslation();
   const setWizardStep = useStoryboardStore((s) => s.setWizardStep);
-  const { saveBusy, pdfBusy, saveProject, exportPdf, exportFeedbackPdf, print, printFeedback } =
-    useDocumentActions();
+  const { saveBusy, pdfBusy, saveProject, exportPdf, exportFeedbackPdf } = useDocumentActions();
   const feedbackMode = useStoryboardStore((s) => s.feedbackMode);
   const scenes = useStoryboardStore((s) => s.scenes);
   const imageUrls = useStoryboardStore((s) => s.imageUrls);
@@ -109,22 +100,6 @@ export default function ExportScreen() {
               className={`${buttonSecondary} mt-3 w-full py-3`}
             >
               {t('feedback.exportPdf')}
-            </button>
-          )}
-        </div>
-
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col items-center text-center">
-          <div className="mb-4 inline-flex rounded-xl bg-slate-50 p-4 text-slate-600">
-            <Printer className="h-8 w-8" />
-          </div>
-          <h3 className="text-lg font-bold text-slate-900 mb-2">{t('wizard.directPrint')}</h3>
-          <p className="text-sm text-slate-500 mb-6 flex-1">{t('wizard.directPrintDesc')}</p>
-          <button onClick={print} className={`${buttonSecondary} w-full py-3`}>
-            {t('topbar.print')}
-          </button>
-          {feedbackMode && (
-            <button onClick={printFeedback} className={`${buttonSecondary} mt-3 w-full py-3`}>
-              {t('feedback.print')}
             </button>
           )}
         </div>

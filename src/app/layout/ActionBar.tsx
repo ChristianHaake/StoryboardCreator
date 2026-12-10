@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import type { ChangeEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { Download, FileText, Play, Printer, Redo, Undo } from 'lucide-react';
+import { Download, FileText, Play, Redo, Undo } from 'lucide-react';
 import { redo as historyRedo, undo as historyUndo } from '../../domain/history';
 import { useDocumentActions } from '../../features/document/useDocumentActions';
 import { useStoryboardStore } from '../../shared/store/useStoryboardStore';
@@ -20,7 +20,7 @@ export default function ActionBar() {
   const hasScenes = useStoryboardStore((state) => state.scenes.length > 0);
   const canUndo = useStoryboardStore((state) => state.canUndo);
   const canRedo = useStoryboardStore((state) => state.canRedo);
-  const { saveBusy, pdfBusy, saveProject, exportPdf, print } = useDocumentActions();
+  const { saveBusy, pdfBusy, saveProject, exportPdf } = useDocumentActions();
 
   async function handleReset() {
     const state = useStoryboardStore.getState();
@@ -151,17 +151,6 @@ export default function ActionBar() {
                   >
                     <FileText aria-hidden="true" />
                     {pdfBusy ? t('topbar.pdfBusy') : t('topbar.pdf')}
-                  </button>
-                  <button
-                    type="button"
-                    disabled={!hasScenes}
-                    aria-describedby={!hasScenes ? 'project-action-bar-require-scene' : undefined}
-                    title={hasScenes ? t('topbar.print') : t('topbar.needScenes')}
-                    onClick={() => print()}
-                    className="project-action-bar__menu-item"
-                  >
-                    <Printer aria-hidden="true" />
-                    {t('topbar.print')}
                   </button>
                 </CreatorActionMenu>
               </div>

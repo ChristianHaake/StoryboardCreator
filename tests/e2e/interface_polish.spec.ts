@@ -255,7 +255,7 @@ test.describe('Interface polish regressions', () => {
     const exportMenu = page.locator('.project-action-bar__export-menu');
     const print = exportMenu.getByRole('button', { name: 'Drucken', exact: true });
     const pdf = exportMenu.getByRole('button', { name: 'PDF', exact: true });
-    await expect(print).toBeDisabled();
+    await expect(print).toHaveCount(0);
     await expect(pdf).toBeDisabled();
     await page.getByRole('button', { name: 'Rechtliches und Hilfe' }).click();
     await expect(

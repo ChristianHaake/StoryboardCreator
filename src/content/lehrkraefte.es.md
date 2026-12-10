@@ -18,13 +18,13 @@ Los campos también cambian según el formato. Un pódcast requiere entradas dis
 2. Rellenar la **Planificación**: logline, objetivo, roles y recursos.
 3. Crear **escenas** y describir imagen, acción y texto hablado. Los campos de cámara aparecen en **Avanzado** para los formatos de vídeo pertinentes.
 4. **Revisar**: la app indica si falta imagen, acción o texto y permite filtrar las escenas incompletas. El texto es opcional en stop motion; los formatos de audio no necesitan imagen.
-5. **Exportar** un archivo `.storyboard` editable, un PDF o una impresión; usar **Presentar** para el proyector.
+5. **Exportar** un archivo `.storyboard` editable, un PDF; usar **Presentar** para el proyector.
 
 Puedes cambiar el formato más adelante en Configurar; las escenas y sus valores se conservan. Los ejemplos locales están en **Ejemplos**, en el pie de página. La app pide confirmación antes de sustituir un proyecto. El botón Atrás del navegador, los enlaces directos y la recarga conservan el paso alcanzado.
 
 ## Función de comentarios
 
-El interruptor **Comentarios** de la barra superior muestra comentarios en cada escena. Así, docentes y compañeros pueden dejar observaciones concretas. Se guardan en el archivo `.storyboard` y se pueden marcar como resueltos. El PDF y la impresión normales no los incluyen; en el modo Comentarios se ofrecen **PDF con comentarios** e **Imprimir comentarios**.
+El interruptor **Comentarios** de la barra superior muestra comentarios en cada escena. Así, docentes y compañeros pueden dejar observaciones concretas. Se guardan en el archivo `.storyboard` y se pueden marcar como resueltos. El PDF normal no los incluye; en el modo Comentarios se ofrece **PDF con comentarios**.
 
 ## Privacidad
 
@@ -40,9 +40,9 @@ Encontrará más información en **Privacidad**, en el pie de página.
 
 En el pie de página hay tres modos de visualización (Claro, Oscuro, Alto contraste) y tres tamaños de letra. Es posible ordenar las escenas mediante el teclado. La interfaz incluye etiquetas para lectores de pantalla; la presentación se controla con flechas, barra espaciadora y Escape.
 
-## Impresión en iPad
+## Archivos PDF en iPad
 
-En algunos dispositivos escolares o con gestión MDM puede estar restringida la descarga directa de PDF. En tal caso, utilice **Imprimir** y guarde como PDF desde el diálogo de impresión. Compruebe el procedimiento con los dispositivos de su centro antes de usarlo en clase.
+El PDF se descarga directamente. Si la gestión del dispositivo bloquea la descarga, consulta los permisos con la administración. Abre el archivo descargado en un lector de PDF.
 
 ## Licencia y código fuente
 

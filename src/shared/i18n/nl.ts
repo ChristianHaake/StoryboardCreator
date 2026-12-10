@@ -219,7 +219,6 @@ const nl: Translations = {
     save: 'Opslaan',
     saveSuccess: 'Project opgeslagen.',
     loadSuccess: 'Project geladen.',
-    print: 'Afdrukken',
     export: 'Exporteren',
     pdf: 'Pdf',
     pdfBusy: 'Bezig met maken …',
@@ -315,8 +314,6 @@ const nl: Translations = {
     exportPdfDesc: 'Maakt een compacte pdf om af te drukken of digitaal te delen.',
     exportPdfBusy: 'Pdf maken …',
     exportPdfFile: 'Downloaden als pdf',
-    directPrint: 'Direct afdrukken',
-    directPrintDesc: "Opent het afdrukvenster van de browser voor de storyboardpagina's.",
     startPresentation: 'Presentatie starten',
     presentationDesc: 'Start de presentatiemodus voor een beamer of scherm.',
   },
@@ -339,7 +336,7 @@ const nl: Translations = {
     splitView: 'Naast elkaar',
     previewReadable: 'Lezen',
     previewLayout: 'Pagina-indeling',
-    previewReadableHint: 'Leesbaar voorbeeld. Pdf en afdrukken behouden de A4-pagina-indeling.',
+    previewReadableHint: 'Leesbaar voorbeeld. De pdf behoudt de A4-pagina-indeling.',
     previewHint:
       'Verkleind documentvoorbeeld. Het papierformaat blijft bij de PDF-export ongewijzigd.',
     date: 'Datum',
@@ -532,7 +529,6 @@ const nl: Translations = {
   feedback: {
     toggle: 'Opmerkingen',
     exportPdf: 'Pdf met opmerkingen',
-    print: 'Opmerkingen afdrukken',
     heading: 'Opmerkingen',
     sceneHeading: 'Opmerkingen bij scène {{n}}',
     openCount_one: '{{count}} open',

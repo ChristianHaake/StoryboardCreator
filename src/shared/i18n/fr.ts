@@ -220,7 +220,6 @@ const fr: Translations = {
     save: 'Enregistrer',
     saveSuccess: 'Projet enregistré.',
     loadSuccess: 'Projet chargé avec succès.',
-    print: 'Imprimer',
     export: 'Exporter',
     pdf: 'PDF',
     pdfBusy: 'Création …',
@@ -317,9 +316,6 @@ const fr: Translations = {
     exportPdfDesc: 'Crée un PDF compact pour l’impression ou le partage numérique.',
     exportPdfBusy: 'Création du PDF …',
     exportPdfFile: 'Télécharger en PDF',
-    directPrint: 'Imprimer directement',
-    directPrintDesc:
-      'Ouvre la boîte de dialogue d’impression du navigateur pour les pages du storyboard.',
     startPresentation: 'Démarrer la présentation',
     presentationDesc: 'Démarre le mode présentation pour projecteur ou écran.',
   },
@@ -342,7 +338,7 @@ const fr: Translations = {
     splitView: 'Côte à côte',
     previewReadable: 'Lire',
     previewLayout: 'Mise en page',
-    previewReadableHint: 'Aperçu lisible. Le PDF et l’impression conservent la mise en page A4.',
+    previewReadableHint: 'Aperçu lisible. Le PDF conserve la mise en page A4.',
     previewHint:
       'Aperçu réduit du document. Le format du papier reste inchangé lors de l’export PDF.',
     date: 'Date',
@@ -536,7 +532,6 @@ const fr: Translations = {
   feedback: {
     toggle: 'Commentaires',
     exportPdf: 'PDF avec commentaires',
-    print: 'Imprimer les commentaires',
     heading: 'Commentaires',
     sceneHeading: 'Commentaires sur la scène {{n}}',
     openCount_one: '{{count}} ouvert',

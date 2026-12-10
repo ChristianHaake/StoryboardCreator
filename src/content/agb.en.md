@@ -1,6 +1,6 @@
 # Terms of Use
 
-> AI-generated translation of the [German version](/agb?lang=de). The German version is authoritative. This text is a draft and remains subject to review by the operator before publication.
+> AI-generated translation of the [German version](/agb?lang=de). The German version is authoritative. Approved by the operator on 10 December 2026.
 
 ## Service
 
@@ -10,7 +10,7 @@ Storyboard-Creator is a free educational web app for planning media projects. No
 
 The app automatically saves the current work in the browser. This local copy is tied to the browser and device. You can also save a project as a `.storyboard` file and load it later. Loading a file or resetting may replace the current work; the app asks for confirmation first.
 
-PDF files and printouts are created from the project in your browser. Separate feedback exports are available for comments. The app does not transfer project content to the operator.
+PDF files are created from the project in your browser. Separate feedback exports are available for comments. The app does not transfer project content to the operator.
 
 ## Further information
 

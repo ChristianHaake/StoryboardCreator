@@ -9,7 +9,7 @@
 - [Commentaires](#section-5)
 - [Champs supplémentaires et modèles de format](#section-6)
 - [Enregistrer et charger](#section-7)
-- [Exporter en PDF et imprimer](#section-8)
+- [Exporter en PDF](#section-8)
 - [Présenter](#section-9)
 - [Affichage et langue](#section-10)
 - [Questions fréquentes](#section-11)
@@ -31,7 +31,7 @@ La barre de progression indique où tu en es : **Format → Configuration → St
    - **Rôles :** qui s’occupe de la caméra, du montage, de la narration et des autres tâches ?
    - **Ressources :** lieux, appareils et accessoires nécessaires.
 4. **Vérifier :** consulte l’état de chaque scène (Vide, Partiellement remplie, Complète) et les éléments manquants : image, action ou texte. Le texte est facultatif pour l’animation image par image ; les formats audio n’exigent pas d’image. **Scènes incomplètes seulement** filtre la liste. **Modifier** t’amène directement à la scène.
-5. **Exporter :** enregistre le projet, crée un PDF, imprime ou lance la présentation.
+5. **Exporter :** enregistre le projet, crée un PDF ou lance la présentation.
 
 Le bouton Précédent du navigateur revient à l’étape précédente. Recharger la page conserve l’étape en cours.
 
@@ -51,7 +51,7 @@ Les boutons **Annuler** et **Rétablir** en haut agissent sur les textes, scène
 
 ## Commentaires
 
-Le bouton **Commentaires** en haut affiche une zone de commentaires pour chaque scène. Les enseignants et les autres élèves peuvent ainsi donner leur avis. Les commentaires sont conservés dans le fichier `.storyboard` et peuvent être marqués comme traités. L’impression et le PDF ordinaires ne les contiennent pas ; en mode Commentaires, **PDF avec commentaires** et **Imprimer les commentaires** les incluent.
+Le bouton **Commentaires** en haut affiche une zone de commentaires pour chaque scène. Les enseignants et les autres élèves peuvent ainsi donner leur avis. Les commentaires sont conservés dans le fichier `.storyboard` et peuvent être marqués comme traités. Le PDF ordinaire ne les contient pas ; en mode Commentaires, **PDF avec commentaires** les inclut.
 
 ## Champs supplémentaires et modèles de format
 
@@ -71,14 +71,11 @@ Le navigateur enregistre automatiquement ton travail **sur cet appareil**. Si tu
 
 **Conseil :** télécharge un fichier à la fin de chaque séance. C’est ta copie de sauvegarde.
 
-## Exporter en PDF et imprimer
+## Exporter en PDF
 
-- **Télécharger un PDF :** clique sur **PDF** en haut ou à l’étape Exporter. L’application crée le fichier dans le navigateur et le télécharge.
-- **Imprimer :** clique sur **Imprimer** en haut ou à l’étape Exporter pour ouvrir la fenêtre d’impression de l’appareil.
+L’application crée le PDF sur ton appareil. Ouvre **Exporter → PDF** ou télécharge le PDF à l’étape Exporter. En mode Commentaires, **PDF avec commentaires** inclut les commentaires. Tu restes à l’étape actuelle.
 
-Le PDF et l’impression utilisent une vue distincte du document. Tu restes à l’étape en cours.
-
-Sur certains iPad scolaires, les réglages de l’appareil peuvent bloquer le téléchargement direct. Utilise alors **Imprimer** et enregistre en PDF dans la fenêtre d’impression.
+L’application n’ouvre pas de fenêtre d’impression. Si les réglages scolaires ou MDM bloquent le téléchargement, contacte la personne chargée de l’appareil pour les autorisations. Ouvre le fichier téléchargé dans un lecteur PDF.
 
 ## Présenter
 

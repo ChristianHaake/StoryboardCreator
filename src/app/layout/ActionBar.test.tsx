@@ -11,7 +11,6 @@ vi.mock('../../features/document/useDocumentActions', () => ({
     pdfBusy: false,
     saveProject: vi.fn(),
     exportPdf: vi.fn(),
-    print: vi.fn(),
   }),
 }));
 
@@ -46,8 +45,8 @@ describe('ActionBar', () => {
     ).toBeNull();
     fireEvent.click(exportTrigger);
     expect(
-      within(exportGroup as HTMLElement).getByRole('button', { name: 'Drucken' }),
-    ).toBeTruthy();
+      within(exportGroup as HTMLElement).queryByRole('button', { name: 'Drucken' }),
+    ).toBeNull();
     expect(within(exportGroup as HTMLElement).getByRole('button', { name: 'PDF' })).toBeTruthy();
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(

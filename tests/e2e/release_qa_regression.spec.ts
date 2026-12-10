@@ -18,7 +18,7 @@ async function sceneActionValues(page: Page) {
 }
 
 test.describe('Release QA regression smoke', () => {
-  test('exports, imports, creates PDF, and calls print', async ({ page, browserName }) => {
+  test('exports, imports and creates PDFs without calling print', async ({ page, browserName }) => {
     // Linux WebKit normalizes spaces in suggested download filenames.
     const basename =
       browserName === 'webkit' && process.platform === 'linux'
@@ -63,7 +63,10 @@ test.describe('Release QA regression smoke', () => {
 
     const pdfDownloadPromise = page.waitForEvent('download', { timeout: 30_000 });
     await page.getByRole('button', { name: 'Exportieren', exact: true }).click();
-    await page.locator('.project-action-bar__export-menu').getByRole('button', { name: 'PDF', exact: true }).click();
+    await page
+      .locator('.project-action-bar__export-menu')
+      .getByRole('button', { name: 'PDF', exact: true })
+      .click();
     const pdfDownload = await pdfDownloadPromise;
     const pdfPath = await pdfDownload.path();
     expect(pdfDownload.suggestedFilename()).toBe(`${basename}.pdf`);
@@ -74,30 +77,14 @@ test.describe('Release QA regression smoke', () => {
     expect(pdfBytes.length).toBeLessThan(5_000_000);
 
     await page.getByRole('button', { name: 'Exportieren', exact: true }).click();
-    await page.locator('.project-action-bar__export-menu').getByRole('button', { name: 'Drucken', exact: true }).click();
-    await expect
-      .poll(() =>
-        page.evaluate(() => (window as unknown as { __printCalled: boolean }).__printCalled),
-      )
-      .toBe(true);
-
-    await page.evaluate(() => {
-      (window as unknown as { __printCalled: boolean }).__printCalled = false;
-    });
+    await expect(page.getByRole('button', { name: 'Drucken', exact: true })).toHaveCount(0);
+    await page.keyboard.press('Escape');
     await page.locator('button', { hasText: 'Prüfen & Abschließen' }).click();
     await page.locator('button', { hasText: 'Weiter zum Export' }).click();
-    await page
-      .locator('main')
-      .locator('div', { has: page.locator('h3', { hasText: 'Direkt drucken' }) })
-      .locator('button', { hasText: 'Drucken' })
-      .click();
-    await expect
-      .poll(() =>
-        page.evaluate(() => (window as unknown as { __printCalled: boolean }).__printCalled),
-      )
-      .toBe(true);
-    // Nach Druck/PDF kehrt die App automatisch zum Export-Schritt zurück.
-    await expect(page.locator('h1', { hasText: 'Dein Storyboard exportieren' })).toBeVisible();
+    await expect(page.getByRole('button', { name: /drucken/i })).toHaveCount(0);
+    expect(
+      await page.evaluate(() => (window as unknown as { __printCalled: boolean }).__printCalled),
+    ).toBe(false);
 
     const exportScreenPdfDownloadPromise = page.waitForEvent('download', { timeout: 30_000 });
     await page.locator('button', { hasText: 'Als PDF herunterladen' }).click();

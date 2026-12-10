@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-> Traduction générée par IA de la [version allemande](/datenschutz?lang=de). La version allemande fait foi. Ce texte est un projet qui doit être examiné par l’exploitant avant publication.
+> Traduction générée par IA de la [version allemande](/datenschutz?lang=de). La version allemande fait foi. Approuvé par l’exploitant le 10 décembre 2026.
 
 ## 1. Responsable du traitement
 

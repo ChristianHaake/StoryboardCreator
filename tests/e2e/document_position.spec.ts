@@ -1,7 +1,7 @@
 import { expect, test } from '../fixtures/persistent-webkit';
 
 for (const step of ['editor', 'review', 'export']) {
-  for (const action of ['pdf', 'print']) {
+  for (const action of ['pdf']) {
     test(`${action} preserves focus, window and pane scroll from ${step}`, async ({ page }) => {
       await page.goto('/beispiele');
       await page.getByRole('button', { name: 'Beispiel laden: Kurzfilm', exact: true }).click();
@@ -61,7 +61,7 @@ for (const step of ['editor', 'review', 'export']) {
       const exportTrigger =
         step === 'export'
           ? page.getByRole('button', {
-              name: action === 'print' ? 'Drucken' : 'Als PDF herunterladen',
+              name: 'Als PDF herunterladen',
               exact: true,
             })
           : page.getByRole('button', { name: 'Exportieren', exact: true });
@@ -88,7 +88,7 @@ for (const step of ['editor', 'review', 'export']) {
         step === 'export'
           ? exportTrigger
           : page.locator('.project-action-bar__export-menu').getByRole('button', {
-              name: action === 'print' ? 'Drucken' : 'PDF',
+              name: 'PDF',
               exact: true,
             });
       const download = action === 'pdf' ? page.waitForEvent('download') : undefined;

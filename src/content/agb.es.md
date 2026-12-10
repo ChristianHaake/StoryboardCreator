@@ -1,6 +1,6 @@
 # Condiciones de uso
 
-> Traducción generada por IA de la [versión alemana](/agb?lang=de). La versión alemana es la autoritativa. Este texto es un borrador y el operador debe revisarlo antes de su publicación.
+> Traducción generada por IA de la [versión alemana](/agb?lang=de). La versión alemana es la autoritativa. Aprobado por el operador el 10 de diciembre de 2026.
 
 ## Servicio
 
@@ -10,7 +10,7 @@ Storyboard-Creator es una aplicación web educativa gratuita para planificar pro
 
 La aplicación guarda automáticamente el estado de trabajo actual en el navegador. Esta copia local está vinculada al navegador y al dispositivo. También puedes guardar un proyecto como archivo `.storyboard` y volver a cargarlo más adelante. Al cargar un archivo o restablecer la aplicación, el trabajo actual puede sustituirse; antes, la aplicación pide confirmación.
 
-Los archivos PDF y las impresiones se crean a partir del proyecto en el navegador. También hay exportaciones de comentarios independientes. La aplicación no transfiere el contenido de los proyectos al operador.
+Los archivos PDF se crean a partir del proyecto en el navegador. También hay exportaciones de comentarios independientes. La aplicación no transfiere el contenido de los proyectos al operador.
 
 ## Más información
 
