@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useRef } from 'react';
 import type { ChangeEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -7,7 +7,8 @@ import { redo as historyRedo, undo as historyUndo } from '../../domain/history';
 import { useDocumentActions } from '../../features/document/useDocumentActions';
 import { useStoryboardStore } from '../../shared/store/useStoryboardStore';
 import { clearAutosave } from '../../shared/utils/persistence';
-import { buttonPrimary, buttonSecondary } from '../../shared/ui/fieldStyles';
+import { CreatorActionBar, CreatorActionMenu } from '../../creator/CreatorShell';
+import { buttonSecondary } from '../../shared/ui/fieldStyles';
 import { confirmAction } from '../../shared/ui/confirm';
 import FileMenu from './FileMenu';
 import './ActionBar.css';
@@ -15,39 +16,11 @@ import './ActionBar.css';
 export default function ActionBar() {
   const { t } = useTranslation();
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const exportMenuRef = useRef<HTMLDivElement>(null);
-  const exportTriggerRef = useRef<HTMLButtonElement>(null);
-  const [exportMenuOpen, setExportMenuOpen] = useState(false);
-  const exportMenuId = useId();
   const activeStep = useStoryboardStore((state) => state.activeStep);
   const hasScenes = useStoryboardStore((state) => state.scenes.length > 0);
   const canUndo = useStoryboardStore((state) => state.canUndo);
   const canRedo = useStoryboardStore((state) => state.canRedo);
   const { saveBusy, pdfBusy, saveProject, exportPdf, print } = useDocumentActions();
-
-  useEffect(() => {
-    if (!exportMenuOpen) return;
-    const onPointerDown = (event: PointerEvent) => {
-      if (!exportMenuRef.current?.contains(event.target as Node)) setExportMenuOpen(false);
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
-      setExportMenuOpen(false);
-      exportTriggerRef.current?.focus();
-    };
-    document.addEventListener('pointerdown', onPointerDown);
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown);
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [exportMenuOpen]);
-
-  function chooseExport(action: () => void) {
-    setExportMenuOpen(false);
-    exportTriggerRef.current?.focus({ preventScroll: true });
-    action();
-  }
 
   async function handleReset() {
     const state = useStoryboardStore.getState();
@@ -83,141 +56,119 @@ export default function ActionBar() {
     }
   }
 
+  const showHistory = activeStep === 'editor' || activeStep === 'review' || activeStep === 'export';
+  const showExport = activeStep === 'editor' || activeStep === 'review';
+
   return (
     <>
-      <section className="project-action-bar print:hidden" aria-label={t('topbar.actions')}>
-        <div className="project-action-bar__inner">
-          <span id="project-action-bar-require-scene" className="sr-only">
-            {t('topbar.needScenes')}
-          </span>
-          <div className="project-action-bar__group project-action-bar__group--file">
-            <FileMenu
-              onLoad={() => fileInputRef.current?.click()}
-              onSave={() => void saveProject()}
-              onReset={() => void handleReset()}
-              saveBusy={saveBusy}
-            />
-          </div>
-          {activeStep === 'editor' || activeStep === 'review' || activeStep === 'export' ? (
-            <>
-              <div className="project-action-bar__group project-action-bar__group--history">
-                <button
-                  type="button"
-                  onClick={historyUndo}
-                  disabled={!canUndo}
-                  aria-label={t('topbar.undo')}
-                  aria-keyshortcuts="Control+Z Meta+Z"
-                  title={t('topbar.undo')}
-                  className={`${buttonSecondary} size-11 px-0`}
-                >
-                  <Undo className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={historyRedo}
-                  disabled={!canRedo}
-                  aria-label={t('topbar.redo')}
-                  aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z Control+Y"
-                  title={t('topbar.redo')}
-                  className={`${buttonSecondary} size-11 px-0`}
-                >
-                  <Redo className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />
-                </button>
-              </div>
-              {(activeStep === 'editor' || activeStep === 'review') && (
-                <div className="project-action-bar__group project-action-bar__group--export">
-                  {hasScenes ? (
-                    <Link
-                      to="/play"
-                      aria-label={t('topbar.present')}
-                      className={`${buttonSecondary} project-action-bar__present min-h-11 flex items-center justify-center`}
-                      title={t('topbar.present')}
-                    >
-                      <Play className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />
-                      <span className="project-action-bar__label">{t('topbar.present')}</span>
-                    </Link>
-                  ) : (
-                    <button
-                      type="button"
-                      disabled
-                      aria-label={t('topbar.present')}
-                      aria-describedby="project-action-bar-require-scene"
-                      title={t('topbar.needScenes')}
-                      className={`${buttonSecondary} project-action-bar__present min-h-11 flex cursor-not-allowed items-center justify-center opacity-50`}
-                    >
-                      <Play className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />
-                      <span className="project-action-bar__label">{t('topbar.present')}</span>
-                    </button>
-                  )}
-                  <div
-                    className="project-action-bar__export"
-                    ref={exportMenuRef}
-                    onBlur={(event) => {
-                      if (
-                        event.relatedTarget &&
-                        !exportMenuRef.current?.contains(event.relatedTarget)
-                      ) {
-                        setExportMenuOpen(false);
-                      }
-                    }}
-                  >
-                    <button
-                      ref={exportTriggerRef}
-                      type="button"
-                      disabled={pdfBusy}
-                      aria-busy={pdfBusy}
-                      aria-expanded={exportMenuOpen}
-                      aria-controls={exportMenuOpen ? exportMenuId : undefined}
-                      aria-label={pdfBusy ? t('topbar.pdfBusy') : t('topbar.export')}
-                      title={pdfBusy ? t('topbar.pdfBusy') : t('topbar.export')}
-                      onClick={() => setExportMenuOpen((open) => !open)}
-                      className={`${buttonPrimary} min-h-11`}
-                    >
-                      <Download
-                        className="h-[18px] w-[18px]"
-                        strokeWidth={1.8}
-                        aria-hidden="true"
-                      />
-                      <span>{pdfBusy ? t('topbar.pdfBusy') : t('topbar.export')}</span>
-                    </button>
-                    {exportMenuOpen && (
-                      <div id={exportMenuId} className="project-action-bar__export-menu">
-                        <button
-                          type="button"
-                          disabled={!hasScenes || pdfBusy}
-                          aria-busy={pdfBusy}
-                          aria-describedby={
-                            !hasScenes ? 'project-action-bar-require-scene' : undefined
-                          }
-                          title={hasScenes ? t('topbar.pdf') : t('topbar.needScenes')}
-                          onClick={() => chooseExport(exportPdf)}
-                          className="project-action-bar__menu-item"
-                        >
-                          <FileText aria-hidden="true" />
-                          {pdfBusy ? t('topbar.pdfBusy') : t('topbar.pdf')}
-                        </button>
-                        <button
-                          type="button"
-                          disabled={!hasScenes}
-                          aria-describedby={
-                            !hasScenes ? 'project-action-bar-require-scene' : undefined
-                          }
-                          title={hasScenes ? t('topbar.print') : t('topbar.needScenes')}
-                          onClick={() => chooseExport(print)}
-                          className="project-action-bar__menu-item"
-                        >
-                          <Printer aria-hidden="true" />
-                          {t('topbar.print')}
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
-            </>
-          ) : null}
+      <CreatorActionBar
+        className={`project-action-bar print:hidden${showHistory ? '' : ' project-action-bar--compact'}`}
+        label={t('topbar.actions')}
+      >
+        <span id="project-action-bar-require-scene" className="sr-only">
+          {t('topbar.needScenes')}
+        </span>
+        <div className="project-action-bar__group project-action-bar__group--file">
+          <FileMenu
+            onLoad={() => fileInputRef.current?.click()}
+            onSave={() => void saveProject()}
+            onReset={() => void handleReset()}
+            saveBusy={saveBusy}
+          />
         </div>
-      </section>
+        {showHistory ? (
+          <>
+            <div className="project-action-bar__group project-action-bar__group--history">
+              <button
+                type="button"
+                data-creator-icon-button=""
+                onClick={historyUndo}
+                disabled={!canUndo}
+                aria-label={t('topbar.undo')}
+                aria-keyshortcuts="Control+Z Meta+Z"
+                title={t('topbar.undo')}
+                className={`${buttonSecondary} size-11 px-0`}
+              >
+                <Undo className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                data-creator-icon-button=""
+                onClick={historyRedo}
+                disabled={!canRedo}
+                aria-label={t('topbar.redo')}
+                aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z Control+Y"
+                title={t('topbar.redo')}
+                className={`${buttonSecondary} size-11 px-0`}
+              >
+                <Redo className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />
+              </button>
+            </div>
+            {showExport && (
+              <div className="project-action-bar__group project-action-bar__group--export">
+                {hasScenes ? (
+                  <Link
+                    to="/play"
+                    aria-label={t('topbar.present')}
+                    className={`${buttonSecondary} project-action-bar__present min-h-11 flex items-center justify-center`}
+                    title={t('topbar.present')}
+                  >
+                    <Play className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />
+                    <span className="project-action-bar__label">{t('topbar.present')}</span>
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    disabled
+                    aria-label={t('topbar.present')}
+                    aria-describedby="project-action-bar-require-scene"
+                    title={t('topbar.needScenes')}
+                    className={`${buttonSecondary} project-action-bar__present min-h-11 flex cursor-not-allowed items-center justify-center opacity-50`}
+                  >
+                    <Play className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />
+                    <span className="project-action-bar__label">{t('topbar.present')}</span>
+                  </button>
+                )}
+                <CreatorActionMenu
+                  className="project-action-bar__export"
+                  panelClassName="project-action-bar__export-menu"
+                  label={pdfBusy ? t('topbar.pdfBusy') : t('topbar.export')}
+                  icon={
+                    <Download className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />
+                  }
+                  primary
+                  busy={pdfBusy}
+                  disabled={pdfBusy}
+                >
+                  <button
+                    type="button"
+                    disabled={!hasScenes || pdfBusy}
+                    aria-busy={pdfBusy}
+                    aria-describedby={!hasScenes ? 'project-action-bar-require-scene' : undefined}
+                    title={hasScenes ? t('topbar.pdf') : t('topbar.needScenes')}
+                    onClick={() => exportPdf()}
+                    className="project-action-bar__menu-item"
+                  >
+                    <FileText aria-hidden="true" />
+                    {pdfBusy ? t('topbar.pdfBusy') : t('topbar.pdf')}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={!hasScenes}
+                    aria-describedby={!hasScenes ? 'project-action-bar-require-scene' : undefined}
+                    title={hasScenes ? t('topbar.print') : t('topbar.needScenes')}
+                    onClick={() => print()}
+                    className="project-action-bar__menu-item"
+                  >
+                    <Printer aria-hidden="true" />
+                    {t('topbar.print')}
+                  </button>
+                </CreatorActionMenu>
+              </div>
+            )}
+          </>
+        ) : null}
+      </CreatorActionBar>
       <input
         ref={fileInputRef}
         type="file"

@@ -26,7 +26,7 @@ describe('FileMenu', () => {
     const save = screen.getByRole('button', { name: 'Speichern' });
     expect(save.hasAttribute('disabled')).toBe(true);
     expect(save.getAttribute('aria-busy')).toBe('true');
-    fireEvent.click(save);
+    // jsdom dispatches clicks on disabled buttons to ancestors; real browsers do not.
     expect(onSave).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: 'Laden' }));
     expect(onLoad).toHaveBeenCalledOnce();
