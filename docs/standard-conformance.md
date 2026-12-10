@@ -5,7 +5,7 @@ https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standa
 
 Standard version: `1.2.0-draft`
 
-Last reviewed: `2026-12-09` (ActionBar-Standardisierung und Shell-Abgleich)
+Last reviewed: `2026-12-10` (Header, Footer, Informationsmenü und Kontakt-/Supportseiten)
 
 Aktueller Stage-Abgleich: [Audit gegen Agent-Memory und offene Issues](stage-redesign-audit.md),
 Agent-Memory-Revision `731fccc3d771fb15258bdd604e40e308d22df03f`.
@@ -172,3 +172,20 @@ Siehe `release-2.0.md` für aktuelle Nachweise. Historische Tests in diesem
 Dokument ersetzen keine Prüfung des integrierten Release-Kandidaten.
 
 Aktualisierung der technischen Restarbeiten und konkreten manuellen Freigaben: [Technischer Abschluss 29.11.2026](technical-completion-2026-11-29.md).
+
+## Shell-Abgleich vom 10. Dezember 2026
+
+Die App-Adapter halten Logo sowie Sprachwahl und Informationsmenü auch mobil
+in einer kompakten Zeile. Der lokale Verarbeitungshinweis entfällt unter
+900 CSS-Pixeln; Speichermeldungen bleiben unabhängig davon erhalten. Das Menü
+ordnet Hilfe, Beispiele, Über, Lehrkräfte, Kontakt und Unterstützen vor der
+abgetrennten Rechtsgruppe an; Werkzeuge und Anzeige folgen zuletzt.
+
+Der Footer gruppiert Unterstützen und Weitere Apps in derselben Navigation,
+gefolgt vom Repository-Icon. Kontakt und Unterstützung verwenden die
+Leseseiten-Geometrie der SocialMediaCreator-Referenz, mit Rücklink außerhalb
+des Inhaltsartikels. Die Support-Hierarchie, Abstände und Kaffee-Aktion sowie
+die Kontakt-Profillinks folgen derselben Referenz; vorhandene Übersetzungen,
+Feedbackziele und lokale Projektdaten bleiben erhalten. Direkte Aufrufe von
+`/kontakt` und `/unterstuetzung` laden dieselben App-Komponenten wie interne
+Navigation. Die bytegetreuen Dateien unter `src/creator/` sind unverändert.

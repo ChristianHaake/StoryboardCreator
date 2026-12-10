@@ -24,13 +24,14 @@ export default function Footer() {
             </a>
             <span className="family-footer__local-note">{t('footer.local')}</span>
           </div>
-          <Link className="family-footer__support" to="/unterstuetzung">
-            <Coffee size={18} strokeWidth={1.5} aria-hidden="true" />
-            {t('footer.support')}
-          </Link>
         </div>
       }
-      links={null}
+      links={
+        <Link className="family-footer__support" to="/unterstuetzung">
+          <Coffee size={16} aria-hidden="true" />
+          {t('footer.support')}
+        </Link>
+      }
       actions={
         <a
           className="family-footer__repository"
