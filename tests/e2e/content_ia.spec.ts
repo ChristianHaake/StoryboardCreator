@@ -137,7 +137,7 @@ test.describe('Content pages and navigation', () => {
     await expect(coffee).toHaveAttribute('target', '_blank');
     await expect(coffee).toHaveAttribute('rel', 'noopener noreferrer');
     await expect(page.locator('footer a[href*="buymeacoffee"]')).toHaveCount(0);
-    await page.getByRole('link', { name: '← Zurück zur App', exact: true }).click();
+    await page.getByRole('link', { name: 'Zurück zur App', exact: true }).click();
     await expect(support).toBeFocused();
     await expect(page.locator('article input').first()).toHaveValue('Eigener Szenentitel');
     await page.getByRole('combobox', { name: 'Sprache', exact: true }).selectOption('en');
@@ -206,7 +206,7 @@ test.describe('Content pages and navigation', () => {
     await expect(page.locator('article input').first()).toHaveValue('Offline-Szene');
     await page.locator('footer').getByRole('link', { name: 'Unterstützen', exact: true }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Unterstützen');
-    await page.getByRole('link', { name: '← Zurück zur App', exact: true }).click();
+    await page.getByRole('link', { name: 'Zurück zur App', exact: true }).click();
     await expect(page.locator('article input').first()).toHaveValue('Offline-Szene');
     await setOffline(context, false);
   });

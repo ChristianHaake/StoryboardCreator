@@ -171,7 +171,7 @@ test.describe('Interface polish regressions', () => {
           .locator('footer')
           .getByRole('link', { name: 'Unterstützen', exact: true })
           .click();
-        const back = page.getByRole('link', { name: '← Zurück zur App', exact: true });
+        const back = page.getByRole('link', { name: 'Zurück zur App', exact: true });
         await expect
           .poll(
             async () => {
@@ -247,7 +247,9 @@ test.describe('Interface polish regressions', () => {
     await setPreferences(page, 'de', 'xlarge');
     await openEmptyEditor(page);
 
-    const present = page.locator('.project-action-bar').getByRole('button', { name: 'Präsentieren', exact: true });
+    const present = page
+      .locator('.project-action-bar')
+      .getByRole('button', { name: 'Präsentieren', exact: true });
     await expect(present).toBeDisabled();
     await page.getByRole('button', { name: 'Exportieren', exact: true }).click();
     const exportMenu = page.locator('.project-action-bar__export-menu');

@@ -550,7 +550,7 @@ html[data-theme='dark'] .prose a {
   padding: 48px 24px 72px;
   border: 0;
   border-radius: 0;
-  background: transparent;
+  background: var(--app-bg);
 }
 .support-page > .family-content__back,
 .contact-page > .family-content__back {
