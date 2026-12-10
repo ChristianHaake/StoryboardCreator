@@ -29,6 +29,7 @@ test.describe('Export step', () => {
     page,
   }) => {
     await openExportWithScene(page, 'Auftritt der Hauptfigur');
+    await expect(page.getByRole('button', { name: 'Exportieren', exact: true })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'PDF', exact: true })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Drucken', exact: true })).toHaveCount(1);
     await expect(page.getByRole('button', { name: 'Als PDF herunterladen' })).toBeVisible();

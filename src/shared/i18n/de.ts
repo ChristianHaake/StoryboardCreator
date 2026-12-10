@@ -216,6 +216,7 @@ const de = {
     saveSuccess: 'Projekt gespeichert.',
     loadSuccess: 'Projekt erfolgreich geladen.',
     print: 'Drucken',
+    export: 'Exportieren',
     pdf: 'PDF',
     pdfBusy: 'Erstelle …',
     pdfFailed: 'PDF konnte nicht erstellt werden.',

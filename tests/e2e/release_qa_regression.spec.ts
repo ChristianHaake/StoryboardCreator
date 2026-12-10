@@ -62,7 +62,8 @@ test.describe('Release QA regression smoke', () => {
     await expect(page.locator('article img').first()).toBeVisible();
 
     const pdfDownloadPromise = page.waitForEvent('download', { timeout: 30_000 });
-    await page.locator('button', { hasText: /^PDF$/ }).click();
+    await page.getByRole('button', { name: 'Exportieren', exact: true }).click();
+    await page.locator('.project-action-bar__export-menu').getByRole('button', { name: 'PDF', exact: true }).click();
     const pdfDownload = await pdfDownloadPromise;
     const pdfPath = await pdfDownload.path();
     expect(pdfDownload.suggestedFilename()).toBe(`${basename}.pdf`);
@@ -72,7 +73,8 @@ test.describe('Release QA regression smoke', () => {
     expect(pdfBytes.length).toBeGreaterThan(10_000);
     expect(pdfBytes.length).toBeLessThan(5_000_000);
 
-    await page.locator('button', { hasText: 'Drucken' }).click();
+    await page.getByRole('button', { name: 'Exportieren', exact: true }).click();
+    await page.locator('.project-action-bar__export-menu').getByRole('button', { name: 'Drucken', exact: true }).click();
     await expect
       .poll(() =>
         page.evaluate(() => (window as unknown as { __printCalled: boolean }).__printCalled),

@@ -58,11 +58,14 @@ for (const step of ['editor', 'review', 'export']) {
           requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
         );
       });
-      const button = page.getByRole('button', {
-        name: action === 'print' ? 'Drucken' : step === 'export' ? 'Als PDF herunterladen' : 'PDF',
-        exact: true,
-      });
-      await button.focus();
+      const exportTrigger =
+        step === 'export'
+          ? page.getByRole('button', {
+              name: action === 'print' ? 'Drucken' : 'Als PDF herunterladen',
+              exact: true,
+            })
+          : page.getByRole('button', { name: 'Exportieren', exact: true });
+      await exportTrigger.focus();
       await page.evaluate(() => {
         window.print = () => {
           window.dispatchEvent(new Event('beforeprint'));
@@ -78,11 +81,21 @@ for (const step of ['editor', 'review', 'export']) {
           pane.scrollTop = 80;
         });
       });
+      if (step !== 'export') {
+        await exportTrigger.evaluate((element: HTMLButtonElement) => element.click());
+      }
+      const actionButton =
+        step === 'export'
+          ? exportTrigger
+          : page.locator('.project-action-bar__export-menu').getByRole('button', {
+              name: action === 'print' ? 'Drucken' : 'PDF',
+              exact: true,
+            });
       const download = action === 'pdf' ? page.waitForEvent('download') : undefined;
       // Capture the actual position at activation in the same browser task.
       // A separate evaluate call lets WebKit finish pre-existing focus scrolling
       // between the baseline and click, incorrectly attributing it to export.
-      const before = await button.evaluate((element: HTMLButtonElement) => {
+      const before = await actionButton.evaluate((element: HTMLButtonElement) => {
         const position = {
           scroll: window.scrollY,
           panes: [
@@ -96,9 +109,10 @@ for (const step of ['editor', 'review', 'export']) {
         return position;
       });
       if (download) await download;
-      await expect(button).toBeEnabled();
+      await expect(exportTrigger).toBeEnabled();
+      await expect(page.locator('.project-action-bar__export-menu')).toHaveCount(0);
       await expect(page.locator('#print-document-host')).toHaveCount(0);
-      await expect(button).toBeFocused();
+      await expect(exportTrigger).toBeFocused();
       expect(await page.evaluate(() => window.scrollY)).toBe(before.scroll);
       expect(
         await page.evaluate(() =>

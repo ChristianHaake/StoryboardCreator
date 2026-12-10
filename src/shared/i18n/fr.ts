@@ -221,6 +221,7 @@ const fr: Translations = {
     saveSuccess: 'Projet enregistré.',
     loadSuccess: 'Projet chargé avec succès.',
     print: 'Imprimer',
+    export: 'Exporter',
     pdf: 'PDF',
     pdfBusy: 'Création …',
     pdfFailed: 'Le PDF n’a pas pu être créé.',

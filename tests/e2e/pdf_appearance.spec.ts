@@ -13,7 +13,8 @@ test('PDF title remains readable on white paper in every editor appearance', asy
       theme,
     );
     const downloadPromise = page.waitForEvent('download');
-    await page.getByRole('button', { name: 'PDF', exact: true }).click();
+    await page.getByRole('button', { name: 'Exportieren', exact: true }).click();
+    await page.locator('.project-action-bar__export-menu').getByRole('button', { name: 'PDF', exact: true }).click();
     const download = await downloadPromise;
     const bytes = fs.readFileSync((await download.path())!);
     const text = bytes.toString('latin1');

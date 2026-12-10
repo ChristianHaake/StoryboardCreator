@@ -220,6 +220,7 @@ const nl: Translations = {
     saveSuccess: 'Project opgeslagen.',
     loadSuccess: 'Project geladen.',
     print: 'Afdrukken',
+    export: 'Exporteren',
     pdf: 'Pdf',
     pdfBusy: 'Bezig met maken …',
     pdfFailed: 'De pdf kon niet worden gemaakt.',

@@ -213,6 +213,7 @@ const en: Translations = {
     saveSuccess: 'Project saved.',
     loadSuccess: 'Project loaded successfully.',
     print: 'Print',
+    export: 'Export',
     pdf: 'PDF',
     pdfBusy: 'Creating …',
     pdfFailed: 'The PDF could not be created.',

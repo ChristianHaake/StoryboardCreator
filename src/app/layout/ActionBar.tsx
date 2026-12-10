@@ -2,14 +2,13 @@ import { useEffect, useId, useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { FileText, Play, Printer, Redo, Undo } from 'lucide-react';
+import { Download, FileText, Play, Printer, Redo, Undo } from 'lucide-react';
 import { redo as historyRedo, undo as historyUndo } from '../../domain/history';
 import { useDocumentActions } from '../../features/document/useDocumentActions';
 import { useStoryboardStore } from '../../shared/store/useStoryboardStore';
 import { clearAutosave } from '../../shared/utils/persistence';
 import { buttonPrimary, buttonSecondary } from '../../shared/ui/fieldStyles';
 import { confirmAction } from '../../shared/ui/confirm';
-import { useNavigate } from 'react-router-dom';
 import FileMenu from './FileMenu';
 import './ActionBar.css';
 
@@ -20,7 +19,6 @@ export default function ActionBar() {
   const exportTriggerRef = useRef<HTMLButtonElement>(null);
   const [exportMenuOpen, setExportMenuOpen] = useState(false);
   const exportMenuId = useId();
-  const navigate = useNavigate();
   const activeStep = useStoryboardStore((state) => state.activeStep);
   const hasScenes = useStoryboardStore((state) => state.scenes.length > 0);
   const canUndo = useStoryboardStore((state) => state.canUndo);
@@ -47,7 +45,7 @@ export default function ActionBar() {
 
   function chooseExport(action: () => void) {
     setExportMenuOpen(false);
-    exportTriggerRef.current?.focus();
+    exportTriggerRef.current?.focus({ preventScroll: true });
     action();
   }
 
@@ -108,129 +106,108 @@ export default function ActionBar() {
                   onClick={historyUndo}
                   disabled={!canUndo}
                   aria-label={t('topbar.undo')}
+                  aria-keyshortcuts="Control+Z Meta+Z"
                   title={t('topbar.undo')}
-                  className={`${buttonSecondary} min-h-11 px-3`}
+                  className={`${buttonSecondary} size-11 px-0`}
                 >
                   <Undo className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />
-                  <span className="project-action-bar__label">{t('topbar.undo')}</span>
                 </button>
                 <button
                   type="button"
                   onClick={historyRedo}
                   disabled={!canRedo}
                   aria-label={t('topbar.redo')}
+                  aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z Control+Y"
                   title={t('topbar.redo')}
-                  className={`${buttonSecondary} min-h-11 px-3`}
+                  className={`${buttonSecondary} size-11 px-0`}
                 >
                   <Redo className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />
-                  <span className="project-action-bar__label">{t('topbar.redo')}</span>
                 </button>
               </div>
               {(activeStep === 'editor' || activeStep === 'review') && (
                 <div className="project-action-bar__group project-action-bar__group--export">
-                  <div className="project-action-bar__export-desktop">
-                    {hasScenes ? (
-                      <Link
-                        to="/play"
-                        aria-label={t('topbar.present')}
-                        className={`${buttonSecondary} min-h-11 flex items-center justify-center`}
-                        title={t('topbar.present')}
-                      >
-                        <Play className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />
-                        <span className="project-action-bar__label">{t('topbar.present')}</span>
-                      </Link>
-                    ) : (
-                      <button
-                        type="button"
-                        disabled
-                        aria-label={t('topbar.present')}
-                        aria-describedby="project-action-bar-require-scene"
-                        title={t('topbar.needScenes')}
-                        className={`${buttonSecondary} min-h-11 flex cursor-not-allowed items-center justify-center opacity-50`}
-                      >
-                        <Play className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />
-                        <span className="project-action-bar__label">{t('topbar.present')}</span>
-                      </button>
-                    )}
+                  {hasScenes ? (
+                    <Link
+                      to="/play"
+                      aria-label={t('topbar.present')}
+                      className={`${buttonSecondary} project-action-bar__present min-h-11 flex items-center justify-center`}
+                      title={t('topbar.present')}
+                    >
+                      <Play className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />
+                      <span className="project-action-bar__label">{t('topbar.present')}</span>
+                    </Link>
+                  ) : (
                     <button
                       type="button"
-                      onClick={print}
-                      disabled={!hasScenes}
-                      aria-label={t('topbar.print')}
-                      aria-describedby={!hasScenes ? 'project-action-bar-require-scene' : undefined}
-                      title={hasScenes ? t('topbar.print') : t('topbar.needScenes')}
-                      className={`${buttonSecondary} min-h-11`}
+                      disabled
+                      aria-label={t('topbar.present')}
+                      aria-describedby="project-action-bar-require-scene"
+                      title={t('topbar.needScenes')}
+                      className={`${buttonSecondary} project-action-bar__present min-h-11 flex cursor-not-allowed items-center justify-center opacity-50`}
                     >
-                      <Printer className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />
-                      <span className="project-action-bar__label">{t('topbar.print')}</span>
+                      <Play className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />
+                      <span className="project-action-bar__label">{t('topbar.present')}</span>
                     </button>
-                    <button
-                      type="button"
-                      onClick={exportPdf}
-                      disabled={pdfBusy || !hasScenes}
-                      aria-busy={pdfBusy}
-                      aria-label={pdfBusy ? t('topbar.pdfBusy') : t('topbar.pdf')}
-                      aria-describedby={!hasScenes ? 'project-action-bar-require-scene' : undefined}
-                      title={hasScenes ? t('topbar.pdf') : t('topbar.needScenes')}
-                      className={`${buttonPrimary} min-h-11`}
-                    >
-                      <FileText
-                        className="h-[18px] w-[18px]"
-                        strokeWidth={1.8}
-                        aria-hidden="true"
-                      />
-                      <span className="project-action-bar__label">
-                        {pdfBusy ? t('topbar.pdfBusy') : t('topbar.pdf')}
-                      </span>
-                    </button>
-                  </div>
-                  <div className="project-action-bar__export-mobile" ref={exportMenuRef}>
+                  )}
+                  <div
+                    className="project-action-bar__export"
+                    ref={exportMenuRef}
+                    onBlur={(event) => {
+                      if (
+                        event.relatedTarget &&
+                        !exportMenuRef.current?.contains(event.relatedTarget)
+                      ) {
+                        setExportMenuOpen(false);
+                      }
+                    }}
+                  >
                     <button
                       ref={exportTriggerRef}
                       type="button"
+                      disabled={pdfBusy}
+                      aria-busy={pdfBusy}
                       aria-expanded={exportMenuOpen}
                       aria-controls={exportMenuOpen ? exportMenuId : undefined}
-                      aria-label={t('wizard.stepExport')}
-                      title={t('wizard.stepExport')}
+                      aria-label={pdfBusy ? t('topbar.pdfBusy') : t('topbar.export')}
+                      title={pdfBusy ? t('topbar.pdfBusy') : t('topbar.export')}
                       onClick={() => setExportMenuOpen((open) => !open)}
-                      className={`${buttonSecondary} min-h-11`}
+                      className={`${buttonPrimary} min-h-11`}
                     >
-                      <FileText
+                      <Download
                         className="h-[18px] w-[18px]"
                         strokeWidth={1.8}
                         aria-hidden="true"
                       />
-                      <span>{t('wizard.stepExport')}</span>
+                      <span>{pdfBusy ? t('topbar.pdfBusy') : t('topbar.export')}</span>
                     </button>
                     {exportMenuOpen && (
                       <div id={exportMenuId} className="project-action-bar__export-menu">
                         <button
                           type="button"
-                          disabled={!hasScenes}
-                          onClick={() => chooseExport(() => navigate('/play'))}
-                          className="project-action-bar__menu-item"
-                        >
-                          <Play aria-hidden="true" />
-                          {t('topbar.present')}
-                        </button>
-                        <button
-                          type="button"
-                          disabled={!hasScenes}
-                          onClick={() => chooseExport(print)}
-                          className="project-action-bar__menu-item"
-                        >
-                          <Printer aria-hidden="true" />
-                          {t('topbar.print')}
-                        </button>
-                        <button
-                          type="button"
                           disabled={!hasScenes || pdfBusy}
                           aria-busy={pdfBusy}
+                          aria-describedby={
+                            !hasScenes ? 'project-action-bar-require-scene' : undefined
+                          }
+                          title={hasScenes ? t('topbar.pdf') : t('topbar.needScenes')}
                           onClick={() => chooseExport(exportPdf)}
                           className="project-action-bar__menu-item"
                         >
                           <FileText aria-hidden="true" />
                           {pdfBusy ? t('topbar.pdfBusy') : t('topbar.pdf')}
+                        </button>
+                        <button
+                          type="button"
+                          disabled={!hasScenes}
+                          aria-describedby={
+                            !hasScenes ? 'project-action-bar-require-scene' : undefined
+                          }
+                          title={hasScenes ? t('topbar.print') : t('topbar.needScenes')}
+                          onClick={() => chooseExport(print)}
+                          className="project-action-bar__menu-item"
+                        >
+                          <Printer aria-hidden="true" />
+                          {t('topbar.print')}
                         </button>
                       </div>
                     )}
