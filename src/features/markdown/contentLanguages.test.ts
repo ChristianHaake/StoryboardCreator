@@ -31,7 +31,7 @@ describe('translated content pages', () => {
   }
 
   for (const page of ['agb', 'datenschutz', 'impressum'] as const) {
-    it(`${page} identifies every translation as an AI draft and links to German`, () => {
+    it(`${page} identifies AI translations, links to German and records operator approval`, () => {
       for (const language of languages.slice(1)) {
         const text = content(page, language);
         expect(text, `${page}.${language} has an AI translation notice`).toMatch(/AI|IA/i);
@@ -39,11 +39,11 @@ describe('translated content pages', () => {
         expect(text, `${page}.${language} says German is authoritative`).toMatch(
           /authoritative|autoritativa|fait foi|leidend/i,
         );
-        expect(text, `${page}.${language} says operator review is pending`).toMatch(
-          /review.*operator|operador.*revis|examin.*exploitant|exploitant.*beoordeeld/i,
+        expect(text, `${page}.${language} records operator approval`).toMatch(
+          /Approved by the operator|Aprobado por el operador|Approuvé par l’exploitant|Goedgekeurd door de exploitant/i,
         );
       }
-      expect(content(page, 'de')).toMatch(/Entwurf.*Betreiber.*prüfen/i);
+      expect(content(page, 'de')).toContain('Vom Betreiber am 10. Dezember 2026 freigegeben');
     });
   }
 

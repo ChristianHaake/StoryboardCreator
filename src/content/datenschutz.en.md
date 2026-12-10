@@ -1,6 +1,6 @@
 # Privacy Notice
 
-> AI-generated translation of the [German version](/datenschutz?lang=de). The German version is authoritative. This text is a draft and remains subject to review by the operator before publication.
+> AI-generated translation of the [German version](/datenschutz?lang=de). The German version is authoritative. Approved by the operator on 10 December 2026.
 
 ## 1. Controller
 
@@ -68,4 +68,4 @@ Subject to statutory requirements, you have the right to access (Art. 15 GDPR), 
 
 This notice may be updated when technical or legal changes require it. The current version published on this website applies.
 
-_Draft; operator review pending. Version date: November 2026._
+_Approved by the operator on 10 December 2026._

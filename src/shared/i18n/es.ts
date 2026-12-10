@@ -338,8 +338,7 @@ const es: Translations = {
     splitView: 'En paralelo',
     previewReadable: 'Leer',
     previewLayout: 'Diseño de página',
-    previewReadableHint:
-      'Vista previa legible. El PDF conserva el diseño de página A4.',
+    previewReadableHint: 'Vista previa legible. El PDF conserva el diseño de página A4.',
     previewHint:
       'Vista previa reducida del documento. El tamaño del papel no cambia al exportar a PDF.',
     date: 'Fecha',

@@ -1,6 +1,6 @@
 # Política de privacidad
 
-> Traducción generada por IA de la [versión alemana](/datenschutz?lang=de). La versión alemana es la autoritativa. Este texto es un borrador y el operador debe revisarlo antes de su publicación.
+> Traducción generada por IA de la [versión alemana](/datenschutz?lang=de). La versión alemana es la autoritativa. Aprobado por el operador el 10 de diciembre de 2026.
 
 ## 1. Responsable
 

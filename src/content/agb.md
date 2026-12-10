@@ -1,6 +1,6 @@
 # Nutzungsbedingungen
 
-_Entwurf: vor Veröffentlichung durch den Betreiber zu prüfen._
+_Vom Betreiber am 10. Dezember 2026 freigegeben._
 
 ## Angebot
 
@@ -10,7 +10,7 @@ Storyboard-Creator ist eine kostenfrei nutzbare Lern-Web-App zum Planen von Medi
 
 Die App speichert den aktuellen Arbeitsstand automatisch im Browser. Diese lokale Kopie ist an Browser und Gerät gebunden. Ein Projekt kann zusätzlich als `.storyboard`-Datei gespeichert und später wieder geladen werden. Beim Laden oder Zurücksetzen kann der aktuelle Arbeitsstand ersetzt werden; die App fragt vor dem Ersetzen nach.
 
-PDF-Dateien und Ausdrucke werden aus dem Projekt im Browser erzeugt. Für Kommentare stehen eigene Feedback-Ausgaben bereit. Die App überträgt Projektinhalte nicht an den Betreiber.
+PDF-Dateien werden aus dem Projekt im Browser erzeugt. Für Kommentare stehen eigene Feedback-Ausgaben bereit. Die App überträgt Projektinhalte nicht an den Betreiber.
 
 ## Weitere Informationen
 

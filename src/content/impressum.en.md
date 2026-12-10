@@ -1,6 +1,6 @@
 # Imprint
 
-> AI-generated translation of the [German version](/impressum?lang=de). The German version is authoritative. This text is a draft and remains subject to review by the operator before publication.
+> AI-generated translation of the [German version](/impressum?lang=de). The German version is authoritative. Approved by the operator on 10 December 2026.
 
 ## Information under Section 5 DDG
 

@@ -1,6 +1,6 @@
 # Colofon
 
-> AI-vertaling van de [Duitse versie](/impressum?lang=de). De Duitse versie is leidend. Deze tekst is een concept en moet vóór publicatie door de exploitant worden beoordeeld.
+> AI-vertaling van de [Duitse versie](/impressum?lang=de). De Duitse versie is leidend. Goedgekeurd door de exploitant op 10 december 2026.
 
 ## Gegevens volgens § 5 DDG
 
