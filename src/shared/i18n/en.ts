@@ -213,6 +213,7 @@ const en: Translations = {
     saveSuccess: 'Project saved.',
     loadSuccess: 'Project loaded successfully.',
     print: 'Print',
+    export: 'Export',
     pdf: 'PDF',
     pdfBusy: 'Creating …',
     pdfFailed: 'The PDF could not be created.',
@@ -581,23 +582,29 @@ const en: Translations = {
   },
   support: {
     title: 'Support',
-    voluntary: 'Contributions are voluntary. You can use every feature without making a payment.',
-    purposeTitle: 'What support helps with',
-    purpose: 'Support helps with development, testing and maintenance of Storyboard-Creator.',
-    otherTitle: 'Help without spending money',
-    other:
-      'Use the forms to report reproducible problems or suggest features, test the workflow on your device or recommend the tool.',
+    heading: 'If the app helps you, buy me a coffee',
+    description:
+      'Storyboard-Creator stays free, with or without a contribution. I maintain the app, fix bugs and test it on different devices. A coffee supports this work voluntarily.',
+    otherTitle: 'Help without paying',
+    other: 'A bug report or an idea also helps me improve Storyboard-Creator.',
     reportError: 'Report an error',
     suggestFeature: 'Suggest a feature',
+    contact: 'For other questions:',
     privacy:
-      'The donation provider is contacted only when you open the external link. Its privacy terms then apply. This page loads no donation widget or tracking pixel.',
+      'This link opens Buy Me a Coffee in a new tab. The provider is contacted only then; this page loads no donation widget.',
   },
   contact: {
     title: 'Contact',
+    intro:
+      'Storyboard-Creator is a free project by haak3. Reach us here with questions, error reports and ideas for further development.',
+    emailHeading: 'General enquiries',
     description: 'For general questions and privacy enquiries, contact us by email.',
-    socialHeading: 'Christian Haake’s profiles',
     privacy:
-      'The app does not send project content. Your email program is used only if you choose to send a message.',
+      'Please do not send private project content. Storyboard-Creator processes everything locally in your browser.',
+    feedbackHeading: 'Feedback',
+    feedbackDescription:
+      'Use the forms to report an error with browser and reproduction steps or submit an idea for further development.',
+    socialHeading: 'Christian Haake’s profiles',
   },
   notFound: {
     title: 'Page not found',

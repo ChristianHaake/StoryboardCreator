@@ -34,12 +34,8 @@ test('PDF retains landscape scale and content after switching between mobile and
   await expect(page.locator('article img')).toHaveCount(3);
   async function downloadPdf(name: string) {
     const download = page.waitForEvent('download', { timeout: 30_000 });
-    if (name === 'mobile') {
-      await page.getByRole('button', { name: 'Export', exact: true }).click();
-      await page.locator('.project-action-bar__export-menu').getByRole('button', { name: 'PDF' }).click();
-    } else {
-      await page.locator('.project-action-bar__export-desktop').getByRole('button', { name: 'PDF' }).click();
-    }
+    await page.getByRole('button', { name: 'Exportieren', exact: true }).click();
+    await page.locator('.project-action-bar__export-menu').getByRole('button', { name: 'PDF', exact: true }).click();
     const file = await download;
     const bytes = fs.readFileSync((await file.path())!);
     expect(bytes.subarray(0, 5).toString()).toBe('%PDF-');

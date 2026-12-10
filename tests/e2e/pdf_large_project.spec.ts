@@ -48,7 +48,9 @@ test('exports thirty illustrated scenes within the download budget without navig
   });
   await expect(page.locator('article[id^="scene-"]')).toHaveCount(30);
   const before = { url: page.url(), history: await page.evaluate(() => history.length) };
-  const pdfButton = page.getByRole('button', { name: 'PDF', exact: true });
+  const exportTrigger = page.getByRole('button', { name: 'Exportieren', exact: true });
+  await exportTrigger.click();
+  const pdfButton = page.locator('.project-action-bar__export-menu').getByRole('button', { name: 'PDF', exact: true });
   const started = Date.now();
   const downloadPromise = page.waitForEvent('download', { timeout: 30_000 });
   await pdfButton.click();
@@ -64,7 +66,7 @@ test('exports thirty illustrated scenes within the download budget without navig
   const bytes = fs.readFileSync(path!);
   expect(bytes.subarray(0, 5).toString('ascii')).toBe('%PDF-');
   expect(bytes.length).toBeGreaterThan(30_000);
-  await expect(pdfButton).toBeEnabled();
+  await expect(exportTrigger).toBeEnabled();
   expect(page.url()).toBe(before.url);
   expect(await page.evaluate(() => history.length)).toBe(before.history);
 });

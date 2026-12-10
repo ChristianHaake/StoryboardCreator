@@ -25,38 +25,49 @@ afterEach(() => {
 });
 
 describe('ActionBar', () => {
-  it('groups mobile export actions and returns focus after Escape', () => {
+  it('renders icon-only undo/redo buttons and unified export menu with Escape focus return', () => {
     const { container } = render(
       <MemoryRouter>
         <ActionBar />
       </MemoryRouter>,
     );
 
-    const exportTrigger = screen.getByRole('button', { name: 'Export' });
-    const mobileActions = container.querySelector('.project-action-bar__export-mobile');
-    expect(mobileActions).not.toBeNull();
+    const undo = screen.getByRole('button', { name: 'Rückgängig' });
+    const redo = screen.getByRole('button', { name: 'Wiederholen' });
+    expect(undo.textContent).toBe('');
+    expect(redo.textContent).toBe('');
+    expect(screen.getByRole('link', { name: 'Präsentieren' })).toBeTruthy();
+
+    const exportTrigger = screen.getByRole('button', { name: 'Exportieren' });
+    const exportGroup = container.querySelector('.project-action-bar__export');
+    expect(exportGroup).not.toBeNull();
     expect(
-      within(mobileActions as HTMLElement).queryByRole('button', { name: 'Drucken' }),
+      within(exportGroup as HTMLElement).queryByRole('button', { name: 'Drucken' }),
     ).toBeNull();
     fireEvent.click(exportTrigger);
     expect(
-      within(mobileActions as HTMLElement).getByRole('button', { name: 'Drucken' }),
+      within(exportGroup as HTMLElement).getByRole('button', { name: 'Drucken' }),
     ).toBeTruthy();
+    expect(within(exportGroup as HTMLElement).getByRole('button', { name: 'PDF' })).toBeTruthy();
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(
-      within(mobileActions as HTMLElement).queryByRole('button', { name: 'Drucken' }),
+      within(exportGroup as HTMLElement).queryByRole('button', { name: 'Drucken' }),
     ).toBeNull();
     expect(document.activeElement).toBe(exportTrigger);
   });
 
-  it('keeps PDF and print actions out of the export step action bar', () => {
+  it('keeps Exportieren, PDF and print actions out of the export step action bar', () => {
     useStoryboardStore.setState({ activeStep: 'export' });
     render(
       <MemoryRouter>
         <ActionBar />
       </MemoryRouter>,
     );
+    expect(screen.queryByRole('button', { name: 'Exportieren' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Drucken' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'PDF' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Datei' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Rückgängig' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Wiederholen' })).toBeTruthy();
   });
 });

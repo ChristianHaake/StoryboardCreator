@@ -3,9 +3,9 @@
 Standard:
 https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standards/haak3-webapps
 
-Standard version: `1.1.0-draft`
+Standard version: `1.2.0-draft`
 
-Last reviewed: `2026-12-04` (SEO-Abgleich mit lokalem Agent-Memory-Checkout; Release-Gates bleiben offen)
+Last reviewed: `2026-12-09` (ActionBar-Standardisierung und Shell-Abgleich)
 
 Aktueller Stage-Abgleich: [Audit gegen Agent-Memory und offene Issues](stage-redesign-audit.md),
 Agent-Memory-Revision `731fccc3d771fb15258bdd604e40e308d22df03f`.
@@ -63,21 +63,15 @@ and shared cannot import features. The app layer remains the composition root.
   dauerhaft, erneute Prüfung beim nächsten Shell-Redesign. EN/ES/FR/NL-Pfade
   bleiben bis zur fachlichen Freigabe `noindex` und erhalten kein `hreflang`.
 
-- **Navigation for the 2.0 shell:** At the operator's explicit request, help,
-  examples, about, educator guidance, contact, terms, privacy and imprint move
-  into the header information menu as in Feedbackbogen-Generator. The footer
-  retains haak3 attribution, the local-processing note, visible support and
-  “Weitere Apps” links, and the public repository link. This deliberately
-  differs from the standard's rule to keep legal links visible in the footer.
-  Display settings remain accessible in the information menu.
-  The native language control displays flags while keeping full language names
-  available to assistive technology; this differs from the standard's
-  no-flags rule. Scope: Storyboard-Creator shell only; permanent operator
-  decision, review at the next family-shell redesign.
-  Keyboard shortcuts and comment mode are also available from the header
-  information menu. The project action bar follows the document flow below
-  the workspace, matching the Feedbackbogen-Generator presentation without
-  changing the start or editor workflow.
+- **Navigation for the 2.0 shell:** Help, examples, about, educator guidance,
+  contact, terms, privacy, imprint, display settings, keyboard shortcuts and
+  comment mode live in the header information menu; the footer stays compact
+  (`haak3`, local-processing note, internal `Unterstützen`, `Weitere Apps`,
+  public GitHub icon); and the language selector uses compact flags with full
+  accessible language names. Both match `1.2.0-draft` of the shared standard.
+  The project action bar follows the document flow below the workspace with the
+  `Datei` menu, icon-only `Undo`/`Redo`, `Präsentieren`, and a unified primary
+  orange `Exportieren` menu (PDF & Drucken) across all viewports.
 
 - **Family UI migration:** semantic orange action/brand roles and warm light
   neutrals replace the blue chrome. Original logo pixels and IndexedDB key

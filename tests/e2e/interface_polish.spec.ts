@@ -247,12 +247,12 @@ test.describe('Interface polish regressions', () => {
     await setPreferences(page, 'de', 'xlarge');
     await openEmptyEditor(page);
 
-    await page.getByRole('button', { name: 'Export', exact: true }).click();
+    const present = page.locator('.project-action-bar').getByRole('button', { name: 'Präsentieren', exact: true });
+    await expect(present).toBeDisabled();
+    await page.getByRole('button', { name: 'Exportieren', exact: true }).click();
     const exportMenu = page.locator('.project-action-bar__export-menu');
-    const present = exportMenu.getByRole('button', { name: 'Präsentieren', exact: true });
     const print = exportMenu.getByRole('button', { name: 'Drucken', exact: true });
     const pdf = exportMenu.getByRole('button', { name: 'PDF', exact: true });
-    await expect(present).toBeDisabled();
     await expect(print).toBeDisabled();
     await expect(pdf).toBeDisabled();
     await page.getByRole('button', { name: 'Rechtliches und Hilfe' }).click();
@@ -280,7 +280,7 @@ test.describe('Interface polish regressions', () => {
     });
     await expect(page.locator('.pwa-update-prompt')).toBeVisible();
     await expect(page.locator('.project-action-bar')).toHaveCSS('position', 'relative');
-    await page.getByRole('button', { name: 'Export', exact: true }).click();
+    await page.getByRole('button', { name: 'Exportieren', exact: true }).click();
     await expect(page.locator('.project-action-bar__export-menu')).toBeVisible();
   });
 

@@ -216,6 +216,7 @@ const de = {
     saveSuccess: 'Projekt gespeichert.',
     loadSuccess: 'Projekt erfolgreich geladen.',
     print: 'Drucken',
+    export: 'Exportieren',
     pdf: 'PDF',
     pdfBusy: 'Erstelle …',
     pdfFailed: 'PDF konnte nicht erstellt werden.',
@@ -589,23 +590,30 @@ const de = {
   },
   support: {
     title: 'Unterstützen',
-    voluntary: 'Beiträge sind freiwillig. Du kannst alle Funktionen auch ohne Zahlung nutzen.',
-    purposeTitle: 'Wofür Unterstützung hilft',
-    purpose: 'Unterstützung hilft bei Weiterentwicklung, Tests und Pflege des Storyboard-Creators.',
+    heading: 'Wenn dir die App hilft, spendier mir einen Kaffee',
+    description:
+      'Storyboard-Creator bleibt kostenlos, auch ohne Beitrag. Ich pflege die App, behebe Fehler und teste sie auf verschiedenen Geräten. Ein Kaffee unterstützt diese Arbeit freiwillig.',
     otherTitle: 'Auch ohne Geld helfen',
     other:
-      'Nutze die Formulare für nachvollziehbare Fehler und Funktionsideen, teste den Ablauf auf deinem Gerät oder empfehle das Werkzeug weiter.',
+      'Ein Fehlerbericht oder eine Idee hilft mir ebenfalls, Storyboard-Creator zu verbessern.',
     reportError: 'Fehler melden',
     suggestFeature: 'Funktion vorschlagen',
+    contact: 'Für andere Fragen:',
     privacy:
-      'Erst beim Öffnen des externen Links wird der Spendenanbieter aufgerufen. Dort gelten dessen Datenschutzbedingungen. Diese Seite lädt kein Spendenwidget und keinen Tracking-Pixel.',
+      'Der Link öffnet Buy Me a Coffee in einem neuen Tab. Erst dort wird eine Verbindung zum Anbieter hergestellt; diese Seite lädt kein Spenden-Widget.',
   },
   contact: {
     title: 'Kontakt',
+    intro:
+      'Storyboard-Creator ist ein kostenloses Projekt von haak3. Hier erreichst du uns für Fragen, Fehlermeldungen und Ideen zur Weiterentwicklung.',
+    emailHeading: 'Allgemeine Anfragen',
     description: 'Für allgemeine Fragen und Datenschutzanliegen erreichst du uns per E-Mail.',
-    socialHeading: 'Profile von Christian Haake',
     privacy:
-      'Die App verschickt keine Projektinhalte. Erst wenn du selbst eine E-Mail sendest, wird dein Mailprogramm verwendet.',
+      'Bitte sende keine privaten Projektinhalte mit. Storyboard-Creator verarbeitet alles lokal in deinem Browser.',
+    feedbackHeading: 'Feedback',
+    feedbackDescription:
+      'Nutze die Formulare, um Fehler mit Browser und Reproduktionsschritten zu melden oder eine Idee für die Weiterentwicklung einzureichen.',
+    socialHeading: 'Profile von Christian Haake',
   },
   notFound: {
     title: 'Seite nicht gefunden',

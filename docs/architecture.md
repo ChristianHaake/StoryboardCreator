@@ -121,7 +121,7 @@ Fachtypen, Persistenz, Dokumentrenderer und Betriebsangaben bleiben app-spezifis
 ## Design-System (SMC-Familie)
 
 Storyboard-Creator folgt dem orangefarbenen Familienprofil des
-haak3-Standards 1.1.0-draft. Originale Logoassets behalten ihre Farben.
+haak3-Standards 1.2.0-draft. Originale Logoassets behalten ihre Farben.
 
 | Token         | Wert                                     |
 | ------------- | ---------------------------------------- |

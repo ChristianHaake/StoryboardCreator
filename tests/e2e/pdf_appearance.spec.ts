@@ -13,7 +13,8 @@ test('PDF title remains readable on white paper in every editor appearance', asy
       theme,
     );
     const downloadPromise = page.waitForEvent('download', { timeout: 45_000 });
-    await page.getByRole('button', { name: 'PDF', exact: true }).click();
+    await page.getByRole('button', { name: 'Exportieren', exact: true }).click();
+    await page.locator('.project-action-bar__export-menu').getByRole('button', { name: 'PDF', exact: true }).click();
     // Ein fehlgeschlagener Export meldet sich als Fehler-Toast. Ohne diese
     // Alternative wartet der Test den vollen Timeout, obwohl der Export
     // längst abgebrochen ist und keine Datei mehr liefern wird.
